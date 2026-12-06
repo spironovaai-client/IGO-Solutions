@@ -38,8 +38,8 @@ def email_service() -> EmailService:
 
 def client_ip(request: Request) -> str:
     # On Vercel the platform sets x-real-ip itself and overwrites any value the client sent
-    # (CLIENT_IP_HEADER). On a server, Uvicorn runs with --proxy-headers behind Nginx, which
-    # sets X-Forwarded-For from Cloudflare's CF-Connecting-IP, so request.client is the visitor.
+    # (CLIENT_IP_HEADER). Cloudflare Tunnel supplies CF-Connecting-IP. Behind Nginx,
+    # Uvicorn gets the visitor from the proxy's X-Forwarded-For header instead.
     header = get_settings().client_ip_header
     if header:
         value = request.headers.get(header, "").split(",")[0].strip()

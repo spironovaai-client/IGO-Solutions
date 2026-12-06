@@ -1,78 +1,58 @@
-# Deploy IGO Solutions to Cloudflare from GitHub
+# Deploy IGO Solutions with Cloudflare Free
 
-Cloudflare Workers Builds deploys the site when you push to the production branch. A Worker forwards requests to the existing FastAPI Docker image. The container runs the Alembic migrations and imports starter content on first startup. PostgreSQL stores staff accounts and published content. A private R2 bucket stores uploaded WebP images, which the Worker serves at `/media/` on the site's domain.
+Cloudflare Tunnel publishes the website over HTTPS on the Cloudflare Free plan. A Linux server runs FastAPI, PostgreSQL and the Tunnel connector with Docker Compose. News, Careers, Leadership, staff accounts and uploaded images use persistent Docker volumes. The server pulls updates from GitHub `main`. [Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/)
 
-## 1. Prepare Cloudflare and PostgreSQL
+## 1. Prepare a server
 
-1. Enable the **Workers Paid** plan for the Cloudflare account. Containers have usage charges beyond the included allowance. [Container pricing](https://developers.cloudflare.com/containers/platform/pricing/)
-2. Create an R2 bucket named `igo-solutions-media`. Keep public bucket access disabled. The Worker uses the `MEDIA` binding in `wrangler.jsonc` to read and write objects. [R2 Worker bindings](https://developers.cloudflare.com/r2/get-started/workers-api/)
-3. Provision PostgreSQL reachable from the container, such as Neon, and obtain a TLS connection string. A compatible existing database can be reused if the container can reach it. To move local staff accounts and edits to a fresh database, run `scripts/transfer_database.py` before the container first seeds the target.
+Use an existing Linux machine that stays online, or provision an **Always Free Eligible** Oracle Cloud VM in your home region. An Ubuntu Ampere A1 VM with 1 OCPU and 6 GB of RAM fits within the Always Free allowance. Oracle may require a card for verification, and eligible shapes are subject to availability and idle reclamation. [Oracle Always Free resources](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm) · [Oracle Free Tier signup](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier.htm)
 
-If you are migrating uploads currently stored in `var/media/`, copy both WebP sizes to R2 under `media/`, preserving their names. The database transfer copies media records. The image files travel separately. This example copies the default local media directory after authenticating with `npx wrangler login`.
+On the server, install Docker Engine with Compose v2, Git and `flock` (part of `util-linux` on Ubuntu). Use a Linux account that can run Docker commands for both setup and deployment.
 
 ```sh
-for image in var/media/*.webp; do
-  [ -f "$image" ] || continue
-  npx wrangler r2 object put "igo-solutions-media/media/$(basename "$image")" --file "$image" --remote || break
-done
+git clone https://github.com/spironovaai-client/IGO-Solutions.git "$HOME/igo-solutions"
+cd "$HOME/igo-solutions"
+umask 077
+cp .env.example .env
 ```
 
-## 2. Connect GitHub
+Edit `.env` on the server. Set `SITE_URL=https://igosolutions.eu` and replace the defaults for `SECRET_KEY` and `POSTGRES_PASSWORD` with two distinct random values. Run `openssl rand -hex 32` separately for each value. Set `EMAIL_BACKEND=disabled` until the SMTP settings for the IGO mailbox are ready, then use `EMAIL_BACKEND=smtp` and the provider's authenticated submission settings. The Compose file supplies the production database URL and uses the on-server media volume.
 
-Push the contents of `igo-solutions/` to a private GitHub repository. With that directory at the repository root, leave the Cloudflare **Root directory** setting empty. If it sits inside the repository, set the root directory to `igo-solutions`.
+## 2. Create the Cloudflare Tunnel
 
-In Cloudflare, open **Workers & Pages → Create application → GitHub** and select the repository. Use these settings. [Git integration](https://developers.cloudflare.com/workers/ci-cd/builds/git-integration/) · [Container deployments from Git](https://developers.cloudflare.com/containers/guides/deploy/#deploy-with-workers-builds)
-
-| Setting | Value |
-| --- | --- |
-| Worker name | `igo-solutions`, matching `wrangler.jsonc` |
-| Production branch | `main`, or your repository's release branch |
-| Build command | Leave empty |
-| Deploy command | `npm run deploy` |
-
-Workers Builds uses Node 24 from `.node-version`, installs the pinned Wrangler dependency, and builds the Dockerfile at deploy time. You can also connect GitHub under **Settings → Builds** on an existing Worker with the same name.
-
-## 3. Add runtime secrets and settings
-
-In the Worker, open **Settings → Variables and Secrets**. These are runtime settings. [Cloudflare variables and secrets](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/#environment-variables)
-
-| Name | Type | Value |
-| --- | --- | --- |
-| `DATABASE_URL` | Secret | PostgreSQL URL with TLS, for example `postgresql://USER:PASSWORD@HOST/DB?sslmode=require` |
-| `SECRET_KEY` | Secret | A stable random value. Generate one with `python -c 'import secrets; print(secrets.token_urlsafe(48))'`. |
-| `DATABASE_URL_UNPOOLED` | Optional secret | Direct PostgreSQL URL for migrations if your runtime URL uses a transaction pooler |
-| `SITE_URL` | Optional variable | Canonical HTTPS URL. Defaults to `https://igosolutions.eu`. |
-
-The site returns HTTP 503 until the database URL and secret key are configured and startup completes. A first request after inactivity can take longer while the container starts. Updated runtime settings take effect when the container restarts. The app runs with production cookie and security settings. The Worker adds `noindex` on its `workers.dev` hostname.
-
-The contact form defaults to disabled until SMTP is configured. To turn it on, add `EMAIL_BACKEND=smtp`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURITY`, `SMTP_USERNAME`, `MAIL_FROM`, and `MAIL_TO` as runtime variables and `SMTP_PASSWORD` as a secret. Use the provider's authenticated submission settings, typically port `587` with `starttls` or port `465` with `ssl`. A successful form submission after launch should reach the configured inbox.
-
-## 4. Verify and connect the live domain
-
-1. Open the deployed `workers.dev` URL and visit `/healthz`. Expect HTTP 200 and `{"status":"ok","database":"ok"}`. Test the homepage, an old `.html` redirect, and the brochure download.
-2. For a fresh database, create the first administrator with the existing CLI. Run it from `igo-solutions/` with the project's Python environment active. Enter the Cloudflare database URL when prompted by the shell's `read` command, then choose the admin password at the CLI prompt.
+1. In the Cloudflare account that manages `igosolutions.eu`, go to **Networking → Tunnels → Create Tunnel** and name it `igo-solutions`.
+2. Select **Docker** and copy the token from the install command. On the server, create `.env.tunnel` with mode 600 and put the token there as `TUNNEL_TOKEN=<token>`. The app container receives its own `.env`. The connector receives `.env.tunnel`.
+3. Start the stack. The first run applies database migrations and imports the starter content.
 
    ```sh
-   printf 'Cloudflare PostgreSQL URL: '
-   read -rs IGO_CLOUDFLARE_DATABASE_URL
-   printf '\n'
-   DATABASE_URL="$IGO_CLOUDFLARE_DATABASE_URL" python -m app.cli create-user \
-     --email admin@igosolutions.eu --name "IGO Administrator" --role admin
-   unset IGO_CLOUDFLARE_DATABASE_URL
+   chmod 600 .env .env.tunnel
+   bash deployment/deploy-cloudflare.sh
+   docker compose -f docker-compose.cloudflare.yml ps
    ```
 
-3. Sign in at `/admin`. Publish a test article or leadership photo and confirm both image sizes load. Test the contact form after adding SMTP settings.
-4. When you're ready to switch traffic, confirm the domain is in the same Cloudflare account. Set `workers_dev` to `false` in `wrangler.jsonc`, add the following top-level `routes` property, and push to your production branch. Review any existing DNS record for the site before changing it. Keep the email DNS records in place. [Cloudflare Custom Domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/)
+4. When the Tunnel is **Healthy**, add a **Published application** route for `igosolutions.eu` with service URL `http://app:8000`. The connector can resolve `app` on the Compose network. If the domain already serves a website, coordinate the DNS cutover and preserve the existing mail DNS records. [Cloudflare Tunnel setup](https://developers.cloudflare.com/tunnel/get-started/)
+5. Open `https://igosolutions.eu/healthz` and check for HTTP 200 and `"status":"ok"`. Create the first administrator on a fresh database, then sign in to `/admin`.
 
-   ```json
-   "routes": [{ "pattern": "igosolutions.eu", "custom_domain": true }]
+   ```sh
+   docker compose -f docker-compose.cloudflare.yml exec app \
+     python -m app.cli create-user --email admin@igosolutions.eu --name "IGO Administrator" --role admin
    ```
 
-   If the old site also served `www.igosolutions.eu`, configure its Cloudflare redirect to the apex domain and preserve paths and query strings.
+The database and application ports are private to Docker. The Tunnel makes outbound connections to Cloudflare over port 7844. If the site already has a separate Workers Builds project from an earlier deployment attempt, disconnect that project's Git connection under **Settings → Builds** so future commits use the server deployment below. [Disconnecting Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/#disconnecting-builds)
 
-## Troubleshooting
+## 3. Deploy updates from GitHub
 
-- For a failed build, check the Git root directory, Worker name, Node version and the R2 bucket name in `wrangler.jsonc`.
-- For HTTP 503, check **Observability → Logs** for missing runtime secrets, PostgreSQL connectivity, or migration errors. Confirm the credentials are in **Variables and Secrets** under the Worker settings.
-- For a missing uploaded image, check the R2 bucket for both file sizes under `media/` and check the container logs for any upload failure.
-- For a local bundle check, run `npm ci` followed by `npx wrangler deploy --dry-run`. Docker is required to build the application image.
+The Linux server checks GitHub `main` every five minutes. The script only fast-forwards, waits for the Compose services to pass their health checks, and retries a failed deployment on subsequent runs.
+
+```sh
+mkdir -p "$HOME/.config/systemd/user"
+cp deployment/systemd/igo-cloudflare-deploy.{service,timer} "$HOME/.config/systemd/user/"
+sudo loginctl enable-linger "$(id -un)"
+systemctl --user daemon-reload
+systemctl --user enable --now igo-cloudflare-deploy.timer
+```
+
+For an immediate update, run `systemctl --user start igo-cloudflare-deploy.service`. Read its output with `journalctl --user -u igo-cloudflare-deploy.service -n 60`. To apply local secret or SMTP changes, run `docker compose -f docker-compose.cloudflare.yml up -d --wait`.
+
+## Backups
+
+Back up both PostgreSQL and the media volume to storage outside the VM. The existing [backup and restore commands](DEPLOYMENT.md#9-backups) apply with `-f docker-compose.cloudflare.yml` on each Compose command. Keep copies of `.env` and `.env.tunnel` in your secret store so a replacement server can restore the site.

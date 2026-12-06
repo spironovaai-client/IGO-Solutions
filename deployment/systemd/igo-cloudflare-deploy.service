@@ -1,0 +1,8 @@
+[Unit]
+Description=Deploy IGO Solutions from GitHub main
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/igo-solutions
+ExecStart=/bin/bash %h/igo-solutions/deployment/deploy-cloudflare.sh
+TimeoutStartSec=15min

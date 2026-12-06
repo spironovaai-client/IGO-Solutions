@@ -7,10 +7,6 @@
 .dev.vars.*
 .wrangler/
 node_modules/
-cloudflare/
-wrangler.jsonc
-package.json
-package-lock.json
 var/
 .venv/
 venv/

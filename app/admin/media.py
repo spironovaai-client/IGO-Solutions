@@ -1,6 +1,5 @@
 """Image uploads: validated, re-encoded to WebP (strips metadata and any embedded payload),
-resized to 1600 px and 800 px, and stored with random names on disk, in Vercel Blob,
-or in Cloudflare R2."""
+resized to 1600 px and 800 px, and stored with random names on disk or in Vercel Blob."""
 
 from __future__ import annotations
 
@@ -9,7 +8,6 @@ import logging
 import uuid
 from pathlib import Path
 from typing import Any, Protocol
-from urllib.request import Request, urlopen
 
 from starlette.datastructures import UploadFile  # what request.form() returns
 from PIL import Image, ImageOps, UnidentifiedImageError
@@ -84,29 +82,13 @@ class BlobMediaStorage:
             self.client.delete_blob(urls)
 
 
-class R2MediaStorage:
-    """The Cloudflare Container's private HTTP route into the Worker's R2 binding."""
-
-    def save(self, name: str, data: bytes) -> None:
-        request = Request(f"http://igo-media.internal/media/{name}", data=data, method="PUT",
-                          headers={"Content-Type": "image/webp"})
-        with urlopen(request, timeout=10):
-            pass  # The public image is served from /media on the website's own origin.
-
-    def delete(self, media: MediaFile) -> None:
-        request = Request(f"http://igo-media.internal/media/{media.file_name}", method="DELETE")
-        with urlopen(request, timeout=10):
-            pass  # The Worker deletes both sizes in one R2 call.
-
-
 _storage: MediaStorage | None = None
 
 
 def media_storage() -> MediaStorage:
     global _storage
     if _storage is None:
-        stores = {"local": LocalMediaStorage, "blob": BlobMediaStorage, "r2": R2MediaStorage}
-        _storage = stores[get_settings().media_storage]()
+        _storage = BlobMediaStorage() if get_settings().media_storage == "blob" else LocalMediaStorage()
     return _storage
 
 

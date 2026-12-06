@@ -49,8 +49,8 @@ class Settings(BaseSettings):
     # SQLite needs no setup for local development; production must use PostgreSQL.
     database_url: str = f"sqlite:///{PROJECT_DIR / 'var' / 'igo.db'}"
     media_dir: Path = PROJECT_DIR / "var" / "media"
-    # Uploaded images live on disk, in Vercel Blob, or in Cloudflare R2.
-    media_storage: Literal["local", "blob", "r2"] | None = None
+    # Uploaded images live on disk or in Vercel Blob.
+    media_storage: Literal["local", "blob"] | None = None
     # Default: 8 MB; 3.5 MB on Vercel, whose functions accept at most 4.5 MB per request.
     upload_max_bytes: int | None = None
     admin_session_idle_minutes: int = 30
