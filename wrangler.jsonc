@@ -2,6 +2,9 @@
   "name": "igo-solutions",
   "compatibility_date": "2026-12-06",
   "workers_dev": true,
+  "build": {
+    "command": "python -m scripts.export_cloudflare"
+  },
   "assets": {
     "directory": "./var/cloudflare-static",
     "html_handling": "drop-trailing-slash",

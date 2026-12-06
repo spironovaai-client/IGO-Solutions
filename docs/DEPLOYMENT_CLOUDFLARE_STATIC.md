@@ -10,9 +10,9 @@ In Workers & Pages, connect the `spironovaai-client/IGO-Solutions` GitHub reposi
 | --- | --- |
 | Production branch | `main` after the static deployment code is merged |
 | Root directory | Repository root |
-| Build command | `python -m scripts.export_cloudflare` |
+| Build command | Leave blank. Wrangler runs the build defined in the repository. |
 | Deploy command | `npx wrangler deploy` |
 
-The Python build runs after the repository dependencies are installed and creates `var/cloudflare-static`. Wrangler uploads that directory. Test the resulting `workers.dev` address before connecting the custom domain. [Workers Builds settings](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/) · [Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/)
+After the repository dependencies are installed, `wrangler deploy` runs the Python build from `wrangler.jsonc`. The build creates `var/cloudflare-static`, which Wrangler uploads. Test the resulting `workers.dev` address before connecting the custom domain. [Workers Builds settings](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/) · [Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/)
 
 Update public text and catalogue entries in `app/content/`. Edit the starter News, Careers and Leadership entries in `app/content/seed/`. Push the updated content to GitHub to rebuild the public site.
