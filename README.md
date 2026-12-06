@@ -119,6 +119,7 @@ pytest -m e2e          # 27 Playwright browser tests incl. admin journeys (start
 Three deployment options use the same FastAPI application.
 
 - **Cloudflare Free + a Linux server:** [docs/DEPLOYMENT_CLOUDFLARE.md](docs/DEPLOYMENT_CLOUDFLARE.md) covers Cloudflare Tunnel, a free-tier VM option, and automatic updates from GitHub.
+- **Cloudflare Free, directly from GitHub:** [docs/DEPLOYMENT_CLOUDFLARE_STATIC.md](docs/DEPLOYMENT_CLOUDFLARE_STATIC.md) covers the static public site with email and phone contact.
 - **Vercel + Neon PostgreSQL + Vercel Blob:** [docs/DEPLOYMENT_VERCEL.md](docs/DEPLOYMENT_VERCEL.md), a step-by-step guide covering accounts, environment variables, copying local data, the custom domain and troubleshooting.
 - **Your own server (Docker Compose, Nginx, Cloudflare):** [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for Full (strict) TLS, environment variables, the go-live checklist, logging, rollback and backups.
 
