@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% import "macros.html" as ui with context %}
+{% block content %}
+{% call ui.page_hero(page.hero) %}
+  <div class="btn-row">
+    {{ ui.btn("#openings", "View openings", "primary", "arrow-down") }}
+    {{ ui.btn("mailto:" ~ site.careers_email, "Email HR", "outline-light", "envelope") }}
+  </div>
+{% endcall %}
+{{ ui.review_panel(page.pending) }}
+
+{% set offer = page.sections[0] %}
+{% set apply = page.sections[1] %}
+
+<section class="section" id="openings" aria-labelledby="openings-title">
+  <div class="container">
+    <div class="section-head-row">
+      {{ ui.section_head("Opportunities", "Openings", "Roles referenced on IGO's website. Vacancy status is confirmed with HR before each listing is marked open.", id="openings-title") }}
+    </div>
+    <div class="d-grid gap-3" data-reveal-stagger>
+      {% for job in jobs %}
+      <article class="job-card" data-reveal-item aria-labelledby="job-{{ job.slug }}">
+        <div>
+          <h3 class="job-card__title" id="job-{{ job.slug }}"><a class="stretched-link" href="/careers/{{ job.slug }}">{{ job.title }}</a></h3>
+          <p class="job-card__summary">{{ job.summary }}</p>
+          <ul class="meta-list">
+            <li>{{ icon("geo-alt") }} {{ job.location or "Location to be confirmed" }}</li>
+            <li>{{ icon("clock") }} {{ job.employment_type or "Type to be confirmed" }}</li>
+            <li>{{ icon("briefcase") }} {{ job.experience or "Experience to be confirmed" }}</li>
+            {% if job.closing_date and job.status == "open" %}<li>{{ icon("calendar-event") }} Closes {{ job.closing_date|format_date }}</li>{% endif %}
+          </ul>
+        </div>
+        <div class="job-card__aside">
+          {{ ui.status_badge(job.status) }}
+          <span class="link-arrow" aria-hidden="true">View role {{ icon("arrow-right") }}</span>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--light" aria-labelledby="offer-title">
+  <div class="container">
+    {{ ui.section_head(offer.eyebrow, offer.title, offer.lead, id="offer-title") }}
+    <div class="row g-4" data-reveal-stagger>
+      {% for f in offer.items %}<div class="col-sm-6 col-lg">{{ ui.feature_card(f) }}</div>{% endfor %}
+    </div>
+    <p class="text-muted-igo mt-4 mb-0 small">Equal opportunity, diversity and inclusion are among IGO's core values. <a href="/about">Learn more about IGO</a>.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="apply-title">
+  <div class="container">
+    <div class="row g-4 g-lg-5 align-items-center">
+      <div class="col-lg-6">{{ ui.section_head(apply.eyebrow, apply.title, apply.lead, id="apply-title") }}</div>
+      <div class="col-lg-6" data-reveal>
+        <div class="aside-card aside-card--dark">
+          <h3>Send your application</h3>
+          <dl class="def-list">
+            <div><dt>Email</dt><dd><a class="text-white" href="mailto:{{ site.careers_email }}?subject=Job%20application">{{ site.careers_email }}</a></dd></div>
+            <div><dt>Include</dt><dd>CV, role of interest, location and notice period</dd></div>
+          </dl>
+          {{ ui.btn("mailto:" ~ site.careers_email ~ "?subject=Job%20application", "Email your CV", "primary", "send", extra="w-100") }}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

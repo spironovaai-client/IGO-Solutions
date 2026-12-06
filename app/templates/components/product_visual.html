@@ -1,0 +1,123 @@
+{# Illustrative product interfaces (original SVG, not product screenshots). #}
+{% macro product_visual(product, caption=true, uid="") -%}
+{% set s = product.slug %}{% set gid = s ~ uid %}
+<figure class="product-visual" data-product-visual="{{ s }}">
+  <svg viewBox="0 0 480 320" role="img" aria-label="Illustration representing {{ product.name }}">
+    <defs>
+      <linearGradient id="pv-area-{{ gid }}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0277C4" stop-opacity=".35"/><stop offset="1" stop-color="#0277C4" stop-opacity="0"/></linearGradient>
+      <linearGradient id="pv-orange-{{ gid }}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FDA50F"/><stop offset="1" stop-color="#F7820C"/></linearGradient>
+    </defs>
+    <rect width="480" height="320" rx="16" fill="#fff"/>
+    <rect width="480" height="36" rx="16" fill="#EEF5FC"/><rect y="20" width="480" height="16" fill="#EEF5FC"/>
+    <circle cx="20" cy="18" r="4.5" fill="#F7820C"/><circle cx="35" cy="18" r="4.5" fill="#FDA50F"/><circle cx="50" cy="18" r="4.5" fill="#9FC9E8"/>
+    <text x="240" y="23" text-anchor="middle" class="pv-title">{{ product.name }}</text>
+    <rect y="36" width="92" height="284" fill="#F5F9FD"/>
+    <rect x="16" y="54" width="60" height="8" rx="4" fill="#0277C4" opacity=".85"/>
+    {% for i in range(5) %}<rect x="16" y="{{ 78 + i * 22 }}" width="{{ [48,56,40,52,44][i] }}" height="7" rx="3.5" fill="#C9D9EA"/>{% endfor %}
+    <g class="pv-body">
+    {% if s == "i-know" %}
+      {% for i in range(3) %}
+        <rect x="{{ 108 + i * 122 }}" y="52" width="110" height="56" rx="10" fill="#F2F8FE" stroke="#DCE8F5"/>
+        <rect x="{{ 120 + i * 122 }}" y="64" width="40" height="6" rx="3" fill="#9FB4CC"/>
+        <rect x="{{ 120 + i * 122 }}" y="80" width="{{ [58,46,64][i] }}" height="14" rx="4" fill="{{ ['#12336E','#0277C4','#F7820C'][i] }}"/>
+      {% endfor %}
+      <rect x="108" y="122" width="200" height="180" rx="10" fill="#F2F8FE"/>
+      {% for h in [60,92,74,120,104,138,88,126] %}
+        <rect class="pv-bar" x="{{ 124 + loop.index0 * 22 }}" y="{{ 286 - h }}" width="14" height="{{ h }}" rx="3" fill="{{ '#F7820C' if loop.index0 == 5 else '#0277C4' }}" opacity="{{ 1 if loop.index0 == 5 else 0.78 }}"/>
+      {% endfor %}
+      <rect x="320" y="122" width="144" height="180" rx="10" fill="#F2F8FE"/>
+      <path d="M332 268 L356 240 L380 252 L404 206 L428 220 L452 178 V290 H332 Z" fill="url(#pv-area-{{ gid }})"/>
+      <path class="pv-line" d="M332 268 L356 240 L380 252 L404 206 L428 220 L452 178" fill="none" stroke="#0277C4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="452" cy="178" r="5" fill="#F7820C"/>
+    {% elif s == "i-cats" %}
+      {% for i in range(6) %}
+        {% set y = 56 + i * 36 %}
+        <rect x="108" y="{{ y }}" width="356" height="28" rx="8" fill="#F5F9FD"/>
+        <circle cx="126" cy="{{ y + 14 }}" r="8" fill="{{ '#F7820C' if i == 3 else '#0277C4' }}"/>
+        <path d="M122 {{ y + 14 }} l3 3 l6 -6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <rect x="144" y="{{ y + 10 }}" width="{{ [180,150,200,170,140,190][i] }}" height="8" rx="4" fill="#C9D9EA"/>
+        <rect x="404" y="{{ y + 7 }}" width="48" height="14" rx="7" fill="{{ '#FDEBD3' if i == 3 else '#DDEEFB' }}"/>
+      {% endfor %}
+      <rect x="108" y="282" width="356" height="12" rx="6" fill="#E6EEF7"/>
+      <rect class="pv-progress" x="108" y="282" width="284" height="12" rx="6" fill="url(#pv-orange-{{ gid }})"/>
+    {% elif s == "i-perform" %}
+      <rect x="108" y="52" width="356" height="180" rx="10" fill="#F2F8FE"/>
+      <path d="M120 120 H452" stroke="#F7820C" stroke-width="2" stroke-dasharray="6 6"/>
+      <path d="M120 220 C 160 216 180 200 210 180 S 260 120 300 118 S 360 150 390 132 S 430 100 452 96 V222 H120 Z" fill="url(#pv-area-{{ gid }})"/>
+      <path class="pv-line" d="M120 220 C 160 216 180 200 210 180 S 260 120 300 118 S 360 150 390 132 S 430 100 452 96" fill="none" stroke="#0277C4" stroke-width="3" stroke-linecap="round"/>
+      {% for i in range(3) %}
+        <rect x="{{ 108 + i * 122 }}" y="246" width="110" height="56" rx="10" fill="#F5F9FD"/>
+        <circle cx="{{ 136 + i * 122 }}" cy="274" r="16" fill="none" stroke="#DCE8F5" stroke-width="6"/>
+        <circle cx="{{ 136 + i * 122 }}" cy="274" r="16" fill="none" stroke="{{ ['#0277C4','#12336E','#F7820C'][i] }}" stroke-width="6" stroke-dasharray="{{ [70,58,40][i] }} 101" transform="rotate(-90 {{ 136 + i * 122 }} 274)"/>
+        <rect x="{{ 162 + i * 122 }}" y="266" width="40" height="7" rx="3.5" fill="#9FB4CC"/>
+        <rect x="{{ 162 + i * 122 }}" y="279" width="28" height="7" rx="3.5" fill="#C9D9EA"/>
+      {% endfor %}
+    {% elif s == "i-endurance" %}
+      <rect x="108" y="52" width="160" height="170" rx="10" fill="#F2F8FE"/>
+      <path d="M138 206 V120 H238 V206 M132 120 H246 M150 120 L188 76 L226 120 M188 76 L130 116" fill="none" stroke="#0277C4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="170" y="150" width="36" height="18" rx="2" fill="#F7820C"/>
+      <path d="M182 128 V150 M194 128 V150" stroke="#12336E" stroke-width="2"/>
+      <rect x="280" y="52" width="184" height="170" rx="10" fill="#F2F8FE"/>
+      {% for i in range(5) %}
+        <rect x="292" y="{{ 70 + i * 28 }}" width="34" height="8" rx="4" fill="#9FB4CC"/>
+        <rect x="334" y="{{ 68 + i * 28 }}" width="118" height="12" rx="6" fill="#E3EDF8"/>
+        <rect class="pv-bar-h" x="334" y="{{ 68 + i * 28 }}" width="{{ [110,96,118,84,104][i] }}" height="12" rx="6" fill="{{ '#F7820C' if i == 3 else '#0277C4' }}"/>
+      {% endfor %}
+      <rect x="108" y="236" width="356" height="66" rx="10" fill="#F5F9FD"/>
+      <path class="pv-line" d="M120 270 H170 L180 248 L194 292 L206 262 L216 270 H300 L310 252 L322 288 L334 270 H452" fill="none" stroke="#0277C4" stroke-width="2.5" stroke-linejoin="round"/>
+    {% elif s == "i-bpm" %}
+      <rect x="108" y="52" width="356" height="250" rx="10" fill="#F5F9FD"/>
+      <path d="M108 136 H464 M108 220 H464" stroke="#DCE8F5" stroke-width="2"/>
+      <rect x="124" y="74" width="74" height="40" rx="8" fill="#12336E"/>
+      <rect x="236" y="74" width="74" height="40" rx="8" fill="#0277C4"/>
+      <path d="M386 72 L412 94 L386 116 L360 94 Z" fill="#FDA50F"/>
+      <rect x="236" y="158" width="74" height="40" rx="8" fill="#5AA9E6"/>
+      <rect x="360" y="158" width="74" height="40" rx="8" fill="#0277C4"/>
+      <rect x="236" y="242" width="74" height="40" rx="8" fill="#F7820C"/>
+      <g class="pv-flow" fill="none" stroke="#12336E" stroke-width="2.5" stroke-linecap="round">
+        <path d="M198 94 H230"/><path d="M310 94 H354"/><path d="M386 116 V152"/><path d="M360 178 H316"/><path d="M273 198 V236"/>
+      </g>
+      <g fill="#12336E"><path d="M230 89 l7 5 l-7 5 Z"/><path d="M354 89 l7 5 l-7 5 Z"/><path d="M381 152 l5 7 l5 -7 Z"/><path d="M316 173 l-7 5 l7 5 Z"/><path d="M268 236 l5 7 l5 -7 Z"/></g>
+    {% elif s == "i-smile" %}
+      {% for i in range(4) %}
+        {% set x = 108 + (i % 2) * 182 %}{% set y = 52 + (i // 2) * 104 %}
+        <rect x="{{ x }}" y="{{ y }}" width="174" height="94" rx="10" fill="#F2F8FE"/>
+        <circle cx="{{ x + 34 }}" cy="{{ y + 47 }}" r="20" fill="none" stroke="#DCE8F5" stroke-width="6"/>
+        <circle cx="{{ x + 34 }}" cy="{{ y + 47 }}" r="20" fill="none" stroke="{{ ['#0277C4','#12336E','#F7820C','#5AA9E6'][i] }}" stroke-width="6" stroke-dasharray="{{ [110,80,52,96][i] }} 126" transform="rotate(-90 {{ x + 34 }} {{ y + 47 }})"/>
+        <rect x="{{ x + 66 }}" y="{{ y + 32 }}" width="86" height="8" rx="4" fill="#9FB4CC"/>
+        <rect x="{{ x + 66 }}" y="{{ y + 50 }}" width="62" height="8" rx="4" fill="#C9D9EA"/>
+      {% endfor %}
+      <rect x="108" y="260" width="356" height="42" rx="10" fill="#FFF4E6"/>
+      <circle cx="132" cy="281" r="11" fill="url(#pv-orange-{{ gid }})"/>
+      <path d="M127 281 l4 4 l7 -8" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <rect x="152" y="276" width="150" height="10" rx="5" fill="#F3C48B"/>
+    {% elif s == "aicon" %}
+      <rect x="108" y="52" width="356" height="250" rx="10" fill="#0F2C5C"/>
+      {% set cx, cy = 286, 176 %}
+      {% for k in range(6) %}
+        {% set ang = (k * 60 - 90) %}
+        {% set nx = cx + 118 * ([0, 0.866, 0.866, 0, -0.866, -0.866][k]) %}{% set ny = cy + 92 * ([-1, -0.5, 0.5, 1, 0.5, -0.5][k]) %}
+        <path class="pv-link" d="M{{ cx }} {{ cy }} L{{ nx }} {{ ny }}" stroke="#5AA9E6" stroke-width="1.6" opacity=".6"/>
+        <rect x="{{ nx - 40 }}" y="{{ ny - 11 }}" width="80" height="22" rx="11" fill="#163E7A" stroke="#5AA9E6" stroke-width="1"/>
+        <text x="{{ nx }}" y="{{ ny + 4 }}" text-anchor="middle" class="pv-label">{{ product.modules[k] if product.modules|length > k else "" }}</text>
+      {% endfor %}
+      <circle cx="{{ cx }}" cy="{{ cy }}" r="30" fill="#0277C4"/>
+      <circle cx="{{ cx }}" cy="{{ cy }}" r="36" fill="none" stroke="#F7820C" stroke-width="2" stroke-dasharray="4 5"/>
+      <text x="{{ cx }}" y="{{ cy + 5 }}" text-anchor="middle" class="pv-label pv-label--strong">AI</text>
+    {% elif s == "rtls" %}
+      <rect x="108" y="52" width="356" height="250" rx="10" fill="#F2F8FE"/>
+      {% for r in range(4) %}{% for c in range(6) %}
+        <rect x="{{ 124 + c * 54 }}" y="{{ 70 + r * 56 }}" width="46" height="40" rx="4" fill="{{ '#DDEAF7' if (r + c) % 3 else '#C7DBF0' }}"/>
+      {% endfor %}{% endfor %}
+      <path d="M116 116 H456 M116 172 H456 M116 228 H456" stroke="#fff" stroke-width="6"/>
+      {% for x, y in [(206,116),(344,172),(260,228),(398,116)] %}
+        <circle cx="{{ x }}" cy="{{ y }}" r="22" fill="#F7820C" opacity=".14" class="pv-ping"/>
+        <circle cx="{{ x }}" cy="{{ y }}" r="6" fill="#F7820C"/>
+      {% endfor %}
+      <circle cx="152" cy="172" r="5" fill="#0277C4"/><circle cx="430" cy="228" r="5" fill="#0277C4"/><circle cx="300" cy="116" r="5" fill="#0277C4"/>
+    {% endif %}
+    </g>
+  </svg>
+  {% if caption %}<figcaption>Illustrative interface, not a product screenshot{% if show_placeholders %} (approved screenshots pending){% endif %}.</figcaption>{% endif %}
+</figure>
+{%- endmacro %}

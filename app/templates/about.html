@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% import "macros.html" as ui with context %}
+{% block content %}
+{% call ui.page_hero(page.hero) %}
+  <div class="btn-row">
+    {{ ui.btn("/contact", "Contact IGO", "primary") }}
+    {{ ui.btn("/careers", "Join the team", "outline-light") }}
+  </div>
+{% endcall %}
+
+{{ ui.review_panel([{"item": "Leadership approval", "detail": "Biographies were copy-edited from the profiles supplied on 16 November 2026. Each person should confirm their wording, title and photo before launch."}, {"item": "Founding year and company story", "detail": "One leadership profile states IGO was founded in 2007; confirm before using it here."}, {"item": "Approved team and office photography"}]) }}
+
+<section class="section" aria-labelledby="intro-title">
+  <div class="container">
+    <div class="row g-4 g-lg-5 align-items-center">
+      <div class="col-lg-7">
+        {{ ui.section_head("Who we are", "Ports, shipping and logistics technology specialists", id="intro-title") }}
+        <div class="prose" data-reveal>{% for para in page.intro %}<p>{{ para }}</p>{% endfor %}</div>
+      </div>
+      <div class="col-lg-5">
+        <div class="aside-card" data-reveal>
+          <div class="d-grid gap-4" data-reveal-stagger>
+            {% for m in page.stats %}{{ ui.stat(m, dark=false) }}{% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--dark" aria-labelledby="global-title">
+  <div class="innovation__bg" aria-hidden="true"></div>
+  <div class="container position-relative">
+    <div class="row g-4 g-lg-5 align-items-center">
+      <div class="col-lg-6 order-lg-2">
+        <div class="globe" data-globe
+             data-three-src="{{ static_url('vendor/three/three.module.min.js') }}"
+             aria-hidden="true">
+          <div class="globe__fallback">
+            <svg viewBox="0 0 400 400" focusable="false">
+              <defs><radialGradient id="gf" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#18A0F0" stop-opacity=".45"/><stop offset="1" stop-color="#053392" stop-opacity=".15"/></radialGradient></defs>
+              <circle cx="200" cy="200" r="170" fill="url(#gf)" stroke="rgba(159,201,232,.35)"/>
+              <ellipse cx="200" cy="200" rx="170" ry="60" fill="none" stroke="rgba(159,201,232,.2)"/>
+              <ellipse cx="200" cy="200" rx="60" ry="170" fill="none" stroke="rgba(159,201,232,.2)"/>
+              <ellipse cx="200" cy="200" rx="120" ry="170" fill="none" stroke="rgba(159,201,232,.15)"/>
+              <path d="M30 200 H370 M200 30 V370" stroke="rgba(159,201,232,.15)"/>
+              {% for x, y in [(250,170),(210,150),(170,140),(150,250),(290,190),(240,175),(300,290),(330,300),(235,190)] %}<circle cx="{{ x }}" cy="{{ y }}" r="5" fill="#FDA50F"/>{% endfor %}
+            </svg>
+          </div>
+          <script type="application/json" data-globe-data>{{ globe_data | tojson }}</script>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        {{ ui.section_head("Global delivery", "Project experience across five regions", "IGO highlights project experience in the countries below, supported by offices in India, the UAE, the Isle of Man, Australia and New Zealand.", id="global-title", dark=true) }}
+        <div class="legend" aria-hidden="true"><span><span class="dot"></span> Project delivery</span><span><span class="dot dot--office"></span> Office location</span></div>
+        <h3 class="visually-hidden">Countries with project delivery experience</h3>
+        <ul class="country-list" data-reveal-stagger>
+          {% set office_regions = site.offices|map(attribute="region")|list %}
+          {% for c in site.delivery_countries %}
+          <li data-reveal-item><span class="dot{% if c.name in office_regions %} dot--office{% endif %}" aria-hidden="true"></span>{{ c.name }}{% if c.name in office_regions %}<span class="visually-hidden"> (office location)</span>{% endif %}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="values-title">
+  <div class="container">
+    {{ ui.section_head("Our values", "What guides how we work", center=true, id="values-title") }}
+    <div class="row g-4 justify-content-center" data-reveal-stagger>
+      {% for v in page.values %}
+      <div class="col-6 col-md-4 col-lg">
+        <div class="value-card" data-reveal-item><span class="icon-badge">{{ icon(v.icon) }}</span><h3>{{ v.title }}</h3></div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--light" aria-labelledby="diff-title">
+  <div class="container">
+    <div class="row g-4 g-lg-5 align-items-center">
+      <div class="col-lg-5">{{ ui.section_head("What sets us apart", "Specialists, not generalists", "IGO focuses on ports and terminals, bringing domain knowledge and technical delivery together.", id="diff-title") }}</div>
+      <div class="col-lg-7">
+        <ul class="pill-list mt-0" data-reveal-stagger>
+          {% for d in page.differentiators %}<li data-reveal-item><span class="pill-list__icon">{{ icon(d.icon) }}</span>{{ d.title }}</li>{% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if leaders %}
+<section class="section" aria-labelledby="leaders-title">
+  <div class="container">
+    <div class="row g-4 g-lg-5 align-items-center">
+      <div class="col-lg-5">
+        {{ ui.section_head("Leadership", "The team leading IGO", "Founders and leaders with experience across terminal automation programmes, project delivery, quality assurance and people.", id="leaders-title") }}
+        <div data-reveal>{{ ui.btn("/leadership", "Meet the leadership team", "secondary") }}</div>
+      </div>
+      <div class="col-lg-7">{{ ui.leader_mosaic(leaders) }}</div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section section--light" aria-labelledby="timeline-title">
+  <div class="container">
+    <div class="row g-4 g-lg-5">
+      <div class="col-lg-4">{{ ui.section_head("Milestones", "Key moments", "Dated milestones from IGO's published news and certification records.", id="timeline-title") }}</div>
+      <div class="col-lg-8">
+        <ol class="timeline">
+          {% for m in page.milestones %}
+          {% if not m.placeholder or show_placeholders %}
+          <li class="timeline__item{% if m.placeholder %} timeline__item--placeholder{% endif %}" data-reveal>
+            <span class="timeline__dot" aria-hidden="true"></span>
+            <div class="timeline__card">
+              <p class="timeline__date">{{ m.date_label }}{% if m.placeholder %} · content pending{% endif %}</p>
+              <h3>{{ m.title }}</h3>
+              <p>{{ m.text }}</p>
+              {% if m.link %}<a class="link-arrow" href="{{ m.link }}">Read more {{ icon("arrow-right") }}</a>{% endif %}
+            </div>
+          </li>
+          {% endif %}
+          {% endfor %}
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="offices-title">
+  <div class="container">
+    {{ ui.section_head("Offices", "Where to find us", id="offices-title") }}
+    {% include "components/offices.html" %}
+  </div>
+</section>
+
+{{ ui.cta_band("Work with IGO Solutions", "Whether you're planning a terminal technology initiative or looking for a specialist partner, we'd like to hear from you.", "Let's talk") }}
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{{ static_url('js/globe.js') }}"></script>
+{% endblock %}

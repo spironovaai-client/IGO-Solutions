@@ -1,0 +1,279 @@
+{# Reusable UI components. Import with: {% import "macros.html" as ui with context %} #}
+
+{% macro eyebrow(text, dark=false) -%}
+  <p class="eyebrow{% if dark %} eyebrow--dark{% endif %}">{{ text }}</p>
+{%- endmacro %}
+
+{% macro section_head(eyebrow_text, title, lead=None, id=None, center=false, dark=false, level=2) -%}
+  <div class="section-head{% if center %} section-head--center{% endif %}" data-reveal>
+    {% if eyebrow_text %}{{ eyebrow(eyebrow_text, dark) }}{% endif %}
+    <h{{ level }} class="section-title"{% if id %} id="{{ id }}"{% endif %}>{{ title }}</h{{ level }}>
+    {% if lead %}<p class="section-lead">{{ lead }}</p>{% endif %}
+  </div>
+{%- endmacro %}
+
+{% macro btn(href, label, variant="primary", icon_name="arrow-right", extra="", attrs="") -%}
+  <a class="btn-igo btn-igo--{{ variant }} {{ extra }}" href="{{ href }}" {{ attrs|safe }}>
+    <span>{{ label }}</span>{% if icon_name %}{{ icon(icon_name, "btn-igo__icon") }}{% endif %}
+  </a>
+{%- endmacro %}
+
+{% macro breadcrumbs(items) -%}
+  {% if items %}
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <ol>
+      {% for label, href in items %}
+        {% if loop.last %}
+          <li aria-current="page">{{ label }}</li>
+        {% else %}
+          <li><a href="{{ href }}">{% if loop.first %}{{ icon("house-door", "me-1") }}{% endif %}{{ label }}</a></li>
+        {% endif %}
+      {% endfor %}
+    </ol>
+  </nav>
+  {% endif %}
+{%- endmacro %}
+
+{% macro page_hero(hero, icon_name=None, aside=None, compact=false, aside_mobile=false) -%}
+  <section class="page-hero{% if compact %} page-hero--compact{% endif %}" aria-labelledby="page-title">
+    <div class="page-hero__bg" aria-hidden="true">
+      <div class="page-hero__grid"></div>
+      <svg class="page-hero__swoosh" viewBox="0 0 600 400" preserveAspectRatio="xMaxYMid slice">
+        <defs>
+          <linearGradient id="ph-orange" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FDA50F"/><stop offset="1" stop-color="#E45301"/></linearGradient>
+          <linearGradient id="ph-blue" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#053392"/><stop offset="1" stop-color="#18A0F0"/></linearGradient>
+        </defs>
+        <path d="M120 420 C 260 300, 380 120, 640 40" fill="none" stroke="url(#ph-blue)" stroke-width="22" stroke-linecap="round" opacity=".45" data-draw/>
+        <path d="M200 440 C 330 330, 470 240, 660 210" fill="none" stroke="url(#ph-orange)" stroke-width="11" stroke-linecap="round" opacity=".75" data-draw/>
+        <circle cx="520" cy="96" r="5" fill="#FDA50F" class="blink"/>
+      </svg>
+    </div>
+    <div class="container position-relative">
+      {{ breadcrumbs(meta.breadcrumbs) }}
+      <div class="row align-items-center g-4 g-lg-5">
+        <div class="{% if aside %}col-lg-7{% else %}col-lg-9 col-xl-8{% endif %}">
+          <div class="page-hero__content" data-hero-reveal>
+            {% if icon_name %}<span class="icon-badge icon-badge--hero mb-3">{{ icon(icon_name) }}</span>{% endif %}
+            {{ eyebrow(hero.eyebrow, true) }}
+            <h1 class="page-hero__title" id="page-title">{{ hero.title }}</h1>
+            {% if hero.lead %}<p class="page-hero__lead">{{ hero.lead }}</p>{% endif %}
+            {% if caller is defined %}{{ caller() }}{% endif %}
+          </div>
+        </div>
+        {% if aside %}<div class="col-lg-5{% if aside_mobile %} order-first order-lg-last{% else %} d-none d-lg-block{% endif %}">{{ aside }}</div>{% endif %}
+      </div>
+    </div>
+  </section>
+{%- endmacro %}
+
+{% macro placeholder(title, detail=None, kind="Content pending") -%}
+  {% if show_placeholders %}
+  <div class="placeholder-block" role="note">
+    <span class="placeholder-block__tag">{{ icon("hourglass-split") }} {{ kind }}</span>
+    <p class="placeholder-block__title">{{ title }}</p>
+    {% if detail %}<p class="placeholder-block__detail">{{ detail }}</p>{% endif %}
+  </div>
+  {% endif %}
+{%- endmacro %}
+
+{% macro review_panel(pending, notes=[]) -%}
+  {% if show_placeholders and (pending or notes) %}
+  <aside class="review-panel" aria-label="Content review notes">
+    <div class="container">
+      <details>
+        <summary>{{ icon("info-circle") }} <strong>Content review:</strong> {{ pending|length }} item{{ "s" if pending|length != 1 }} awaiting client input</summary>
+        <ul>
+          {% for p in pending %}<li><strong>{{ p.item }}</strong>{% if p.detail %} — {{ p.detail }}{% endif %}</li>{% endfor %}
+          {% for n in notes %}<li>{{ n }}</li>{% endfor %}
+        </ul>
+        <p class="review-panel__hint">Visible outside production only (SHOW_CONTENT_PLACEHOLDERS).</p>
+      </details>
+    </div>
+  </aside>
+  {% endif %}
+{%- endmacro %}
+
+{% macro service_card(service, index) -%}
+  <article class="service-card" data-reveal-item>
+    <span class="service-card__index" aria-hidden="true">{{ "%02d"|format(index) }}</span>
+    <span class="icon-badge">{{ icon(service.icon) }}</span>
+    <h3 class="service-card__title"><a class="stretched-link" href="/services/{{ service.slug }}">{{ service.title }}</a></h3>
+    <p class="service-card__text">{{ service.summary }}</p>
+    <ul class="service-card__list">
+      {% for c in service.capabilities[:3] %}<li>{{ c.title }}</li>{% endfor %}
+    </ul>
+    <span class="link-arrow" aria-hidden="true">Explore service {{ icon("arrow-right") }}</span>
+  </article>
+{%- endmacro %}
+
+{% macro product_card(product, compact=false) -%}
+  <article class="product-card{% if compact %} product-card--compact{% endif %}" data-reveal-item>
+    <div class="product-card__top">
+      <span class="icon-badge icon-badge--soft">{{ icon(product.icon) }}</span>
+      <span class="chip">{{ product.category }}</span>
+    </div>
+    <h3 class="product-card__title"><a class="stretched-link" href="/products/{{ product.slug }}">{{ product.name }}</a></h3>
+    <p class="product-card__tagline">{{ product.tagline }}</p>
+    {% if not compact %}<p class="product-card__text">{{ product.summary }}</p>{% endif %}
+    <span class="link-arrow" aria-hidden="true">View product {{ icon("arrow-right") }}</span>
+  </article>
+{%- endmacro %}
+
+{% macro stat(metric, dark=true) -%}
+  <div class="stat{% if dark %} stat--dark{% endif %}" data-reveal-item>
+    <p class="stat__value">
+      {%- if metric.display -%}
+        <span>{{ metric.display }}</span>
+      {%- else -%}
+        {{ metric.prefix }}<span data-count="{{ metric.value }}" data-decimals="{{ metric.decimals }}">{{ metric.value|number(metric.decimals) }}</span>{{ metric.suffix }}
+      {%- endif -%}
+    </p>
+    <p class="stat__label">{{ metric.label }}</p>
+  </div>
+{%- endmacro %}
+
+{% macro feature_card(f, variant="") -%}
+  <div class="feature-card {{ variant }}" data-reveal-item>
+    {% if f.icon %}<span class="icon-badge icon-badge--soft">{{ icon(f.icon) }}</span>{% endif %}
+    <h3 class="feature-card__title">{{ f.title }}</h3>
+    {% if f.text %}<p class="feature-card__text">{{ f.text }}</p>{% endif %}
+    {% if f.related %}
+      <p class="feature-card__links">
+        {% for slug in f.related %}{% set p = (nav_products|selectattr("slug", "equalto", slug)|first) %}{% if p %}<a class="chip chip--link" href="/products/{{ p.slug }}">{{ p.name }}</a>{% endif %}{% endfor %}
+      </p>
+    {% endif %}
+  </div>
+{%- endmacro %}
+
+{% macro check_list(items, cls="") -%}
+  <ul class="check-list {{ cls }}">
+    {% for item in items %}<li>{{ icon("check2", "check-list__icon") }}<span>{{ item }}</span></li>{% endfor %}
+  </ul>
+{%- endmacro %}
+
+{% macro news_card(article) -%}
+  <article class="news-card" data-reveal-item>
+    {% if article.cover_image %}
+    <div class="news-card__media">
+      <img src="{{ article.cover_image_small }}" srcset="{{ article.cover_image_small }} 800w, {{ article.cover_image }} 1600w"
+           sizes="(min-width: 992px) 420px, 100vw" width="{{ article.cover_width }}" height="{{ article.cover_height }}"
+           alt="{{ article.cover_alt or '' }}" loading="lazy" decoding="async">
+    </div>
+    {% endif %}
+    <div class="news-card__meta">
+      <span class="chip">{{ article.category }}</span>
+      <time {% if article.date %}datetime="{{ article.date.isoformat() }}"{% endif %}>{{ article.date|format_date(article.date_precision) }}</time>
+    </div>
+    <h3 class="news-card__title"><a class="stretched-link" href="/news/{{ article.slug }}">{{ article.title }}</a></h3>
+    <p class="news-card__text">{{ article.summary }}</p>
+    <span class="link-arrow" aria-hidden="true">Read more {{ icon("arrow-right") }}</span>
+  </article>
+{%- endmacro %}
+
+{% macro tender_card(tender) -%}
+  <article class="news-card news-card--tender" data-reveal-item>
+    <div class="news-card__meta">
+      <span class="chip chip--orange">Tender</span>
+      <time datetime="{{ tender.published_on.isoformat() }}">{{ tender.published_on|format_date }}</time>
+    </div>
+    <h3 class="news-card__title"><a class="stretched-link" href="/tenders">{{ tender.title }}</a></h3>
+    <p class="news-card__text">{{ tender.description }}</p>
+    <span class="link-arrow" aria-hidden="true">View tender {{ icon("arrow-right") }}</span>
+  </article>
+{%- endmacro %}
+
+{% macro status_badge(status) -%}
+  {% if status == "open" %}<span class="status status--open">{{ icon("check-circle-fill") }} Open</span>
+  {% elif status == "closed" %}<span class="status status--closed">Closed</span>
+  {% else %}<span class="status status--pending">{{ icon("hourglass-split") }} Status to be confirmed</span>{% endif %}
+{%- endmacro %}
+
+{% macro cta_band(title, lead, eyebrow_text="Let's talk", primary_href="/contact", primary_label="Contact us", secondary_href="/products", secondary_label="Explore products") -%}
+  <section class="cta-band" aria-labelledby="cta-title">
+    <div class="cta-band__bg" aria-hidden="true">
+      <span class="cta-band__orb cta-band__orb--blue"></span>
+      <span class="cta-band__orb cta-band__orb--orange"></span>
+      <div class="cta-band__grid"></div>
+    </div>
+    <div class="container position-relative">
+      <div class="row align-items-center g-4 g-lg-5">
+        <div class="col-lg-7" data-reveal>
+          {{ eyebrow(eyebrow_text, true) }}
+          <h2 class="cta-band__title" id="cta-title">{{ title }}</h2>
+          <p class="cta-band__lead">{{ lead }}</p>
+          <div class="btn-row">
+            {{ btn(primary_href, primary_label, "primary") }}
+            {{ btn(secondary_href, secondary_label, "outline-light") }}
+          </div>
+        </div>
+        <div class="col-lg-5" data-reveal>
+          <ul class="cta-band__contacts">
+            <li>{{ icon("envelope") }}<span><small>General enquiries</small><a href="mailto:{{ site.email }}">{{ site.email }}</a></span></li>
+            <li>{{ icon("telephone") }}<span><small>Telephone</small><a href="tel:{{ site.phone_href }}">{{ site.phone }}</a></span></li>
+            <li>{{ icon("person-badge") }}<span><small>Careers</small><a href="mailto:{{ site.careers_email }}">{{ site.careers_email }}</a></span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+{%- endmacro %}
+
+{% macro related_products_section(products, title="Related products") -%}
+  {% if products %}
+  <section class="section section--light" aria-labelledby="related-products">
+    <div class="container">
+      {{ section_head("Explore further", title, id="related-products") }}
+      <div class="row g-4" data-reveal-stagger>
+        {% for p in products %}<div class="col-md-6 col-lg-4">{{ product_card(p, compact=true) }}</div>{% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+{%- endmacro %}
+
+{# Leadership portrait. Framing (--fx, --fy, --zoom) comes from validated integers only. #}
+{% macro portrait(p, sizes="(min-width: 992px) 360px, (min-width: 576px) 50vw, 100vw", cls="", eager=false, decorative=false) -%}
+  <div class="portrait {{ cls }}" style="{{ p.photo_style }}">
+    {% if p.photo %}
+    <img src="{{ p.photo_small }}" srcset="{{ p.photo_srcset }}" sizes="{{ sizes }}"
+         width="{{ p.photo_width or 960 }}" height="{{ p.photo_height or 1200 }}" alt="{{ '' if decorative else p.photo_alt }}"
+         {% if eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
+    {% else %}
+    <span class="portrait__initials" aria-hidden="true">{{ p.name|initials }}</span>
+    {% endif %}
+  </div>
+{%- endmacro %}
+
+{% macro leader_card(p) -%}
+  <article class="leader-card" data-reveal-item>
+    <div class="leader-card__media">{{ portrait(p, sizes="(min-width: 992px) 380px, (min-width: 576px) 50vw, 100vw", decorative=true) }}</div>
+    <div class="leader-card__body">
+      <p class="leader-card__role">{{ p.role }}</p>
+      <h3 class="leader-card__name"><a class="stretched-link" href="/leadership/{{ p.slug }}">{{ p.name }}</a></h3>
+      <p class="leader-card__summary">{{ p.summary }}</p>
+      {% if p.focus_areas %}<ul class="leader-card__tags" aria-label="Focus areas">{% for f in p.focus_areas[:3] %}<li>{{ f }}</li>{% endfor %}</ul>{% endif %}
+      <span class="link-arrow" aria-hidden="true">View profile {{ icon("arrow-right") }}</span>
+    </div>
+  </article>
+{%- endmacro %}
+
+{% macro leader_mosaic(leaders, cls="") -%}
+  <ul class="leader-mosaic {{ cls }}" data-reveal-stagger>
+    {% for p in leaders %}
+    <li class="leader-mosaic__item{% if p.team == 'founders' %} leader-mosaic__item--founder{% endif %}" data-reveal-item>
+      <a href="/leadership/{{ p.slug }}">
+        {{ portrait(p, sizes="72px", decorative=true) }}
+        <span class="leader-mosaic__text"><strong>{{ p.name }}</strong><small>{{ p.role }}</small></span>
+        {{ icon("arrow-right", "leader-mosaic__arrow") }}
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+{%- endmacro %}
+
+{% macro emblem(size=44, cls="", eager=false) -%}
+  <picture>
+    <source type="image/webp" srcset="{{ static_url('images/branding/igo-emblem-96.webp') }} 96w, {{ static_url('images/branding/igo-emblem-192.webp') }} 192w" sizes="{{ size }}px">
+    <img class="{{ cls }}" src="{{ static_url('images/branding/igo-emblem-96.png') }}" width="{{ size }}" height="{{ size }}" alt="" {% if not eager %}loading="lazy"{% endif %} decoding="async">
+  </picture>
+{%- endmacro %}

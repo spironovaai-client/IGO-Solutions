@@ -1,0 +1,17 @@
+.venv
+.git
+.pytest_cache
+__pycache__
+var
+tests
+docs
+scripts
+content
+deployment/certs
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+.wrangler
+node_modules
+*.md

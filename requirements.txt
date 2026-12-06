@@ -1,0 +1,24 @@
+# Runtime dependencies (pinned). Install: pip install -r requirements.txt
+fastapi==0.162.0
+starlette==1.10.0
+uvicorn[standard]==0.54.0
+jinja2==3.1.6
+pydantic==2.14.3
+pydantic-settings==2.16.3
+email-validator==2.4.0
+python-multipart==0.0.33
+# Admin dashboard: database, migrations, password hashing, image processing
+sqlalchemy==2.1.6
+alembic==1.20.1
+psycopg[binary]==3.3.6
+argon2-cffi==25.1.0
+pillow==13.0.0
+# Vercel Blob image storage (used only with MEDIA_STORAGE=blob, i.e. on Vercel).
+# Transitive packages are pinned too, to releases at least two weeks old.
+vercel-blob==0.5.1
+vercel-internal-core==0.2.2
+vercel-oidc==0.11.0
+vercel-headers==0.7.2
+httpx2==2.16.0
+httpcore2==2.16.0
+truststore==0.10.5

@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% import "macros.html" as ui with context %}
+{% block content %}
+{% set apply_href = "mailto:" ~ site.careers_email ~ "?subject=" ~ ("Application: " ~ job.title)|urlencode %}
+{% set hero = {"eyebrow": "Careers", "title": job.title, "lead": job.summary} %}
+{% call ui.page_hero(hero, icon_name="code-slash") %}
+  <div class="page-hero__meta">
+    <span class="chip">{{ icon("geo-alt") }} {{ job.location or "Location to be confirmed" }}</span>
+    <span class="chip">{{ icon("clock") }} {{ job.employment_type or "Type to be confirmed" }}</span>
+    <span class="chip">{{ icon("briefcase") }} {{ job.experience or "Experience to be confirmed" }}</span>
+  </div>
+{% endcall %}
+{{ ui.review_panel(job.pending, job.review_notes) }}
+
+<section class="section" aria-labelledby="role-title">
+  <div class="container">
+    <div class="row g-4 g-lg-5">
+      <div class="col-lg-8">
+        <div class="stack-lg">
+          <div data-reveal>
+            <h2 class="subsection-title" id="role-title">About the role</h2>
+            <p class="lead-text">{{ job.summary }}</p>
+            {% if job.status == "closed" %}
+            <div class="callout callout--warning mt-3">{{ icon("calendar-x") }}<p>This vacancy is now closed. You're welcome to send your CV to <a href="mailto:{{ site.careers_email }}">{{ site.careers_email }}</a> for future openings.</p></div>
+            {% elif job.status != "open" %}
+            <div class="callout callout--warning mt-3">{{ icon("info-circle") }}<p>We are confirming whether this vacancy is currently open. You are welcome to send your CV to <a href="mailto:{{ site.careers_email }}">{{ site.careers_email }}</a> in the meantime.</p></div>
+            {% elif job.closing_date %}
+            <div class="callout mt-3">{{ icon("calendar-event") }}<p>Applications close on <strong>{{ job.closing_date|format_date }}</strong>.</p></div>
+            {% endif %}
+          </div>
+          <div data-reveal>
+            <h2 class="subsection-title">Skills</h2>
+            {% if job.skills %}<ul class="tag-cloud">{% for s in job.skills %}<li>{{ s }}</li>{% endfor %}</ul>{% endif %}
+            {% if job.skills_note %}<p class="text-muted-igo mt-3 mb-0">{{ job.skills_note }}</p>{% endif %}
+          </div>
+          {% if job.experience %}
+          <div data-reveal>
+            <h2 class="subsection-title">Experience</h2>
+            <p class="mb-0">{{ job.experience }} of relevant experience.</p>
+          </div>
+          {% endif %}
+          <div data-reveal>
+            <h2 class="subsection-title">What we offer</h2>
+            {{ ui.check_list(page.sections[0].items|map(attribute="title")|list) }}
+          </div>
+          {% if job.responsibilities %}
+          <div data-reveal>
+            <h2 class="subsection-title">Responsibilities</h2>
+            {{ ui.check_list(job.responsibilities) }}
+          </div>
+          {% else %}
+          {{ ui.placeholder("Responsibilities", "Day-to-day responsibilities for this role, to be confirmed with IGO HR.") }}
+          {% endif %}
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <aside class="aside-card" aria-labelledby="summary-title">
+          <h2 id="summary-title">Role summary</h2>
+          <dl class="def-list">
+            <div><dt>Status</dt><dd>{{ ui.status_badge(job.status) }}</dd></div>
+            <div><dt>Location</dt><dd>{{ job.location or "To be confirmed" }}</dd></div>
+            <div><dt>Employment type</dt><dd>{{ job.employment_type or "To be confirmed" }}</dd></div>
+            <div><dt>Experience</dt><dd>{{ job.experience or "To be confirmed" }}</dd></div>
+            <div><dt>Closing date</dt><dd>{% if job.closing_date %}{{ job.closing_date|format_date }}{% elif job.status == "open" %}Open until filled{% else %}To be confirmed{% endif %}</dd></div>
+          </dl>
+          {{ ui.btn(apply_href, "Apply by email", "primary", "send", extra="w-100") }}
+          <p class="form-hint mt-3 mb-0">Send your CV to {{ site.careers_email }} with the role title in the subject line.</p>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if other_jobs %}
+<section class="section section--light section--tight" aria-labelledby="other-title">
+  <div class="container">
+    <h2 class="subsection-title" id="other-title">Other roles</h2>
+    <ul class="link-list link-list--narrow">
+      {% for j in other_jobs %}<li><a href="/careers/{{ j.slug }}"><span>{{ j.title }}</span>{{ icon("arrow-right") }}</a></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

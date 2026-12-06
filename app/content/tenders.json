@@ -1,0 +1,27 @@
+[
+  {
+    "slug": "green-it-office-tiruchirappalli",
+    "order": 1,
+    "title": "Proposed green-certified corporate IT office building, K K Nagar, Tiruchirappalli",
+    "published_on": "2025-12-10",
+    "deadline": null,
+    "status": "unverified",
+    "location": "K K Nagar, Tiruchirappalli, Tamil Nadu, India",
+    "description": "Tender for a proposed green-certified corporate IT office building in K K Nagar, Tiruchirappalli.",
+    "documents": [
+      {"label": "Tender documents (hosted on SharePoint; link pending verification)", "url": null}
+    ],
+    "contact": null,
+    "legacy_urls": [],
+    "sources": [{"label": "Current website: Tenders", "url": "https://igosolutions.eu/tenders.html"}],
+    "pending": [
+      {"item": "Tender status and closing date", "detail": "The listing is dated 10 December 2025; confirm whether it is still open."},
+      {"item": "Document links", "detail": "Verify SharePoint access and file integrity, or host approved copies on the site."},
+      {"item": "Enquiry contact"}
+    ],
+    "seo": {
+      "title": "Tender: Green-Certified IT Office, Tiruchirappalli",
+      "description": "Tender for a proposed green-certified corporate IT office building in K K Nagar, Tiruchirappalli, published 10 December 2025."
+    }
+  }
+]

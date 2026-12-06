@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% import "macros.html" as ui with context %}
+{% block content %}
+{{ ui.page_hero(page.hero) }}
+{{ ui.review_panel(page.pending) }}
+
+<section class="section" aria-labelledby="articles-title">
+  <div class="container">
+    {{ ui.section_head("Latest", "Articles and coverage", id="articles-title") }}
+    <div class="row g-4" data-reveal-stagger>
+      {% for a in articles %}<div class="col-md-6 col-lg-4">{{ ui.news_card(a) }}</div>{% endfor %}
+      {% if show_placeholders %}<div class="col-md-6 col-lg-4">{{ ui.placeholder("Recent news", "New announcements since 2021, with images and full approved copy, to be supplied by IGO.") }}</div>{% endif %}
+    </div>
+  </div>
+</section>
+
+{% if tenders %}
+<section class="section section--light" aria-labelledby="tenders-title">
+  <div class="container">
+    <div class="section-head-row">
+      {{ ui.section_head("Tenders", "Tender announcements", id="tenders-title") }}
+      <div data-reveal>{{ ui.btn("/tenders", "All tenders", "ghost") }}</div>
+    </div>
+    <div class="row g-4" data-reveal-stagger>
+      {% for t in tenders %}<div class="col-md-6 col-lg-4">{{ ui.tender_card(t) }}</div>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{{ ui.cta_band("Media and partnership enquiries", "For press, partnership or general enquiries, contact the IGO team.", "Get in touch", "/contact", "Contact us", "/about", "About IGO") }}
+{% endblock %}

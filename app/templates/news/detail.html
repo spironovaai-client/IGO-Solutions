@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% import "macros.html" as ui with context %}
+{% block content %}
+{% set hero = {"eyebrow": article.category, "title": article.title, "lead": None} %}
+{% call ui.page_hero(hero, compact=true) %}
+  <div class="page-hero__meta">
+    <span class="chip">{{ icon("calendar-event") }} <time {% if article.date %}datetime="{{ article.date.isoformat() }}"{% endif %}>{{ article.date|format_date(article.date_precision) }}</time></span>
+    <span class="chip">{{ icon("newspaper") }} {{ article.category }}</span>
+  </div>
+{% endcall %}
+{{ ui.review_panel(article.pending, article.review_notes) }}
+
+<section class="section" aria-label="Article">
+  <div class="container">
+    <div class="row g-4 g-lg-5">
+      <article class="col-lg-8">
+        {% if article.cover_image %}
+        <figure class="article-cover">
+          <img src="{{ article.cover_image }}" srcset="{{ article.cover_image_small }} 800w, {{ article.cover_image }} 1600w"
+               sizes="(min-width: 992px) 800px, 100vw" width="{{ article.cover_width }}" height="{{ article.cover_height }}"
+               alt="{{ article.cover_alt or '' }}" fetchpriority="high" decoding="async">
+        </figure>
+        {% endif %}
+        <div class="prose" data-reveal>
+          <p>{{ article.summary }}</p>
+          {% for para in article.body %}<p>{{ para }}</p>{% endfor %}
+        </div>
+        {% if article.modules %}
+        <div class="mt-4" data-reveal>
+          <h2 class="subsection-title">AICON modules discussed</h2>
+          <ul class="tag-cloud">{% for m in article.modules %}<li>{{ m }}</li>{% endfor %}</ul>
+        </div>
+        {% endif %}
+        {% if article.topics %}
+        <div class="mt-5" data-reveal>
+          <h2 class="subsection-title">Topics</h2>
+          {{ ui.check_list(article.topics) }}
+        </div>
+        {% endif %}
+        {% if article.rights_note %}
+        <div class="callout mt-4" data-reveal>{{ icon("info-circle") }}<p>{{ article.rights_note }}</p></div>
+        {% endif %}
+        {% if show_placeholders %}<div class="mt-4">{{ ui.placeholder("Full approved article", "Complete copy, image and canonical source link, to be supplied by IGO.") }}</div>{% endif %}
+      </article>
+      <div class="col-lg-4">
+        <aside class="aside-card" aria-labelledby="related-title">
+          {% if related_products %}
+          <h2 id="related-title">Related products</h2>
+          <ul class="link-list mb-4">
+            {% for p in related_products %}<li><a href="/products/{{ p.slug }}"><span>{{ icon(p.icon, "me-2") }}{{ p.name }}</span>{{ icon("arrow-right") }}</a></li>{% endfor %}
+          </ul>
+          {% endif %}
+          {% if related %}
+          <h2 {% if not related_products %}id="related-title"{% endif %}>Related articles</h2>
+          <ul class="link-list">
+            {% for r in related %}<li><a href="/news/{{ r.slug }}"><span>{{ r.title }}</span>{{ icon("arrow-right") }}</a></li>{% endfor %}
+          </ul>
+          {% endif %}
+          <a class="link-arrow mt-4" href="/news">{{ icon("arrow-left") }} All news</a>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

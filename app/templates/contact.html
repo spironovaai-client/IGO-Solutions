@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+{% import "macros.html" as ui with context %}
+{% block content %}
+{{ ui.page_hero(page.hero) }}
+{{ ui.review_panel(page.pending) }}
+
+{% macro field_error(name) -%}
+  <p class="field-error" id="{{ name }}-error" data-error-for="{{ name }}">{% if errors[name] %}{{ icon("exclamation-circle") }}<span>{{ errors[name] }}</span>{% endif %}</p>
+{%- endmacro %}
+{% macro invalid(name) -%}{% if errors[name] %} aria-invalid="true"{% endif %}{%- endmacro %}
+
+<section class="section" aria-labelledby="form-title">
+  <div class="container">
+    <div class="row g-4 g-lg-5">
+      <div class="col-lg-7">
+        <div class="form-card" data-contact-card>
+          <h2 id="form-title">Send us a message</h2>
+          <p class="text-muted-igo mb-4">Fields marked <span class="text-nowrap">with <abbr title="required" class="text-decoration-none">*</abbr></span> are required. We'll only use your details to respond to your enquiry.</p>
+
+          {% if not email_available %}
+          <div class="form-alert form-alert--info" role="status">{{ icon("info-circle") }}<p>Online enquiries are temporarily unavailable. Please email <a href="mailto:{{ site.email }}">{{ site.email }}</a> or call <a href="tel:{{ site.phone_href }}">{{ site.phone }}</a>.</p></div>
+          {% endif %}
+          {% if dev_email and show_placeholders %}
+          <div class="form-alert form-alert--info" role="note">{{ icon("info-circle") }}<p><strong>Development mode:</strong> submissions are saved to <code>var/outbox/</code> and not emailed. Configure SMTP for real delivery.</p></div>
+          {% endif %}
+
+          <div class="form-alert form-alert--error" role="alert" tabindex="-1" data-form-alert {% if not form_error %}hidden{% endif %}>
+            {{ icon("exclamation-triangle") }}
+            <div>
+              <p data-form-alert-text>{{ form_error or "" }}</p>
+              <ul data-form-alert-list>{% for name, msg in errors.items() %}<li><a href="#{{ name }}">{{ msg }}</a></li>{% endfor %}</ul>
+            </div>
+          </div>
+
+          <form method="post" action="/contact" novalidate data-contact-form
+                data-lottie-src="{{ static_url('vendor/lottie/lottie_light.min.js') }}"
+                data-success-anim="{{ static_url('animations/success-check.json') }}"
+                data-loading-anim="{{ static_url('animations/loading-dots.json') }}">
+            <input type="hidden" name="{{ csrf_field }}" value="{{ csrf_token }}" data-csrf>
+            <div class="hp-field" aria-hidden="true">
+              <label for="{{ honeypot_field }}">Leave this field empty</label>
+              <input type="text" id="{{ honeypot_field }}" name="{{ honeypot_field }}" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="row g-3 g-md-4">
+              <div class="col-md-6">
+                <label class="form-label" for="full_name">Full name<span class="req" aria-hidden="true">*</span></label>
+                <input class="form-control" type="text" id="full_name" name="full_name" required minlength="2" maxlength="100"
+                       autocomplete="name" value="{{ values.full_name or '' }}" aria-describedby="full_name-error"{{ invalid('full_name') }}>
+                {{ field_error("full_name") }}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="email">Email address<span class="req" aria-hidden="true">*</span></label>
+                <input class="form-control" type="email" id="email" name="email" required maxlength="254"
+                       autocomplete="email" inputmode="email" value="{{ values.email or '' }}" aria-describedby="email-error"{{ invalid('email') }}>
+                {{ field_error("email") }}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="phone">Phone number <span class="opt">(optional)</span></label>
+                <input class="form-control" type="tel" id="phone" name="phone" maxlength="30" autocomplete="tel"
+                       value="{{ values.phone or '' }}" aria-describedby="phone-error"{{ invalid('phone') }}>
+                {{ field_error("phone") }}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="company">Company name<span class="req" aria-hidden="true">*</span></label>
+                <input class="form-control" type="text" id="company" name="company" required minlength="2" maxlength="120"
+                       autocomplete="organization" value="{{ values.company or '' }}" aria-describedby="company-error"{{ invalid('company') }}>
+                {{ field_error("company") }}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="subject">Subject<span class="req" aria-hidden="true">*</span></label>
+                <select class="form-select" id="subject" name="subject" required aria-describedby="subject-error"{{ invalid('subject') }}>
+                  <option value="" {% if not values.subject %}selected{% endif %} disabled>Choose a subject</option>
+                  {% for key, label in subjects.items() %}<option value="{{ key }}" {% if values.subject == key %}selected{% endif %}>{{ label }}</option>{% endfor %}
+                </select>
+                {{ field_error("subject") }}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="interest">Product or service <span class="opt">(optional)</span></label>
+                <select class="form-select" id="interest" name="interest" aria-describedby="interest-error"{{ invalid('interest') }}>
+                  <option value="">Not specific</option>
+                  {% for group, options in interest_groups %}
+                  <optgroup label="{{ group }}">{% for key, label in options %}<option value="{{ key }}" {% if values.interest == key %}selected{% endif %}>{{ label }}</option>{% endfor %}</optgroup>
+                  {% endfor %}
+                </select>
+                {{ field_error("interest") }}
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="message">Message<span class="req" aria-hidden="true">*</span></label>
+                <textarea class="form-control" id="message" name="message" required minlength="20" maxlength="5000" rows="6"
+                          aria-describedby="message-hint message-error"{{ invalid('message') }}>{{ values.message or '' }}</textarea>
+                <p class="form-hint" id="message-hint">Tell us about your terminal, systems or requirements (20–5,000 characters).</p>
+                {{ field_error("message") }}
+              </div>
+              <div class="col-12">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="privacy_consent" name="privacy_consent" value="on" required
+                         aria-describedby="privacy_consent-error"{{ invalid('privacy_consent') }} {% if values.privacy_consent %}checked{% endif %}>
+                  <label class="form-check-label" for="privacy_consent">I have read the <a href="/privacy-policy">privacy policy</a> and agree to IGO Solutions using my details to respond to this enquiry.<span class="req" aria-hidden="true">*</span></label>
+                </div>
+                {{ field_error("privacy_consent") }}
+              </div>
+              <div class="col-12 d-flex flex-wrap align-items-center gap-3">
+                <button class="btn-igo btn-igo--primary form-submit" type="submit" data-submit {% if not email_available %}disabled{% endif %}>
+                  <span class="form-submit__label">Send message</span>{{ icon("send", "btn-igo__icon") }}
+                  <span class="form-submit__loader" data-loader aria-hidden="true"></span>
+                  <span class="visually-hidden" data-busy-text></span>
+                </button>
+                <p class="form-hint m-0">Protected against spam. We never share your details.</p>
+              </div>
+            </div>
+          </form>
+
+          <div class="form-success" data-form-success hidden tabindex="-1" role="status" aria-live="polite">
+            <div class="form-success__anim" data-success-anim-target aria-hidden="true"></div>
+            <h2>Message sent</h2>
+            <p data-success-text>Thank you. Our team will review your enquiry and respond as soon as possible.</p>
+            <p class="small text-muted-igo" data-dev-note hidden>Development mode: the message was saved to var/outbox/ and not emailed.</p>
+            <a class="btn-igo btn-igo--ghost mt-3" href="/contact"><span>Send another message</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <aside class="aside-card aside-card--dark" aria-labelledby="direct-title">
+          <h2 id="direct-title">Contact us directly</h2>
+          <ul class="cta-band__contacts">
+            <li>{{ icon("envelope") }}<span><small>General enquiries</small><a href="mailto:{{ site.email }}">{{ site.email }}</a></span></li>
+            <li>{{ icon("telephone") }}<span><small>Telephone</small><a href="tel:{{ site.phone_href }}">{{ site.phone }}</a></span></li>
+            <li>{{ icon("person-badge") }}<span><small>Careers</small><a href="mailto:{{ site.careers_email }}">{{ site.careers_email }}</a></span></li>
+          </ul>
+          <div class="divider divider--dark"></div>
+          <h3 class="aside-subtitle">Enquiry topics</h3>
+          <ul class="tag-cloud tag-cloud--dark mt-3">
+            <li>Consulting</li><li>Products and demos</li><li>Implementation support</li><li>Partnerships</li><li>Careers</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--light" aria-labelledby="offices-title">
+  <div class="container">
+    {{ ui.section_head("Offices", "Our locations", id="offices-title") }}
+    {% include "components/offices.html" %}
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ static_url('js/contact.js') }}" defer></script>
+{% endblock %}

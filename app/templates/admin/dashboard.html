@@ -1,0 +1,87 @@
+{% extends "admin/base.html" %}
+{% import "admin/_macros.html" as f with context %}
+{% block content %}
+<div class="admin-pagehead">
+  <div>
+    <h1>Welcome back, {{ user.full_name.split()[0] }}</h1>
+    <p class="admin-muted">Manage {% if admin.can('news') %}news, {% endif %}job vacancies{% if admin.can('leadership') %} and leadership profiles{% endif %} on the IGO Solutions website.</p>
+  </div>
+  <div class="admin-pagehead__actions">
+    {% if admin.can('news') %}<a class="admin-btn admin-btn--ghost" href="/admin/news/new">{{ icon("plus-lg") }} New article</a>{% endif %}
+    <a class="admin-btn admin-btn--primary" href="/admin/careers/new">{{ icon("plus-lg") }} New vacancy</a>
+  </div>
+</div>
+
+{% if alerts %}
+<section class="admin-alerts" aria-label="Things that need attention">
+  {% for a in alerts %}
+  <div class="admin-alert admin-alert--{{ a.kind }}">
+    {{ icon("exclamation-triangle" if a.kind == "warning" else "info-circle") }}
+    <p>{{ a.text }}{% if a.href %} <a href="{{ a.href }}">{{ a.link or "Review" }}</a>{% endif %}</p>
+  </div>
+  {% endfor %}
+</section>
+{% endif %}
+
+<section class="admin-stats" aria-label="Summary">
+  <a class="admin-stat" href="/admin/careers?tab=published">
+    <span class="admin-stat__icon admin-stat__icon--green">{{ icon("briefcase") }}</span>
+    <span><strong>{{ jobs_by_status.get("open", 0) }}</strong><small>Open vacancies</small></span>
+  </a>
+  <a class="admin-stat" href="/admin/careers?tab=published">
+    <span class="admin-stat__icon admin-stat__icon--amber">{{ icon("hourglass-split") }}</span>
+    <span><strong>{{ jobs_by_status.get("unverified", 0) }}</strong><small>Vacancies to confirm</small></span>
+  </a>
+  {% if news_counts %}
+  <a class="admin-stat" href="/admin/news?tab=published">
+    <span class="admin-stat__icon">{{ icon("newspaper") }}</span>
+    <span><strong>{{ news_counts.published }}</strong><small>Published articles</small></span>
+  </a>
+  {% endif %}
+  {% if leader_counts %}
+  <a class="admin-stat" href="/admin/leadership?tab=published">
+    <span class="admin-stat__icon admin-stat__icon--slate">{{ icon("person-badge") }}</span>
+    <span><strong>{{ leader_counts.published }}</strong><small>Leadership profiles</small></span>
+  </a>
+  {% endif %}
+  <a class="admin-stat" href="/admin/{{ 'news' if news_counts else 'careers' }}?tab=draft">
+    <span class="admin-stat__icon admin-stat__icon--slate">{{ icon("pencil-square") }}</span>
+    <span><strong>{{ (news_counts.draft if news_counts else 0) + job_counts.draft + (leader_counts.draft if leader_counts else 0) }}</strong><small>Drafts</small></span>
+  </a>
+</section>
+
+<div class="admin-grid-2">
+  <section class="admin-card" aria-labelledby="recent-jobs">
+    <div class="admin-card__head"><h2 id="recent-jobs">Recently updated vacancies</h2><a href="/admin/careers">All vacancies</a></div>
+    {% if latest_jobs %}
+    <ul class="admin-list">
+      {% for j in latest_jobs %}
+      <li><a href="/admin/careers/{{ j.id }}">{{ j.title }}</a><span>{{ f.vacancy_pill(j.vacancy_status) }} {{ f.state_pill(j) }}</span></li>
+      {% endfor %}
+    </ul>
+    {% else %}<p class="admin-muted">No vacancies yet. <a href="/admin/careers/new">Add the first one</a>.</p>{% endif %}
+  </section>
+
+  {% if latest_news is not none %}
+  <section class="admin-card" aria-labelledby="recent-news">
+    <div class="admin-card__head"><h2 id="recent-news">Recently updated news</h2><a href="/admin/news">All news</a></div>
+    {% if latest_news %}
+    <ul class="admin-list">
+      {% for n in latest_news %}
+      <li><a href="/admin/news/{{ n.id }}">{{ n.title }}</a><span>{{ f.state_pill(n) }}</span></li>
+      {% endfor %}
+    </ul>
+    {% else %}<p class="admin-muted">No articles yet. <a href="/admin/news/new">Write the first one</a>.</p>{% endif %}
+  </section>
+  {% endif %}
+
+  <section class="admin-card{% if latest_news is none %}{% else %} admin-grid-2__wide{% endif %}" aria-labelledby="recent-activity">
+    <div class="admin-card__head"><h2 id="recent-activity">Recent activity</h2>{% if admin.can('activity') %}<a href="/admin/activity">Full activity log</a>{% endif %}</div>
+    {% if activity %}
+    <ul class="admin-timeline">
+      {% for e in activity %}<li><span>{{ e.summary }}</span><small>{{ e.user_email or "System" }} · {{ f.when(e.created_at) }}</small></li>{% endfor %}
+    </ul>
+    {% else %}<p class="admin-muted">Nothing yet.</p>{% endif %}
+  </section>
+</div>
+{% endblock %}

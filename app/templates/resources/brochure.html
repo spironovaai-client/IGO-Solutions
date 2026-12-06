@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% import "macros.html" as ui with context %}
+{% block content %}
+{% set hero = {"eyebrow": "Resources", "title": doc.title, "lead": doc.description} %}
+{% call ui.page_hero(hero) %}
+  <div class="btn-row">
+    {% if doc.file %}{{ ui.btn(static_url(doc.file), "Download PDF (" ~ doc.size_label|replace("PDF, ", "") ~ ")", "primary", "download", attrs='download type="application/pdf"') }}{% endif %}
+    {{ ui.btn("/products", "Explore products online", "outline-light") }}
+  </div>
+{% endcall %}
+
+<section class="section" aria-labelledby="inside-title">
+  <div class="container">
+    <div class="row g-4 g-lg-5 align-items-start">
+      <div class="col-lg-6" data-reveal>
+        <div class="cover-thumb">
+          <picture>
+            <source type="image/webp" srcset="{{ static_url('images/resources/brochure-cover.webp') }}">
+            <img src="{{ static_url('images/resources/brochure-cover.jpg') }}" width="842" height="595" loading="lazy" decoding="async"
+                 alt="First page of the IGO Corporate Brochure, introducing the AI-RTLS real-time location system">
+          </picture>
+        </div>
+        <ul class="meta-list mt-3">
+          {% if doc.pages %}<li>{{ icon("file-earmark-text") }} {{ doc.pages }} pages, landscape</li>{% endif %}
+          {% if doc.size_label %}<li>{{ icon("download") }} {{ doc.size_label }}</li>{% endif %}
+        </ul>
+      </div>
+      <div class="col-lg-6">
+        {{ ui.section_head("Inside the brochure", "Seven product overviews", "Each product gets a two-page overview covering benefits, value proposition and, where available, ROI highlights.", id="inside-title") }}
+        <ul class="link-list" data-reveal>
+          {% for f in page.brochure_contents %}
+            {% set p = (products|selectattr("slug", "equalto", f.related[0])|first) if f.related else None %}
+            <li>{% if p %}<a href="/products/{{ p.slug }}"><span>{{ icon(p.icon, "me-2") }}{{ f.title }} <small class="text-muted-igo ms-2">{{ f.text }}</small></span>{{ icon("arrow-right") }}</a>{% else %}<span>{{ f.title }}</span>{% endif %}</li>
+          {% endfor %}
+        </ul>
+        {% if show_placeholders %}<div class="mt-4">{{ ui.placeholder("Optimised brochure file", "The current PDF is 12.6 MB. A compressed web version (under 4 MB) is recommended.", "Recommendation") }}</div>{% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

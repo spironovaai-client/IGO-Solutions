@@ -1,0 +1,121 @@
+/* ==========================================================================
+   IGO Solutions design tokens
+   Colours sampled from the IGO emblem and tuned for WCAG 2.2 AA contrast.
+   See docs/DESIGN_SYSTEM.md for the contrast table and usage rules.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Manrope";
+  src: url("../vendor/fonts/manrope-latin-wght-normal.woff2") format("woff2-variations"),
+       url("../vendor/fonts/manrope-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../vendor/fonts/inter-latin-wght-normal.woff2") format("woff2-variations"),
+       url("../vendor/fonts/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* ---- Brand: blues (logo swooshes) ------------------------------------ */
+  --igo-navy: #12336E;          /* headings, nav, dark sections   12.2:1 on white */
+  --igo-cobalt: #053392;        /* deep logo blue, gradients                     */
+  --igo-dark: #0A1F3F;          /* footer, hero base              16.4:1 on white */
+  --igo-deep: #071731;          /* darkest backdrop                              */
+  --igo-blue: #0277C4;          /* ocean blue: icons, fills        4.7:1 on white */
+  --igo-blue-600: #0369AE;      /* link text                       5.8:1 on white */
+  --igo-blue-bright: #18A0F0;   /* accents on dark                 5.7:1 on dark  */
+  --igo-sky: #9FC9E8;           /* decorative, text on dark        9.4:1 on dark  */
+  --igo-sky-200: #CFE4F6;
+  --igo-sky-100: #E6F1FB;
+  --igo-sky-50: #F2F8FE;
+
+  /* ---- Brand: accents (logo flame) ------------------------------------- */
+  --igo-gold: #FDA50F;
+  --igo-orange: #F7820C;        /* CTAs (navy text on top: 6.4:1)                */
+  --igo-orange-deep: #E45301;
+  --igo-orange-700: #B9530A;    /* orange text on light            4.9:1 on white */
+  --igo-orange-50: #FFF4E6;
+
+  /* ---- Neutrals ----------------------------------------------------------- */
+  --igo-silver: #C9CDD6;
+  --igo-white: #FFFFFF;
+  --igo-light: #F5F9FD;
+  --igo-text: #233247;          /* body copy                     13.0:1 on white */
+  --igo-text-muted: #5A6A80;    /* secondary copy                 5.5:1 on white */
+  --igo-text-on-dark: #C5D3E6;  /* body copy on navy/dark         8.0:1 on navy   */
+  --igo-border: rgba(18, 51, 110, 0.12);
+  --igo-border-strong: rgba(18, 51, 110, 0.22);
+  --igo-border-dark: rgba(159, 201, 232, 0.18);
+
+  /* ---- Gradients -------------------------------------------------------- */
+  --igo-blue-gradient: linear-gradient(135deg, var(--igo-navy), var(--igo-blue));
+  --igo-orange-gradient: linear-gradient(135deg, var(--igo-gold), var(--igo-orange));
+  --igo-hero-gradient: linear-gradient(135deg, #071731 0%, #0A1F3F 42%, #12336E 100%);
+  --igo-text-gradient: linear-gradient(100deg, #FDB840 0%, #F7820C 55%, #FF9E3D 100%);
+
+  /* ---- Typography --------------------------------------------------------- */
+  --font-heading: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --fs-display: clamp(2.4rem, 1.5rem + 3.6vw, 4.4rem);
+  --fs-h1: clamp(2.25rem, 1.65rem + 2.4vw, 3.6rem);
+  --fs-h2: clamp(1.875rem, 1.45rem + 1.7vw, 2.875rem);
+  --fs-h3: clamp(1.2rem, 1.1rem + 0.45vw, 1.45rem);
+  --fs-h4: 1.125rem;
+  --fs-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-xs: 0.8125rem;
+  --lh-tight: 1.08;
+  --lh-heading: 1.2;
+  --lh-body: 1.65;
+  --tracking-tight: -0.025em;
+  --tracking-eyebrow: 0.14em;
+
+  /* ---- Space, shape, depth ----------------------------------------------- */
+  --section-y: clamp(4.5rem, 2.8rem + 6vw, 8.25rem);
+  --gutter: clamp(1rem, 0.6rem + 1.6vw, 1.5rem);
+  --header-h: 84px;
+  --header-h-scrolled: 68px;
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgba(10, 31, 63, 0.05), 0 2px 8px -2px rgba(10, 31, 63, 0.06);
+  --shadow: 0 1px 2px rgba(10, 31, 63, 0.04), 0 14px 36px -14px rgba(10, 31, 63, 0.18);
+  --shadow-lg: 0 2px 4px rgba(10, 31, 63, 0.04), 0 30px 60px -24px rgba(10, 31, 63, 0.3);
+  --shadow-glow: 0 24px 50px -18px rgba(2, 119, 196, 0.45);
+  --shadow-orange: 0 12px 28px -10px rgba(247, 130, 12, 0.55);
+
+  /* ---- Motion ---------------------------------------------------------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 160ms;
+  --dur: 280ms;
+  --dur-slow: 600ms;
+
+  /* ---- Bootstrap 5.3 bridge ------------------------------------------- */
+  --bs-body-font-family: var(--font-body);
+  --bs-body-font-size: var(--fs-body);
+  --bs-body-line-height: var(--lh-body);
+  --bs-body-color: var(--igo-text);
+  --bs-body-bg: var(--igo-white);
+  --bs-emphasis-color: var(--igo-navy);
+  --bs-heading-color: var(--igo-navy);
+  --bs-link-color: var(--igo-blue-600);
+  --bs-link-color-rgb: 3, 105, 174;
+  --bs-link-hover-color: var(--igo-navy);
+  --bs-link-hover-color-rgb: 18, 51, 110;
+  --bs-border-color: var(--igo-border);
+  --bs-primary: var(--igo-blue);
+  --bs-primary-rgb: 2, 119, 196;
+  --bs-secondary-color: var(--igo-text-muted);
+  --bs-focus-ring-color: rgba(247, 130, 12, 0.45);
+}

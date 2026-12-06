@@ -1,0 +1,29 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Local runtime data
+var/
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+.wrangler/
+node_modules/
+
+# Test artefacts
+test-results/
+playwright-report/
+
+# TLS material
+deployment/certs/*.pem
+deployment/certs/*.key
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/

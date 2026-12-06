@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="error-page" aria-labelledby="error-title">
+  <div class="hero__bg" aria-hidden="true"><div class="hero__grid"></div><div class="hero__aurora"></div></div>
+  <div class="container">
+    <div class="row g-4 g-lg-5 align-items-center">
+      <div class="col-lg-6">
+        <p class="error-page__code" aria-hidden="true">404</p>
+        <h1 id="error-title">We couldn't find that page</h1>
+        <p class="lead-text lead-text--dark">The page may have moved as part of our new website. If you followed an old link, try one of the sections below.</p>
+        <div class="btn-row mt-4">
+          <a class="btn-igo btn-igo--primary" href="/"><span>Go to the homepage</span>{{ icon("arrow-right", "btn-igo__icon") }}</a>
+          <a class="btn-igo btn-igo--outline-light" href="/contact"><span>Contact us</span></a>
+        </div>
+      </div>
+      <div class="col-lg-5 offset-lg-1">
+        <h2 class="h5 text-white mb-3">Popular pages</h2>
+        <ul class="link-list">
+          <li><a href="/services"><span>{{ icon("briefcase", "me-2") }}Services</span>{{ icon("arrow-right") }}</a></li>
+          <li><a href="/products"><span>{{ icon("layers", "me-2") }}Products</span>{{ icon("arrow-right") }}</a></li>
+          <li><a href="/about"><span>{{ icon("building", "me-2") }}About IGO</span>{{ icon("arrow-right") }}</a></li>
+          <li><a href="/careers"><span>{{ icon("people", "me-2") }}Careers</span>{{ icon("arrow-right") }}</a></li>
+          <li><a href="/news"><span>{{ icon("newspaper", "me-2") }}News</span>{{ icon("arrow-right") }}</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

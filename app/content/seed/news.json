@@ -1,0 +1,63 @@
+[
+  {
+    "slug": "ictsi-ai-yard-management",
+    "order": 1,
+    "title": "ICTSI works with IGO and Avlino on AI-driven yard management",
+    "category": "Announcement",
+    "date": "2021-03-17",
+    "date_precision": "day",
+    "summary": "An announcement on ICTSI working with IGO Solutions and Avlino to apply AI to yard planning at Manila International Container Terminal.",
+    "body": [
+      "On 17 March 2021, an announcement featured on IGO's news page described ICTSI working with IGO Solutions and Avlino on AI-supported yard management.",
+      "The initiative focused on applying artificial intelligence to yard planning at Manila International Container Terminal (MICT) and on improving how terminal resources are allocated."
+    ],
+    "topics": ["Artificial intelligence", "Yard planning", "Resource allocation"],
+    "related": ["worldcargo-news-ai-terminal-operations"],
+    "related_products": ["aicon"],
+    "legacy_urls": [],
+    "sources": [{"label": "Current website: News releases", "url": "https://igosolutions.eu/news.html"}],
+    "pending": [
+      {"item": "Full approved press release", "detail": "Only a summary is available; obtain the complete approved text before publishing a full article."},
+      {"item": "Canonical source URL and article image"}
+    ],
+    "seo": {
+      "title": "ICTSI, IGO and Avlino: AI-Driven Yard Management (2021)",
+      "description": "March 2021: ICTSI works with IGO Solutions and Avlino on AI-supported yard planning at Manila International Container Terminal."
+    }
+  },
+  {
+    "slug": "worldcargo-news-ai-terminal-operations",
+    "order": 2,
+    "title": "WorldCargo News: applying AI to container terminal operations",
+    "category": "Industry coverage",
+    "date": null,
+    "date_precision": "unknown",
+    "summary": "An industry feature on the collaboration between IGO Solutions and Avlino to apply AI to container terminal operations, including deployment at Manila International Container Terminal.",
+    "body": [
+      "A WorldCargo News feature discusses the collaboration between IGO Solutions and Avlino to apply artificial intelligence to container terminal operations, including deployment at Manila International Container Terminal.",
+      "The feature covers industry adoption of AI, the value of combining terminal expertise with machine learning, yard planning, integration with terminal operating systems, and real-time optimization and its operational outcomes.",
+      "It also discusses the AICON modules listed below."
+    ],
+    "topics": [
+      "Industry adoption of AI",
+      "Terminal expertise combined with machine learning",
+      "Yard planning",
+      "Integration with terminal operating systems",
+      "Real-time optimization and operational outcomes"
+    ],
+    "modules": ["VesselSight", "BerthSight", "YardSight", "PortSight", "EquipmentSight", "AlertSight"],
+    "rights_note": "This is a rewritten synopsis of a third-party publication. The original article and its images are not republished here.",
+    "related": ["ictsi-ai-yard-management"],
+    "related_products": ["aicon"],
+    "legacy_urls": ["/cargonews.html"],
+    "sources": [{"label": "Current website: WorldCargo News feature page", "url": "https://igosolutions.eu/cargonews.html"}],
+    "pending": [
+      {"item": "Publication date"},
+      {"item": "Link to the original article", "detail": "Add the canonical WorldCargo News URL, or a licensed copy with permission."}
+    ],
+    "seo": {
+      "title": "WorldCargo News: AI in Container Terminal Operations",
+      "description": "Synopsis of a WorldCargo News feature on IGO Solutions and Avlino applying AI to container terminal operations at MICT."
+    }
+  }
+]

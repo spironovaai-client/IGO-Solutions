@@ -1,0 +1,105 @@
+{# Admin form & UI helpers. Import: {% import "admin/_macros.html" as f with context %} #}
+
+{% macro _describedby(name, hint) -%}
+  {%- set ids = [] -%}
+  {%- if hint %}{% set _ = ids.append(name ~ "-hint") %}{% endif -%}
+  {%- if errors and errors.get(name) %}{% set _ = ids.append(name ~ "-error") %}{% endif -%}
+  {%- if ids %} aria-describedby="{{ ids|join(' ') }}"{% endif -%}
+{%- endmacro %}
+
+{% macro label(name, text, required=false, optional=false) -%}
+  <label class="admin-label" for="{{ name }}">{{ text }}{% if required %}<span class="req" aria-hidden="true"> *</span>{% elif optional %}<span class="opt"> (optional)</span>{% endif %}</label>
+{%- endmacro %}
+
+{% macro hint_and_error(name, hint=None) -%}
+  {% if hint %}<p class="admin-hint" id="{{ name }}-hint">{{ hint }}</p>{% endif %}
+  {% if errors and errors.get(name) %}<p class="admin-error" id="{{ name }}-error">{{ icon("exclamation-circle") }}<span>{{ errors[name] }}</span></p>{% endif %}
+{%- endmacro %}
+
+{% macro input(name, text, type="text", required=false, optional=false, hint=None, attrs="", value=None) -%}
+  <div class="admin-field">
+    {{ label(name, text, required, optional) }}
+    <input class="form-control" type="{{ type }}" id="{{ name }}" name="{{ name }}"
+           value="{{ value if value is not none else (values.get(name) or '') }}"{% if required %} required{% endif %}
+           {{ _describedby(name, hint) }}{% if errors and errors.get(name) %} aria-invalid="true"{% endif %} {{ attrs|safe }}>
+    {{ hint_and_error(name, hint) }}
+  </div>
+{%- endmacro %}
+
+{% macro textarea(name, text, rows=4, required=false, optional=false, hint=None, attrs="") -%}
+  <div class="admin-field">
+    {{ label(name, text, required, optional) }}
+    <textarea class="form-control" id="{{ name }}" name="{{ name }}" rows="{{ rows }}"{% if required %} required{% endif %}
+              {{ _describedby(name, hint) }}{% if errors and errors.get(name) %} aria-invalid="true"{% endif %} {{ attrs|safe }}>{{ values.get(name) or '' }}</textarea>
+    {{ hint_and_error(name, hint) }}
+  </div>
+{%- endmacro %}
+
+{% macro select(name, text, options, required=false, hint=None, blank=None) -%}
+  <div class="admin-field">
+    {{ label(name, text, required) }}
+    <select class="form-select" id="{{ name }}" name="{{ name }}"{% if required %} required{% endif %}
+            {{ _describedby(name, hint) }}{% if errors and errors.get(name) %} aria-invalid="true"{% endif %}>
+      {% if blank %}<option value="">{{ blank }}</option>{% endif %}
+      {% for value, label_text in options %}<option value="{{ value }}"{% if values.get(name) == value %} selected{% endif %}>{{ label_text }}</option>{% endfor %}
+    </select>
+    {{ hint_and_error(name, hint) }}
+  </div>
+{%- endmacro %}
+
+{% macro error_summary() -%}
+  {% if errors %}
+  <div class="admin-alert admin-alert--error" role="alert" tabindex="-1" data-focus-on-load>
+    {{ icon("exclamation-triangle") }}
+    <div>
+      <p><strong>Please fix {{ errors|length }} problem{{ "s" if errors|length != 1 }} before saving:</strong></p>
+      <ul>{% for name, msg in errors.items() %}<li><a href="#{{ name }}">{{ msg }}</a></li>{% endfor %}</ul>
+    </div>
+  </div>
+  {% endif %}
+{%- endmacro %}
+
+{% macro state_pill(rec) -%}
+  {% if rec.deleted_at %}<span class="pill pill--trash">{{ icon("trash3") }} In trash</span>
+  {% elif rec.status == "published" %}<span class="pill pill--live">{{ icon("check-circle") }} Published</span>
+  {% else %}<span class="pill pill--draft">{{ icon("pencil-square") }} Draft</span>{% endif %}
+{%- endmacro %}
+
+{% macro vacancy_pill(status) -%}
+  {% if status == "open" %}<span class="pill pill--open">Open</span>
+  {% elif status == "closed" %}<span class="pill pill--closed">Closed</span>
+  {% else %}<span class="pill pill--pending">To be confirmed</span>{% endif %}
+{%- endmacro %}
+
+{% macro when(value) -%}
+  {% if value %}<time datetime="{{ value.isoformat() }}" data-localtime>{{ value|format_datetime }}</time>{% else %}—{% endif %}
+{%- endmacro %}
+
+{% macro tabs(base, tabs, current, counts, q) -%}
+  <nav class="admin-tabs" aria-label="Filter">
+    {% for key, text in tabs %}
+    <a href="{{ base }}?tab={{ key }}{% if q %}&amp;q={{ q|urlencode }}{% endif %}"{% if key == current %} aria-current="page"{% endif %}>{{ text }} <span class="admin-tabs__count">{{ counts[key] }}</span></a>
+    {% endfor %}
+  </nav>
+{%- endmacro %}
+
+{% macro search(base, tab, q, placeholder) -%}
+  <form class="admin-search" method="get" action="{{ base }}" role="search">
+    <input type="hidden" name="tab" value="{{ tab }}">
+    <label class="visually-hidden" for="q">{{ placeholder }}</label>
+    {{ icon("search") }}<input class="form-control" type="search" id="q" name="q" value="{{ q }}" placeholder="{{ placeholder }}">
+  </form>
+{%- endmacro %}
+
+{% macro row_actions(kind, rec, public_prefix) -%}
+  <div class="admin-row-actions">
+    {% if rec.deleted_at %}
+      <form method="post" action="/admin/{{ kind }}/{{ rec.id }}/restore"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="admin-btn admin-btn--sm admin-btn--ghost" type="submit">{{ icon("arrow-counterclockwise") }} Restore</button></form>
+      <form method="post" action="/admin/{{ kind }}/{{ rec.id }}/delete" data-confirm="Permanently delete “{{ rec.title }}”? This cannot be undone."><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="admin-btn admin-btn--sm admin-btn--danger" type="submit">{{ icon("trash3") }} Delete forever</button></form>
+    {% else %}
+      <a class="admin-btn admin-btn--sm admin-btn--ghost" href="/admin/{{ kind }}/{{ rec.id }}">{{ icon("pencil-square") }} Edit</a>
+      {% if rec.status == "published" %}<a class="admin-btn admin-btn--sm admin-btn--ghost" href="{{ public_prefix }}/{{ rec.slug }}" target="_blank" rel="noopener">{{ icon("box-arrow-up-right") }} View<span class="visually-hidden"> on website (opens in new tab)</span></a>
+      {% else %}<a class="admin-btn admin-btn--sm admin-btn--ghost" href="/admin/{{ kind }}/{{ rec.id }}/preview" target="_blank" rel="noopener">{{ icon("eye") }} Preview<span class="visually-hidden"> (opens in new tab)</span></a>{% endif %}
+    {% endif %}
+  </div>
+{%- endmacro %}

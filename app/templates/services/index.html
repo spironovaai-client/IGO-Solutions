@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% import "macros.html" as ui with context %}
+{% block content %}
+{% call ui.page_hero(page.hero) %}
+  <div class="btn-row">
+    {{ ui.btn("/contact?subject=services", "Discuss your requirements", "primary") }}
+    {{ ui.btn("/products", "Explore products", "outline-light") }}
+  </div>
+{% endcall %}
+
+<section class="section" aria-labelledby="services-list">
+  <div class="container">
+    <h2 class="visually-hidden" id="services-list">Our services</h2>
+    <div class="services-grid" data-reveal-stagger>
+      {% for s in services %}{{ ui.service_card(s, loop.index) }}{% endfor %}
+    </div>
+  </div>
+</section>
+
+{% set approach = page.sections[0] if page.sections else None %}
+{% if approach %}
+<section class="section section--light" aria-labelledby="approach-title">
+  <div class="container">
+    <div class="row g-4 g-lg-5 align-items-center">
+      <div class="col-lg-5">{{ ui.section_head(approach.eyebrow, approach.title, id="approach-title") }}</div>
+      <div class="col-lg-7" data-reveal><blockquote class="approach-quote">{{ approach.lead }}</blockquote></div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section" aria-labelledby="svc-products">
+  <div class="container">
+    {{ ui.section_head("Services and products together", "Services backed by IGO's own products", "Each service line connects to proprietary products, so expertise and tooling work together.", id="svc-products") }}
+    <div class="row g-4" data-reveal-stagger>
+      {% for s in services %}
+      <div class="col-md-6 col-lg-4">
+        <div class="feature-card" data-reveal-item>
+          <span class="icon-badge icon-badge--soft">{{ icon(s.icon) }}</span>
+          <h3 class="feature-card__title"><a href="/services/{{ s.slug }}" class="text-reset text-decoration-none">{{ s.title }}</a></h3>
+          <p class="feature-card__links">
+            {% for slug in s.related_products %}{% set p = (products|selectattr("slug", "equalto", slug)|first) %}{% if p %}<a class="chip chip--link" href="/products/{{ p.slug }}">{{ p.name }}</a>{% endif %}{% endfor %}
+          </p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{{ ui.cta_band("Discuss your terminal technology requirements", "Tell us about your terminal, your systems and what you want to improve. We'll connect you with the right specialists.", "Get in touch", "/contact?subject=services", "Contact us", "/products", "Explore products") }}
+{% endblock %}

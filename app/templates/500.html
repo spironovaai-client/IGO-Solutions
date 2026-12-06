@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="error-page" aria-labelledby="error-title">
+  <div class="hero__bg" aria-hidden="true"><div class="hero__grid"></div><div class="hero__aurora"></div></div>
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-8">
+        <p class="error-page__code" aria-hidden="true">500</p>
+        <h1 id="error-title">Something went wrong on our side</h1>
+        <p class="lead-text lead-text--dark">We've logged the problem. Please try again in a moment, or contact us directly at <a class="text-white" href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+        <div class="btn-row mt-4">
+          <a class="btn-igo btn-igo--primary" href="/"><span>Go to the homepage</span>{{ icon("arrow-right", "btn-igo__icon") }}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

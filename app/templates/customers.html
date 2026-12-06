@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% import "macros.html" as ui with context %}
+{% block content %}
+{{ ui.page_hero(page.hero) }}
+{{ ui.review_panel(page.pending) }}
+
+<section class="section" aria-labelledby="industries-title">
+  <div class="container">
+    {{ ui.section_head(page.sections[0].eyebrow, page.sections[0].title, "Ports and terminals are central to IGO's portfolio.", id="industries-title") }}
+    <div class="row g-4" data-reveal-stagger>
+      {% for ind in site.industries %}<div class="col-md-4">{{ ui.feature_card(ind) }}</div>{% endfor %}
+    </div>
+  </div>
+</section>
+
+{% if collaboration %}
+<section class="section section--light" aria-labelledby="collab-title">
+  <div class="container">
+    <div class="row g-4 g-lg-5 align-items-center">
+      <div class="col-lg-5">
+        {{ ui.section_head(page.sections[1].eyebrow, page.sections[1].title, collaboration.summary, id="collab-title") }}
+      </div>
+      <div class="col-lg-7">
+        <a class="collab-card" href="/news/{{ collaboration.slug }}" data-reveal>
+          <div class="collab-card__parties"><span>ICTSI</span><span class="collab-card__x" aria-hidden="true">×</span><span class="collab-card__igo">IGO</span><span class="collab-card__x" aria-hidden="true">×</span><span>Avlino</span></div>
+          <p class="collab-card__title">{{ collaboration.title }}</p>
+          <div class="collab-card__meta">
+            <span>{{ icon("calendar-event") }} {{ collaboration.date|format_date(collaboration.date_precision) }}</span>
+            <span>{{ icon("geo-alt") }} Manila International Container Terminal</span>
+          </div>
+          <span class="link-arrow">Read the announcement {{ icon("arrow-right") }}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section" aria-labelledby="logos-title">
+  <div class="container">
+    {{ ui.section_head(page.sections[2].eyebrow, page.sections[2].title, id="logos-title") }}
+    {% if show_placeholders %}
+      <div class="logo-wall logo-wall--wide" data-reveal-stagger>
+        {% for i in range(8) %}<div class="logo-wall__tile" data-reveal-item>{{ icon("building") }}<span>Client logo<br>pending approval</span></div>{% endfor %}
+      </div>
+      <div class="row g-4 mt-2">
+        <div class="col-md-6">{{ ui.placeholder("Approved customer logos", "Names and logo permissions to be confirmed. Logos will display in a responsive grid.") }}</div>
+        <div class="col-md-6">{{ ui.placeholder("Case studies", "Selected case studies, added once publication rights and project details are confirmed.") }}</div>
+      </div>
+    {% else %}
+      <p class="lead-text max-w-prose">To discuss IGO's experience relevant to your terminal, please <a href="/contact">contact our team</a>.</p>
+    {% endif %}
+  </div>
+</section>
+
+{{ ui.cta_band("Become our next success story", "Talk to IGO about your terminal's consulting, product and implementation needs.") }}
+{% endblock %}

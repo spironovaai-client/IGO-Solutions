@@ -1,0 +1,486 @@
+[
+  {
+    "file": "Home/home.txt",
+    "legacy_url": "https://igosolutions.eu/",
+    "redirect_to": "/",
+    "new_page": "/",
+    "page": "Home",
+    "source_url": "https://igosolutions.eu/",
+    "content_type": "Rewritten development draft based on publicly accessible website information",
+    "review_status": "Verify details and obtain client approval before publishing",
+    "sections": {
+      "Page Introduction": "IGO Solutions provides technology-led consulting, software and operational solutions for ports, shipping and logistics businesses. The company serves customers internationally and develops products focused on terminal performance, process excellence and automation.",
+      "Services Overview": "Business consulting; business process management and SOPs; quality assurance and testing; business intelligence; software development.",
+      "Products Overview": "i-SMILE, i-CATS, i-BPM, i-KNOW, i-ENDURANCE, i-PERFORM and AICON.",
+      "International Presence": "IGO reports offices in India, the United Arab Emirates, the United Kingdom and Australia, with projects delivered in additional countries. Confirm the latest list of office locations.",
+      "Suggested Call To Action": "Explore services, discover products, or contact IGO for a discussion about your terminal technology requirements.",
+      "Development Notes": "Preserve the original page URL in the redirect mapping. Add client-approved photographs, screenshots, logos and downloadable documents where relevant."
+    }
+  },
+  {
+    "file": "About/about-us.txt",
+    "legacy_url": "https://igosolutions.eu/about.html",
+    "redirect_to": "/about",
+    "new_page": "/about",
+    "page": "About IGO",
+    "source_url": "https://igosolutions.eu/about.html",
+    "content_type": "Rewritten development draft based on publicly accessible website information",
+    "review_status": "Verify details and obtain client approval before publishing",
+    "sections": {
+      "Page Introduction": "IGO Solutions works with ports, shipping and logistics organizations on business transformation, terminal automation and software initiatives. Its published company profile describes nearly two decades in the sector, more than 900 person-years of specialist experience and a team of over 70 technical and domain professionals.",
+      "Global Delivery": "The company highlights project experience in the Netherlands, Kuwait, Turkey, Namibia, the Philippines, the UAE, Australia, New Zealand and India.",
+      "Values": "Compassion and passion; responsibility and collaboration; excellence and forward thinking; integrity, respect and trust; equal opportunity, diversity and inclusion.",
+      "Leadership": "Founders: Rajan Rengarajan and Jay Pandya. Vice Presidents: Suresh Kumar and Venkadesh Subbiah. Associate Vice President: Sugith. Information security leadership: Viswanathan Gopalan. HR and administration: Vinitha Mohanakrishnan. Obtain approval for names, titles, biographies and headshots before publication.",
+      "Company Differentiators": "Specialized container terminal experience, technology integration, operational process expertise, testing capabilities and a proprietary product portfolio.",
+      "Development Notes": "Preserve the original page URL in the redirect mapping. Add client-approved photographs, screenshots, logos and downloadable documents where relevant."
+    }
+  },
+  {
+    "file": "About/customers.txt",
+    "legacy_url": "https://igosolutions.eu/customer.html",
+    "redirect_to": "/customers",
+    "new_page": "/customers",
+    "page": "Customers",
+    "source_url": "https://igosolutions.eu/customer.html",
+    "content_type": "Rewritten development draft based on publicly accessible website information",
+    "review_status": "Verify details and obtain client approval before publishing",
+    "sections": {
+      "Page Introduction": "IGO showcases customer relationships through a visual logo gallery. The source page is largely image-based, so individual customer names and logo permissions require confirmation.",
+      "Industry Coverage": "Ports and terminals are central to IGO’s portfolio. Healthcare is also listed in the website’s industry navigation.",
+      "New Page Approach": "Display client-approved logos in a responsive grid. Add selected case studies only after confirming publication rights and project details.",
+      "Development Notes": "Preserve the original page URL in the redirect mapping. Add client-approved photographs, screenshots, logos and downloadable documents where relevant."
+    }
+  },
+  {
+    "file": "About/partners.txt",
+    "legacy_url": "https://igosolutions.eu/partner.html",
+    "redirect_to": "/partners",
+    "new_page": "/partners",
+    "page": "Partners",
+    "source_url": "https://igosolutions.eu/partner.html",
+    "content_type": "Rewritten development draft based on publicly accessible website information",
+    "review_status": "Verify details and obtain client approval before publishing",
+    "sections": {
+      "Page Introduction": "IGO groups its external relationships into sister companies, business partners and technology partners.",
+      "Sister Companies": "Present approved sister-company profiles and explain how their capabilities complement IGO’s offerings.",
+      "Business Partners": "Describe collaborations that support customer delivery and industry solutions.",
+      "Technology Partners": "List approved technology vendors and platform relationships. The original page relies on images, so names should not be inferred from missing alt text.",
+      "Development Notes": "Preserve the original page URL in the redirect mapping. Add client-approved photographs, screenshots, logos and downloadable documents where relevant."
+    }
+  },
+  {
+    "file": "Contact/contact.txt",
+    "legacy_url": "https://igosolutions.eu/contact.html",
+    "redirect_to": "/contact",
+    "new_page": "/contact",
+    "page": "Contact Us",
+    "source_url": "https://igosolutions.eu/contact.html",
+    "content_type": "Rewritten development draft based on publicly accessible website information",
+    "review_status": "Verify details and obtain client approval before publishing",
+    "sections": {
+      "Page Introduction": "IGO Solutions can be contacted for consulting, products, implementation support and career enquiries.",
+      "India Office": "Office 2, 2nd Floor, Purva Primus IT Park, Rajiv Gandhi Salai (OMR), Okkiyam Thoraipakkam, Chennai 600097, India.",
+      "United Arab Emirates": "JLT4434 Unit No.3O-01-510, Floor No.1, Building No.3, Plot No. 550-554 J&G, DMCC, Dubai, United Arab Emirates. Confirm exact formatting.",
+      "United Kingdom": "PO Box 145, Level 6, 10A Prospect Hill, Douglas, Isle of Man, IM99 1FY. Confirm exact formatting.",
+      "Australia": "Level 3, 689 Burke Road, Camberwell, VIC 3124, Australia.",
+      "New Zealand": "Level 4, 52 Symonds Street, Auckland 1010, New Zealand; PO Box 6077, Victoria Street West, Auckland 1142.",
+      "Enquiries": "General: info@igosolutions.eu. Careers: hr@igosolutions.eu. Telephone: +91-44-6654-1111.",
+      "Contact Form": "Recommended fields: name, business email, company, country, service/product of interest, message and consent checkbox.",
+      "Development Notes": "Preserve the original page URL in the redirect mapping. Add client-approved photographs, screenshots, logos and downloadable documents where relevant."
+    }
+  },
+  {
+    "file": "Services/business-consulting.txt",
+    "legacy_url": "https://igosolutions.eu/Business%20Consulting.html",
+    "redirect_to": "/services/business-consulting",
+    "new_page": "/services/business-consulting",
+    "page": "Business Consulting",
+    "source_url": "https://igosolutions.eu/Business%20Consulting.html",
+    "content_type": "Rewritten development draft based on publicly accessible website information",
+    "review_status": "Verify details and obtain client approval before publishing",
+    "sections": {
+      "Page Introduction": "IGO advises customers on technology strategy and business improvements, combining operational understanding with practical IT planning.",
+      "Capabilities": "IT strategy and infrastructure planning; process rationalization; technology and product assessment; security and privacy considerations; support from terminal tendering through go-live.",
+      "Business Value": "A delivery approach combining domain understanding, technical implementation and attention to reliability and maintainability.",
+      "Suggested Cta": "Discuss your requirements with the IGO team.",
+      "Development Notes": "Preserve the original page URL in the redirect mapping. Add client-approved photographs, screenshots, logos and downloadable documents where relevant."
+    }
+  },
+  {
+    "file": "Services/bpm-and-sop.txt",
+    "legacy_url": "https://igosolutions.eu/BPM%20and%20SOP.html",
+    "redirect_to": "/services/bpm-and-sop",
+    "new_page": "/services/bpm-and-sop",
+    "page": "BPM and SOP",
+    "source_url": "https://igosolutions.eu/BPM%20and%20SOP.html",
+    "content_type": "Rewritten development draft based on publicly accessible website information",
+    "review_status": "Verify details and obtain client approval before publishing",
+    "sections": {
+      "Page Introduction": "IGO maps and improves terminal business processes and translates them into practical operating procedures.",
+      "Capabilities": "Identify redundant activities; standardize workflows; incorporate compliance requirements; build SOPs and role definitions; use process libraries for manual, semi-automated and automated terminals.",
+      "Business Value": "A delivery approach combining domain understanding, technical implementation and attention to reliability and maintainability.",
+      "Suggested Cta": "Discuss your requirements with the IGO team.",
+      "Development Notes": "Preserve the original page URL in the redirect mapping. Add client-approved photographs, screenshots, logos and downloadable documents where relevant."
+    }
+  },
+  {
+    "file": "Services/testing.txt",
+    "legacy_url": "https://igosolutions.eu/Testing.html",
+    "redirect_to": "/services/testing",
+    "new_page": "/services/testing",
+    "page": "Testing",
+    "source_url": "https://igosolutions.eu/Testing.html",
+    "content_type": "Rewritten development draft based on publicly accessible website information",
+    "review_status": "Verify details and obtain client approval before publishing",
+    "sections": {
+      "Page Introduction": "IGO delivers quality assurance and testing services for terminal operating systems and their connected applications.",
+      "Capabilities": "Functional and integration testing; end-to-end operational scenarios; test assets for TOS, gate and equipment control systems; automation with tools including Selenium and UFT; performance testing.",
+      "Business Value": "A delivery approach combining domain understanding, technical implementation and attention to reliability and maintainability.",
+      "Suggested Cta": "Discuss your requirements with the IGO team.",
+      "Development Notes": "Preserve the original page URL in the redirect mapping. Add client-approved photographs, screenshots, logos and downloadable documents where relevant."
+    }
+  },
+  {
+    "file": "Services/business-intelligence.txt",
+    "legacy_url": "https://igosolutions.eu/Business%20Intelligence.html",
+    "redirect_to": "/services/business-intelligence",
+    "new_page": "/services/business-intelligence",
+    "page": "Business Intelligence",
+    "source_url": "https://igosolutions.eu/Business%20Intelligence.html",
+    "content_type": "Rewritten development draft based on publicly accessible website information",
+    "review_status": "Verify details and obtain client approval before publishing",
+    "sections": {
+      "Page Introduction": "IGO develops analytics and business intelligence solutions that make operational information more accessible to terminal teams.",
+      "Capabilities": "Enterprise data warehouses; data integration and ETL; dashboards and web portals; near-real-time operational visibility; integration of operations, finance, engineering and gate data.",
+      "Business Value": "A delivery approach combining domain understanding, technical implementation and attention to reliability and maintainability.",
+      "Suggested Cta": "Discuss your requirements with the IGO team.",
+      "Development Notes": "Preserve the original page URL in the redirect mapping. Add client-approved photographs, screenshots, logos and downloadable documents where relevant."
+    }
+  },
+  {
+    "file": "Services/software-development.txt",
+    "legacy_url": "https://igosolutions.eu/Software%20Development.html",
+    "redirect_to": "/services/software-development",
+    "new_page": "/services/software-development",
+    "page": "Software Development",
+    "source_url": "https://igosolutions.eu/Software%20Development.html",
+    "content_type": "Rewritten development draft based on publicly accessible website information",
+    "review_status": "Verify details and obtain client approval before publishing",
+    "sections": {
+      "Page Introduction": "IGO designs and delivers software solutions aligned with customer operational and technology needs.",
+      "Capabilities": "Web application development; mobile application strategy and delivery; systems implementation; software architecture; quality assurance throughout development.",
+      "Business Value": "A delivery approach combining domain understanding, technical implementation and attention to reliability and maintainability.",
+      "Suggested Cta": "Discuss your requirements with the IGO team.",
+      "Development Notes": "Preserve the original page URL in the redirect mapping. Add client-approved photographs, screenshots, logos and downloadable documents where relevant."
+    }
+  },
+  {
+    "file": "Products/i-smile.txt",
+    "legacy_url": "https://igosolutions.eu/ismile.html",
+    "redirect_to": "/products/i-smile",
+    "new_page": "/products/i-smile",
+    "page": "i-SMILE",
+    "source_url": "https://igosolutions.eu/ismile.html",
+    "content_type": "Rewritten development draft based on publicly accessible website information",
+    "review_status": "Verify details and obtain client approval before publishing",
+    "sections": {
+      "Page Introduction": "A process-connected learning and training management platform for terminal employees.",
+      "Product Capabilities": "Links business processes, SOPs, documents, training and assessment; centralized learning content; training approval and scheduling; alerts, progress monitoring and reporting.",
+      "Target Users": "Terminal operations, planning, technology and performance teams; exact roles depend on product.",
+      "Suggested Cta": "Request a demonstration or discuss integration and deployment requirements.",
+      "Asset Checklist": "Request product screenshots, feature diagrams, demo video and the current brochure from IGO.",
+      "Development Notes": "Preserve the original page URL in the redirect mapping. Add client-approved photographs, screenshots, logos and downloadable documents where relevant."
+    }
+  },
+  {
+    "file": "Products/i-cats.txt",
+    "legacy_url": "https://igosolutions.eu/icats.html",
+    "redirect_to": "/products/i-cats",
+    "new_page": "/products/i-cats",
+    "page": "i-CATS",
+    "source_url": "https://igosolutions.eu/icats.html",
+    "content_type": "Rewritten development draft based on publicly accessible website information",
+    "review_status": "Verify details and obtain client approval before publishing",
+    "sections": {
+      "Page Introduction": "An automated functional testing suite for integrated terminal software environments.",
+      "Product Capabilities": "Reusable automated test scripts; cross-application end-to-end business scenarios; consistent regression coverage; simplified maintenance and release validation.",
+      "Target Users": "Terminal operations, planning, technology and performance teams; exact roles depend on product.",
+      "Suggested Cta": "Request a demonstration or discuss integration and deployment requirements.",
+      "Asset Checklist": "Request product screenshots, feature diagrams, demo video and the current brochure from IGO.",
+      "Development Notes": "Preserve the original page URL in the redirect mapping. Add client-approved photographs, screenshots, logos and downloadable documents where relevant."
+    }
+  },
+  {
+    "file": "Products/i-bpm.txt",
+    "legacy_url": "https://igosolutions.eu/ibpm.html",
+    "redirect_to": "/products/i-bpm",
+    "new_page": "/products/i-bpm",
+    "page": "i-BPM",
+    "source_url": "https://igosolutions.eu/ibpm.html",
+    "content_type": "Rewritten development draft based on publicly accessible website information",
+    "review_status": "Verify details and obtain client approval before publishing",
+    "sections": {
+      "Page Introduction": "A process management solution supporting operational consistency, visibility and improvement.",
+      "Product Capabilities": "Process mapping and optimization; reduction of duplicate work; compliance integration; employee and role alignment; TIBCO Nimbus technology referenced on the source site.",
+      "Target Users": "Terminal operations, planning, technology and performance teams; exact roles depend on product.",
+      "Suggested Cta": "Request a demonstration or discuss integration and deployment requirements.",
+      "Asset Checklist": "Request product screenshots, feature diagrams, demo video and the current brochure from IGO.",
+      "Development Notes": "Preserve the original page URL in the redirect mapping. Add client-approved photographs, screenshots, logos and downloadable documents where relevant."
+    }
+  },
+  {
+    "file": "Products/i-know.txt",
+    "legacy_url": "https://igosolutions.eu/iknow.html",
+    "redirect_to": "/products/i-know",
+    "new_page": "/products/i-know",
+    "page": "i-KNOW",
+    "source_url": "https://igosolutions.eu/iknow.html",
+    "content_type": "Rewritten development draft based on publicly accessible website information",
+    "review_status": "Verify details and obtain client approval before publishing",
+    "sections": {
+      "Page Introduction": "A business intelligence product designed to provide terminal teams with actionable operational information.",
+      "Product Capabilities": "Packaged and customizable analytics; dashboards; near-real-time waterside, yard and gate monitoring; finance and billing visibility; integration with terminal operating systems.",
+      "Target Users": "Terminal operations, planning, technology and performance teams; exact roles depend on product.",
+      "Suggested Cta": "Request a demonstration or discuss integration and deployment requirements.",
+      "Asset Checklist": "Request product screenshots, feature diagrams, demo video and the current brochure from IGO.",
+      "Development Notes": "Preserve the original page URL in the redirect mapping. Add client-approved photographs, screenshots, logos and downloadable documents where relevant."
+    }
+  },
+  {
+    "file": "Products/i-endurance.txt",
+    "legacy_url": "https://igosolutions.eu/iendurance.html",
+    "redirect_to": "/products/i-endurance",
+    "new_page": "/products/i-endurance",
+    "page": "i-ENDURANCE",
+    "source_url": "https://igosolutions.eu/iendurance.html",
+    "content_type": "Rewritten development draft based on publicly accessible website information",
+    "review_status": "Verify details and obtain client approval before publishing",
+    "sections": {
+      "Page Introduction": "A testing and commissioning platform for automated terminal equipment.",
+      "Product Capabilities": "Testing of automated stacking cranes and horizontal transport; TOS-integrated and ECS-only configurations; automated job creation; equipment durability and software release validation.",
+      "Target Users": "Terminal operations, planning, technology and performance teams; exact roles depend on product.",
+      "Suggested Cta": "Request a demonstration or discuss integration and deployment requirements.",
+      "Asset Checklist": "Request product screenshots, feature diagrams, demo video and the current brochure from IGO.",
+      "Development Notes": "Preserve the original page URL in the redirect mapping. Add client-approved photographs, screenshots, logos and downloadable documents where relevant."
+    }
+  },
+  {
+    "file": "Products/i-perform.txt",
+    "legacy_url": "https://igosolutions.eu/iperform.html",
+    "redirect_to": "/products/i-perform",
+    "new_page": "/products/i-perform",
+    "page": "i-PERFORM",
+    "source_url": "https://igosolutions.eu/iperform.html",
+    "content_type": "Rewritten development draft based on publicly accessible website information",
+    "review_status": "Verify details and obtain client approval before publishing",
+    "sections": {
+      "Page Introduction": "A performance testing solution for high-volume and concurrent terminal operations.",
+      "Product Capabilities": "Configurable workload models; stress and load simulation; multi-vessel operational scenarios; scheduler and dispatcher performance analysis; test reports and reusable script libraries.",
+      "Target Users": "Terminal operations, planning, technology and performance teams; exact roles depend on product.",
+      "Suggested Cta": "Request a demonstration or discuss integration and deployment requirements.",
+      "Asset Checklist": "Request product screenshots, feature diagrams, demo video and the current brochure from IGO.",
+      "Development Notes": "Preserve the original page URL in the redirect mapping. Add client-approved photographs, screenshots, logos and downloadable documents where relevant."
+    }
+  },
+  {
+    "file": "Products/aicon.txt",
+    "legacy_url": "https://igosolutions.eu/AICON.html",
+    "redirect_to": "/products/aicon",
+    "new_page": "/products/aicon",
+    "page": "AICON",
+    "source_url": "https://igosolutions.eu/AICON.html",
+    "content_type": "Rewritten development draft based on publicly accessible website information",
+    "review_status": "Verify details and obtain client approval before publishing",
+    "sections": {
+      "Page Introduction": "An AI-assisted decision support suite intended to improve the planning and utilization of container terminal resources.",
+      "Product Capabilities": "Decision support for waterside, yard, landside and equipment; models combining historical and real-time system data with relevant external information; forecasting, recommendations and operational optimization.",
+      "Target Users": "Terminal operations, planning, technology and performance teams; exact roles depend on product.",
+      "Suggested Cta": "Request a demonstration or discuss integration and deployment requirements.",
+      "Asset Checklist": "Request product screenshots, feature diagrams, demo video and the current brochure from IGO.",
+      "Development Notes": "Preserve the original page URL in the redirect mapping. Add client-approved photographs, screenshots, logos and downloadable documents where relevant."
+    }
+  },
+  {
+    "file": "Careers/careers.txt",
+    "legacy_url": "https://igosolutions.eu/career.html",
+    "redirect_to": "/careers",
+    "new_page": "/careers",
+    "page": "Careers",
+    "source_url": "https://igosolutions.eu/career.html",
+    "content_type": "Rewritten development draft based on publicly accessible website information",
+    "review_status": "Verify details and obtain client approval before publishing",
+    "sections": {
+      "Page Introduction": "IGO recruits technical specialists for software engineering and related technology work. The public careers index links to individual job descriptions.",
+      "Openings Referenced On The Website": ".NET Developer; Full Stack Developer; Java Developer; React.js Developer. Confirm which positions remain open.",
+      "Application Information": "Display location, employment type, experience, skills, responsibilities and application contact. Provide an accessible application route.",
+      "Development Notes": "Preserve the original page URL in the redirect mapping. Add client-approved photographs, screenshots, logos and downloadable documents where relevant."
+    }
+  },
+  {
+    "file": "Careers/dot-net-developer.txt",
+    "legacy_url": "https://igosolutions.eu/dot_net_developer.html",
+    "redirect_to": "/careers/dot-net-developer",
+    "new_page": "/careers/dot-net-developer",
+    "page": ".NET Developer",
+    "source_url": "https://igosolutions.eu/dot_net_developer.html",
+    "content_type": "Rewritten development draft based on publicly accessible website information",
+    "review_status": "Verify details and obtain client approval before publishing",
+    "sections": {
+      "Page Introduction": "A software development role centered on Microsoft .NET technologies.",
+      "Experience And Skills": "Confirm current experience requirements and framework versions from the live vacancy before publishing.",
+      "Benefits Mentioned On Existing Vacancies": "Professional growth opportunities, salary based on skills, weekday working schedule, supportive teams and health benefits. Confirm current policies before publication.",
+      "Application": "Direct applicants to hr@igosolutions.eu or an approved application form.",
+      "Development Notes": "Preserve the original page URL in the redirect mapping. Add client-approved photographs, screenshots, logos and downloadable documents where relevant."
+    }
+  },
+  {
+    "file": "Careers/full-stack-developer.txt",
+    "legacy_url": "https://igosolutions.eu/Full%20stack.html",
+    "redirect_to": "/careers/full-stack-developer",
+    "new_page": "/careers/full-stack-developer",
+    "page": "Full Stack Developer",
+    "source_url": "https://igosolutions.eu/Full%20stack.html",
+    "content_type": "Rewritten development draft based on publicly accessible website information",
+    "review_status": "Verify details and obtain client approval before publishing",
+    "sections": {
+      "Page Introduction": "A full-stack engineering role based in Chennai, described as full-time.",
+      "Experience And Skills": "Experience: 3–8 years on the source page. Core technologies include React, Redux, Node.js, Express and MongoDB. The published description also mentions Java, .NET, SQL Server, MVC and front-end skills; clarify which are essential.",
+      "Benefits Mentioned On Existing Vacancies": "Professional growth opportunities, salary based on skills, weekday working schedule, supportive teams and health benefits. Confirm current policies before publication.",
+      "Application": "Direct applicants to hr@igosolutions.eu or an approved application form.",
+      "Development Notes": "Preserve the original page URL in the redirect mapping. Add client-approved photographs, screenshots, logos and downloadable documents where relevant."
+    }
+  },
+  {
+    "file": "Careers/java-developer.txt",
+    "legacy_url": "https://igosolutions.eu/JAVA.html",
+    "redirect_to": "/careers/java-developer",
+    "new_page": "/careers/java-developer",
+    "page": "Java Developer",
+    "source_url": "https://igosolutions.eu/JAVA.html",
+    "content_type": "Rewritten development draft based on publicly accessible website information",
+    "review_status": "Verify details and obtain client approval before publishing",
+    "sections": {
+      "Page Introduction": "A Chennai-based full-time software engineering role focused on Java backend technologies.",
+      "Experience And Skills": "Experience: 3–8 years. Skills listed include Java 8, Spring MVC, Spring Boot, Red Hat Fuse and Groovy; J2EE, CI/CD, cloud and DevOps familiarity are also relevant.",
+      "Benefits Mentioned On Existing Vacancies": "Professional growth opportunities, salary based on skills, weekday working schedule, supportive teams and health benefits. Confirm current policies before publication.",
+      "Application": "Direct applicants to hr@igosolutions.eu or an approved application form.",
+      "Development Notes": "Preserve the original page URL in the redirect mapping. Add client-approved photographs, screenshots, logos and downloadable documents where relevant."
+    }
+  },
+  {
+    "file": "Careers/react-developer.txt",
+    "legacy_url": "https://igosolutions.eu/React%20js.html",
+    "redirect_to": "/careers/react-developer",
+    "new_page": "/careers/react-developer",
+    "page": "React.js Developer",
+    "source_url": "https://igosolutions.eu/React%20js.html",
+    "content_type": "Rewritten development draft based on publicly accessible website information",
+    "review_status": "Verify details and obtain client approval before publishing",
+    "sections": {
+      "Page Introduction": "A Chennai-based full-time frontend development position.",
+      "Experience And Skills": "Experience: 2–5 years. Skills include JavaScript, HTML, CSS, Redux, React principles, DOM manipulation and React workflows.",
+      "Benefits Mentioned On Existing Vacancies": "Professional growth opportunities, salary based on skills, weekday working schedule, supportive teams and health benefits. Confirm current policies before publication.",
+      "Application": "Direct applicants to hr@igosolutions.eu or an approved application form.",
+      "Development Notes": "Preserve the original page URL in the redirect mapping. Add client-approved photographs, screenshots, logos and downloadable documents where relevant."
+    }
+  },
+  {
+    "file": "News/news.txt",
+    "legacy_url": "https://igosolutions.eu/news.html",
+    "redirect_to": "/news",
+    "new_page": "/news",
+    "page": "News Releases",
+    "source_url": "https://igosolutions.eu/news.html",
+    "content_type": "Rewritten development draft based on publicly accessible website information",
+    "review_status": "Verify details and obtain client approval before publishing",
+    "sections": {
+      "Page Introduction": "IGO publishes announcements and industry coverage related to terminal technology and AI solutions.",
+      "Highlighted Announcement": "A March 17, 2021 announcement concerns ICTSI and the IGO–Avlino AI-driven yard management initiative.",
+      "Related Coverage": "The site also links to a WorldCargo News feature about AI adoption at Manila International Container Terminal.",
+      "Migration Recommendation": "Create individual article records with title, date, summary, image, source and full client-approved copy.",
+      "Development Notes": "Preserve the original page URL in the redirect mapping. Add client-approved photographs, screenshots, logos and downloadable documents where relevant."
+    }
+  },
+  {
+    "file": "News/worldcargo-news.txt",
+    "legacy_url": "https://igosolutions.eu/cargonews.html",
+    "redirect_to": "/news/worldcargo-news-ai-terminal-operations",
+    "new_page": "/news/worldcargo-news-ai-terminal-operations",
+    "page": "WorldCargo News Feature",
+    "source_url": "https://igosolutions.eu/cargonews.html",
+    "content_type": "Rewritten development draft based on publicly accessible website information",
+    "review_status": "Verify details and obtain client approval before publishing",
+    "sections": {
+      "Page Introduction": "An industry feature discusses the collaboration between IGO Solutions and Avlino to apply AI to container terminal operations, including deployment at Manila International Container Terminal.",
+      "Topics Covered": "Industry adoption of AI; combining terminal expertise with machine learning; yard planning; integration with terminal operating systems; real-time optimization and operational outcomes.",
+      "Aicon Modules Discussed": "VesselSight, BerthSight, YardSight, PortSight, EquipmentSight and AlertSight.",
+      "Rights Note": "This is a rewritten synopsis of a third-party publication. Do not republish the original article or its images without permission.",
+      "Development Notes": "Preserve the original page URL in the redirect mapping. Add client-approved photographs, screenshots, logos and downloadable documents where relevant."
+    }
+  },
+  {
+    "file": "News/ictsi-ai-announcement.txt",
+    "legacy_url": "https://igosolutions.eu/news.html",
+    "redirect_to": "/news",
+    "new_page": "/news/ictsi-ai-yard-management",
+    "page": "ICTSI AI Yard Management Announcement",
+    "source_url": "https://igosolutions.eu/news.html",
+    "content_type": "Rewritten development draft based on publicly accessible website information",
+    "review_status": "Verify details and obtain client approval before publishing",
+    "sections": {
+      "Page Introduction": "The news index highlights a March 2021 announcement about ICTSI working with IGO and Avlino on AI-supported yard management.",
+      "Announcement Summary": "The initiative focused on applying AI to yard planning at Manila International Container Terminal and improving how terminal resources are allocated.",
+      "Migration Note": "Confirm the canonical destination URL and obtain the complete approved press release before publishing a full article.",
+      "Development Notes": "Preserve the original page URL in the redirect mapping. Add client-approved photographs, screenshots, logos and downloadable documents where relevant."
+    }
+  },
+  {
+    "file": "News/tenders.txt",
+    "legacy_url": "https://igosolutions.eu/tenders.html",
+    "redirect_to": "/tenders",
+    "new_page": "/tenders",
+    "page": "Tenders",
+    "source_url": "https://igosolutions.eu/tenders.html",
+    "content_type": "Rewritten development draft based on publicly accessible website information",
+    "review_status": "Verify details and obtain client approval before publishing",
+    "sections": {
+      "Page Introduction": "IGO provides tender announcements and document access through its website.",
+      "Tender Listed": "Proposed green-certified corporate IT office building in K K Nagar, Tiruchirappalli. The site displays a December 10, 2025 date.",
+      "Downloads": "The source page links to tender documents hosted externally on SharePoint. Verify access, file integrity, tender status and closing dates.",
+      "Recommended Fields": "Tender title, publication date, deadline, status, description, downloadable documents and enquiry contact.",
+      "Development Notes": "Preserve the original page URL in the redirect mapping. Add client-approved photographs, screenshots, logos and downloadable documents where relevant."
+    }
+  },
+  {
+    "file": "Resources/corporate-brochure.txt",
+    "legacy_url": "https://igosolutions.eu/img/IGO%20Corporate%20Brochure.pdf",
+    "redirect_to": "/static/documents/igo-corporate-brochure.pdf",
+    "new_page": "/static/documents/igo-corporate-brochure.pdf",
+    "page": "Corporate Brochure",
+    "source_url": "https://igosolutions.eu/img/IGO%20Corporate%20Brochure.pdf",
+    "content_type": "Rewritten development draft based on publicly accessible website information",
+    "review_status": "Verify details and obtain client approval before publishing",
+    "sections": {
+      "Page Introduction": "The corporate brochure introduces IGO services and its software product portfolio, including process-linked training capabilities.",
+      "Migration Action": "Retain a link to the approved current PDF. Extract brochure details into landing pages only after editorial review.",
+      "Source": "https://igosolutions.eu/img/IGO%20Corporate%20Brochure.pdf",
+      "Development Notes": "Preserve the original page URL in the redirect mapping. Add client-approved photographs, screenshots, logos and downloadable documents where relevant."
+    }
+  },
+  {
+    "file": "Resources/iso-certificate.txt",
+    "legacy_url": "https://igosolutions.eu/pdf/IGO%20Solutions%20Private%20Limited.pdf",
+    "redirect_to": "/resources/certifications",
+    "new_page": "/resources/certifications",
+    "page": "ISO/IEC 27001 Certificate",
+    "source_url": "https://igosolutions.eu/pdf/IGO%20Solutions%20Private%20Limited.pdf",
+    "content_type": "Rewritten development draft based on publicly accessible website information",
+    "review_status": "Verify details and obtain client approval before publishing",
+    "sections": {
+      "Page Introduction": "The website links to an ISO/IEC 27001:2022 information security management certification document for IGO Solutions Private Limited.",
+      "Certificate Details": "Registration number 99 310 00452; initial certification January 15, 2024; displayed validity through January 14, 2027, subject to ongoing audit and certification status.",
+      "Migration Action": "Verify current certificate validity with the certification body and use the approved certificate PDF.",
+      "Development Notes": "Preserve the original page URL in the redirect mapping. Add client-approved photographs, screenshots, logos and downloadable documents where relevant."
+    }
+  }
+]

@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% import "macros.html" as ui with context %}
+{% block content %}
+{% set hero = {"eyebrow": leader.role, "title": leader.name, "lead": leader.summary} %}
+{% set aside %}
+<div class="profile-portrait">
+  {{ ui.portrait(leader, sizes="(min-width: 992px) 420px, 260px", eager=true) }}
+  <span class="profile-portrait__ring" aria-hidden="true"></span>
+</div>
+{% endset %}
+{% call ui.page_hero(hero, aside=aside, aside_mobile=true) %}
+  <div class="page-hero__meta">
+    <span class="chip">{{ icon("people") }} {{ leader.team_label }}</span>
+    <span class="chip">{{ icon("building") }} IGO Solutions</span>
+    {% if leader.linkedin_url %}
+    <a class="chip chip--hero-link" href="{{ leader.linkedin_url }}" target="_blank" rel="noopener noreferrer">{{ icon("box-arrow-up-right") }} LinkedIn profile<span class="visually-hidden"> (opens in a new tab)</span></a>
+    {% endif %}
+  </div>
+{% endcall %}
+{{ ui.review_panel(leader.pending, leader.review_notes) }}
+
+<section class="section" aria-labelledby="profile-title">
+  <div class="container">
+    <div class="row g-4 g-lg-5">
+      <div class="col-lg-7 col-xl-8">
+        <h2 class="subsection-title" id="profile-title">Profile</h2>
+        <div class="prose profile-prose" data-reveal>{% for para in leader.bio %}<p>{{ para }}</p>{% endfor %}</div>
+        {% if leader.projects %}
+        <div class="mt-5" data-reveal>
+          <h2 class="subsection-title">Terminal and automation programmes</h2>
+          <ul class="programme-list">{% for t in leader.projects %}<li>{{ icon("boxes") }}<span>{{ t }}</span></li>{% endfor %}</ul>
+        </div>
+        {% endif %}
+      </div>
+      <div class="col-lg-5 col-xl-4">
+        <aside class="aside-card profile-facts" aria-labelledby="facts-title">
+          <h2 id="facts-title">At a glance</h2>
+          {% if leader.focus_areas %}
+          <h3 class="profile-facts__label">Focus areas</h3>
+          <ul class="tag-cloud tag-cloud--sm mb-4">{% for f in leader.focus_areas %}<li>{{ f }}</li>{% endfor %}</ul>
+          {% endif %}
+          {% for label, icon_name, items in [("Previously", "briefcase", leader.previous_roles), ("Education", "mortarboard", leader.education), ("Recognition", "award", leader.recognition)] %}
+          {% if items %}
+          <h3 class="profile-facts__label">{{ label }}</h3>
+          <ul class="fact-list">{% for item in items %}<li>{{ icon(icon_name) }}<span>{{ item }}</span></li>{% endfor %}</ul>
+          {% endif %}
+          {% endfor %}
+          <a class="link-arrow" href="/leadership">{{ icon("arrow-left") }} All leaders</a>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if others %}
+<section class="section section--light" aria-labelledby="others-title">
+  <div class="container">
+    {{ ui.section_head("Leadership", "Meet the rest of the team", id="others-title") }}
+    {{ ui.leader_mosaic(others, "leader-mosaic--wide") }}
+  </div>
+</section>
+{% endif %}
+
+{{ ui.cta_band("Work with IGO Solutions", "Whether you're planning a terminal technology initiative or looking for a specialist partner, we'd like to hear from you.", "Let's talk") }}
+{% endblock %}

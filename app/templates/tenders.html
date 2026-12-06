@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% import "macros.html" as ui with context %}
+{% block content %}
+{{ ui.page_hero(page.hero) }}
+
+<section class="section" aria-labelledby="tender-list">
+  <div class="container">
+    <h2 class="visually-hidden" id="tender-list">Current tender announcements</h2>
+    {% for t in tenders %}
+    {{ ui.review_panel(t.pending) }}
+    <article class="row g-4 g-lg-5 mt-1" aria-labelledby="t-{{ t.slug }}">
+      <div class="col-lg-8" data-reveal>
+        <span class="chip chip--orange mb-3">Tender</span>
+        <h3 class="subsection-title" id="t-{{ t.slug }}">{{ t.title }}</h3>
+        <p class="lead-text">{{ t.description }}</p>
+        <h4 class="h5 mt-4">Documents</h4>
+        <ul class="link-list">
+          {% for d in t.documents %}
+          <li>
+            {% if d.url %}<a href="{{ d.url }}" rel="noopener" target="_blank"><span>{{ icon("file-earmark-pdf", "me-2") }}{{ d.label }}</span>{{ icon("box-arrow-up-right") }}</a>
+            {% else %}<span class="d-flex align-items-center gap-2 p-3 rounded-3 bg-light text-muted-igo">{{ icon("hourglass-split") }} {{ d.label }}</span>{% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <aside class="aside-card" aria-label="Tender details">
+          <dl class="def-list">
+            <div><dt>Status</dt><dd>{{ ui.status_badge(t.status) }}</dd></div>
+            <div><dt>Published</dt><dd><time datetime="{{ t.published_on.isoformat() }}">{{ t.published_on|format_date }}</time></dd></div>
+            <div><dt>Closing date</dt><dd>{{ t.deadline|format_date if t.deadline else "To be confirmed" }}</dd></div>
+            <div><dt>Location</dt><dd>{{ t.location }}</dd></div>
+            <div><dt>Enquiries</dt><dd>{% if t.contact %}{{ t.contact }}{% else %}<a href="mailto:{{ site.email }}?subject=Tender%20enquiry">{{ site.email }}</a>{% endif %}</dd></div>
+          </dl>
+          {{ ui.btn("/contact?subject=tenders", "Tender enquiry", "secondary", extra="w-100") }}
+        </aside>
+      </div>
+    </article>
+    {% else %}
+    <p class="lead-text">There are no open tenders at present.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

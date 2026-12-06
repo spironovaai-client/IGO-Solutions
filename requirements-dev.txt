@@ -1,0 +1,7 @@
+# Development, testing and asset tooling. Install: pip install -r requirements-dev.txt
+-r requirements.txt
+pytest==9.2.0
+httpx==0.28.1
+playwright==1.64.1
+pytest-playwright==0.10.0
+pip-audit==2.10.1

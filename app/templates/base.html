@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ meta.full_title }}</title>
+  <meta name="description" content="{{ meta.description }}">
+  <link rel="canonical" href="{{ meta.canonical }}">
+  {% if meta.noindex or not settings.indexable %}<meta name="robots" content="noindex, nofollow">{% endif %}
+  <meta name="theme-color" content="#0A1F3F">
+
+  <meta property="og:site_name" content="IGO Solutions">
+  <meta property="og:type" content="{{ meta.og_type }}">
+  <meta property="og:title" content="{{ meta.full_title }}">
+  <meta property="og:description" content="{{ meta.description }}">
+  <meta property="og:url" content="{{ meta.canonical }}">
+  <meta property="og:image" content="{{ meta.image_url }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ meta.full_title }}">
+  <meta name="twitter:description" content="{{ meta.description }}">
+  <meta name="twitter:image" content="{{ meta.image_url }}">
+
+  {# Fonts are self-hosted; preload URLs must match the @font-face URLs exactly. #}
+  <link rel="preload" href="/static/vendor/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/vendor/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ static_url('vendor/bootstrap/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ static_url('vendor/lenis/lenis.css') }}">
+  <link rel="stylesheet" href="{{ static_url('css/variables.css') }}">
+  <link rel="stylesheet" href="{{ static_url('css/style.css') }}">
+  <link rel="stylesheet" href="{{ static_url('css/animations.css') }}">
+  <link rel="stylesheet" href="{{ static_url('css/responsive.css') }}">
+  {% block head %}{% endblock %}
+
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ static_url('images/branding/favicon-32.png') }}">
+  <link rel="apple-touch-icon" href="{{ static_url('images/branding/apple-touch-icon.png') }}">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <script nonce="{{ csp_nonce }}">
+    (function (d) {
+      var h = d.documentElement;
+      h.classList.remove('no-js'); h.classList.add('js');
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) h.classList.add('reduced-motion');
+      /* Never leave content hidden if animation scripts fail to load. */
+      setTimeout(function () { if (!window.__igoAnimReady) h.classList.add('anim-fallback'); }, 2500);
+    })(document);
+  </script>
+  {% for item in meta.all_json_ld() %}
+  <script type="application/ld+json">{{ item | tojson }}</script>
+  {% endfor %}
+</head>
+<body class="page-{{ meta.nav_key or 'default' }}{% block body_class %}{% endblock %}">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  {% if preview %}
+  <div class="preview-banner" role="status">
+    {{ icon("eye") }}<span><strong>Preview</strong> of a {{ preview.state|lower }} {{ preview.label }}. Visitors can't see unpublished changes.</span>
+    <a href="{{ preview.edit }}">{{ icon("pencil-square") }} Back to editor</a>
+  </div>
+  {% endif %}
+  {% include "components/navbar.html" %}
+
+  <main id="main" tabindex="-1">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include "components/footer.html" %}
+
+  <script src="{{ static_url('vendor/bootstrap/bootstrap.bundle.min.js') }}" defer></script>
+  <script src="{{ static_url('vendor/gsap/gsap.min.js') }}" defer></script>
+  <script src="{{ static_url('vendor/gsap/ScrollTrigger.min.js') }}" defer></script>
+  <script src="{{ static_url('vendor/lenis/lenis.min.js') }}" defer></script>
+  <script src="{{ static_url('js/main.js') }}" defer></script>
+  <script src="{{ static_url('js/smooth-scroll.js') }}" defer></script>
+  <script src="{{ static_url('js/gsap-animations.js') }}" defer></script>
+  <script src="{{ static_url('js/scroll-animations.js') }}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

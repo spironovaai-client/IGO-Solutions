@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% import "macros.html" as ui with context %}
+{% block content %}
+{{ ui.page_hero(page.hero) }}
+{{ ui.review_panel(page.pending) }}
+
+{% for sec in page.sections %}
+<section class="section{% if loop.index is even %} section--light{% endif %}" aria-labelledby="partners-{{ loop.index }}">
+  <div class="container">
+    <div class="row g-4 g-lg-5">
+      <div class="col-lg-4">
+        {{ ui.section_head(sec.eyebrow, sec.title, sec.lead, id="partners-" ~ loop.index) }}
+      </div>
+      <div class="col-lg-8">
+        {% if sec.items %}
+          <div class="row g-4" data-reveal-stagger>
+            {% for item in sec.items %}<div class="col-md-6">{{ ui.feature_card(item) }}</div>{% endfor %}
+            {% if show_placeholders %}<div class="col-md-6">{{ ui.placeholder("Further " ~ sec.title|lower, "Confirmed names, descriptions and logos to be supplied by IGO.") }}</div>{% endif %}
+          </div>
+        {% else %}
+          {% if show_placeholders %}
+            {{ ui.placeholder(sec.title ~ " profiles", "Approved profiles, and how each complements IGO's offerings, to be supplied by IGO.") }}
+          {% else %}
+            <p class="lead-text">Details coming soon.</p>
+          {% endif %}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endfor %}
+
+{{ ui.cta_band("Partner with IGO", "Interested in collaborating on solutions for ports, shipping and logistics? Let's start a conversation.", "Partnerships", "/contact?subject=partnership", "Discuss a partnership", "/about", "About IGO") }}
+{% endblock %}

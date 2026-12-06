@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page_title }} · IGO Admin</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0A1F3F">
+  <link rel="preload" href="/static/vendor/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/vendor/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ static_url('vendor/bootstrap/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ static_url('css/variables.css') }}">
+  <link rel="stylesheet" href="{{ static_url('css/admin.css') }}">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <script nonce="{{ csp_nonce }}">document.documentElement.classList.replace('no-js', 'js');</script>
+</head>
+<body class="admin{% if not user %} admin--auth{% endif %}">
+  <a class="skip-link" href="#admin-main">Skip to main content</a>
+  {% if user %}
+  <div class="admin-shell">
+    <aside class="admin-sidebar offcanvas-lg offcanvas-start" id="admin-nav" tabindex="-1" aria-labelledby="admin-nav-title">
+      <div class="admin-sidebar__head">
+        <a class="admin-brand" href="/admin">
+          <img src="{{ static_url('images/branding/igo-emblem-96.png') }}" width="36" height="36" alt="">
+          <span id="admin-nav-title"><strong>IGO</strong> Admin</span>
+        </a>
+        <button type="button" class="admin-iconbtn d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#admin-nav" aria-label="Close menu">{{ icon("x-lg") }}</button>
+      </div>
+      <nav aria-label="Admin sections">
+        <ul class="admin-nav">
+          <li><a href="/admin"{% if nav == 'dashboard' %} aria-current="page"{% endif %}>{{ icon("speedometer2") }}<span>Dashboard</span></a></li>
+          {% if admin.can('news') %}<li><a href="/admin/news"{% if nav == 'news' %} aria-current="page"{% endif %}>{{ icon("newspaper") }}<span>News</span></a></li>{% endif %}
+          {% if admin.can('careers') %}<li><a href="/admin/careers"{% if nav == 'careers' %} aria-current="page"{% endif %}>{{ icon("briefcase") }}<span>Careers</span></a></li>{% endif %}
+          {% if admin.can('leadership') %}<li><a href="/admin/leadership"{% if nav == 'leadership' %} aria-current="page"{% endif %}>{{ icon("person-badge") }}<span>Leadership</span></a></li>{% endif %}
+          {% if admin.can('users') %}<li><a href="/admin/users"{% if nav == 'users' %} aria-current="page"{% endif %}>{{ icon("people") }}<span>Users</span></a></li>{% endif %}
+          {% if admin.can('activity') %}<li><a href="/admin/activity"{% if nav == 'activity' %} aria-current="page"{% endif %}>{{ icon("clock-history") }}<span>Activity log</span></a></li>{% endif %}
+        </ul>
+      </nav>
+      <div class="admin-sidebar__foot">
+        <a class="admin-sidebar__link" href="/" target="_blank" rel="noopener">{{ icon("box-arrow-up-right") }}<span>View website</span></a>
+        <a class="admin-user" href="/admin/account"{% if nav == 'account' %} aria-current="page"{% endif %}>
+          <span class="admin-user__avatar" aria-hidden="true">{{ user.full_name|initials }}</span>
+          <span><strong>{{ user.full_name }}</strong><small>{{ user.role_label }} · My account</small></span>
+        </a>
+        <form method="post" action="/admin/logout">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <button type="submit" class="admin-sidebar__link admin-sidebar__link--btn">{{ icon("box-arrow-right") }}<span>Sign out</span></button>
+        </form>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar d-lg-none">
+        <button type="button" class="admin-iconbtn" data-bs-toggle="offcanvas" data-bs-target="#admin-nav" aria-controls="admin-nav" aria-label="Open menu">{{ icon("list") }}</button>
+        <a class="admin-brand admin-brand--dark" href="/admin">
+          <img src="{{ static_url('images/branding/igo-emblem-96.png') }}" width="30" height="30" alt="">
+          <span><strong>IGO</strong> Admin</span>
+        </a>
+      </header>
+      <main id="admin-main" class="admin-content" tabindex="-1">
+        {% for f in flashes %}
+        <div class="admin-alert admin-alert--{{ f.kind }}" role="{{ 'alert' if f.kind == 'error' else 'status' }}">
+          {{ icon("check-circle" if f.kind == "success" else "exclamation-triangle") }}<p>{{ f.text }}</p>
+        </div>
+        {% endfor %}
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+  {% else %}
+  <main id="admin-main" class="admin-auth" tabindex="-1">
+    {% for f in flashes %}
+    <div class="admin-alert admin-alert--{{ f.kind }}" role="status">{{ icon("check-circle") }}<p>{{ f.text }}</p></div>
+    {% endfor %}
+    {% block auth %}{% endblock %}
+  </main>
+  {% endif %}
+  <script src="{{ static_url('vendor/bootstrap/bootstrap.bundle.min.js') }}" defer></script>
+  <script src="{{ static_url('js/admin.js') }}" defer></script>
+</body>
+</html>

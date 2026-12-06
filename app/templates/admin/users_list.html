@@ -1,0 +1,27 @@
+{% extends "admin/base.html" %}
+{% import "admin/_macros.html" as f with context %}
+{% block content %}
+<div class="admin-pagehead">
+  <div>
+    <h1>Users</h1>
+    <p class="admin-muted"><strong>Administrators</strong> manage news, careers, users and the activity log. <strong>HR</strong> users manage careers only.</p>
+  </div>
+  <div class="admin-pagehead__actions"><a class="admin-btn admin-btn--primary" href="/admin/users/new">{{ icon("plus-lg") }} Add user</a></div>
+</div>
+<div class="admin-card admin-card--flush">
+  <table class="admin-table">
+    <thead><tr><th scope="col">Name</th><th scope="col">Role</th><th scope="col">Status</th><th scope="col">Last sign-in</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
+    <tbody>
+      {% for u in users %}
+      <tr>
+        <td data-label="Name"><a class="admin-table__title" href="/admin/users/{{ u.id }}">{{ u.full_name }}</a>{% if u.id == user.id %} <span class="pill pill--draft">You</span>{% endif %}<small class="admin-table__sub">{{ u.email }}</small></td>
+        <td data-label="Role">{{ u.role_label }}</td>
+        <td data-label="Status">{% if u.is_active %}<span class="pill pill--live">Active</span>{% else %}<span class="pill pill--trash">Deactivated</span>{% endif %}</td>
+        <td data-label="Last sign-in">{{ f.when(u.last_login_at) }}</td>
+        <td><div class="admin-row-actions"><a class="admin-btn admin-btn--sm admin-btn--ghost" href="/admin/users/{{ u.id }}">{{ icon("pencil-square") }} Edit</a></div></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

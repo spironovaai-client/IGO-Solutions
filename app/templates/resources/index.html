@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% import "macros.html" as ui with context %}
+{% block content %}
+{{ ui.page_hero(page.hero) }}
+
+<section class="section" aria-labelledby="docs-title">
+  <div class="container">
+    {{ ui.section_head("Downloads", "Documents", id="docs-title") }}
+    <div class="row g-4" data-reveal-stagger>
+      {% for d in page.documents %}
+      <div class="col-lg-6">
+        <article class="doc-card" data-reveal-item>
+          <span class="doc-card__icon" aria-hidden="true">{{ icon("file-earmark-pdf") }}</span>
+          <div>
+            <h3 class="doc-card__title">
+              {% if d.slug == "corporate-brochure" %}<a class="stretched-link" href="/resources/corporate-brochure">{{ d.title }}</a>
+              {% else %}<a class="stretched-link" href="/resources/certifications">{{ d.title }}</a>{% endif %}
+            </h3>
+            <p>{{ d.description }}</p>
+            <ul class="meta-list">
+              {% if d.pages %}<li>{{ icon("file-earmark-text") }} {{ d.pages }} pages</li>{% endif %}
+              {% if d.size_label %}<li>{{ icon("download") }} {{ d.size_label }}</li>{% endif %}
+              {% if d.pending %}<li>{{ icon("hourglass-split") }} Approved copy pending</li>{% endif %}
+            </ul>
+          </div>
+        </article>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--light" aria-labelledby="cert-teaser">
+  <div class="container">
+    <div class="row g-4 g-lg-5 align-items-center">
+      <div class="col-lg-6">{{ ui.section_head("Information security", "ISO/IEC 27001:2022 certified", "IGO Solutions Private Limited's information security management system is certified to ISO/IEC 27001:2022.", id="cert-teaser") }}</div>
+      <div class="col-lg-6" data-reveal>{{ ui.btn("/resources/certifications", "View certification details", "secondary", "shield-check") }}</div>
+    </div>
+  </div>
+</section>
+{% endblock %}

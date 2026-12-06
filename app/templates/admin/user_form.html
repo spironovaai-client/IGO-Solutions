@@ -1,0 +1,57 @@
+{% extends "admin/base.html" %}
+{% import "admin/_macros.html" as f with context %}
+{% block content %}
+<div class="admin-pagehead">
+  <div>
+    <a class="admin-back" href="/admin/users">{{ icon("arrow-left") }} All users</a>
+    <h1>{{ target.full_name if target else "Add a user" }}</h1>
+  </div>
+</div>
+{{ f.error_summary() }}
+<form method="post" action="/admin/users/{{ target.id if target else 'new' }}" novalidate class="admin-narrow" data-dirty-guard>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <section class="admin-card">
+    <h2>Details</h2>
+    {{ f.input("full_name", "Full name", required=true, attrs='autocomplete="off" maxlength="120"') }}
+    {% if target %}
+      <div class="admin-field"><span class="admin-label">Email address</span><p class="mb-0">{{ target.email }}</p></div>
+    {% else %}
+      {{ f.input("email", "Email address", type="email", required=true, hint="Used to sign in.", attrs='autocomplete="off" maxlength="254"') }}
+    {% endif %}
+    <fieldset class="admin-field">
+      <legend class="admin-label">Role<span class="req" aria-hidden="true"> *</span></legend>
+      <div class="admin-radios">
+        {% for key, text in roles.items() %}
+        <label class="admin-radio"><input type="radio" name="role" value="{{ key }}"{% if values.role == key %} checked{% endif %}>
+          <span><strong>{{ text }}</strong><small>{{ "News, careers, users and activity log" if key == "admin" else "Careers only" }}</small></span></label>
+        {% endfor %}
+      </div>
+      {{ f.hint_and_error("role") }}
+    </fieldset>
+    {% if target %}
+    <div class="admin-field">
+      <label class="admin-check"><input type="checkbox" name="is_active" value="1"{% if values.is_active %} checked{% endif %}> Account is active (can sign in)</label>
+      {{ f.hint_and_error("is_active", "Deactivate accounts that are no longer needed rather than sharing them.") }}
+    </div>
+    {% endif %}
+  </section>
+  <section class="admin-card">
+    <h2>{{ "Reset password" if target else "Temporary password" }}</h2>
+    {% set pw_name = "new_password" if target else "password" %}
+    <div class="admin-field">
+      {{ f.label(pw_name, "New password" if target else "Temporary password", required=not target, optional=target) }}
+      <div class="admin-password">
+        <input class="form-control" type="password" id="{{ pw_name }}" name="{{ pw_name }}" autocomplete="new-password" minlength="12"
+               aria-describedby="{{ pw_name }}-hint{% if errors.get(pw_name) %} {{ pw_name }}-error{% endif %}"{% if errors.get(pw_name) %} aria-invalid="true"{% endif %}>
+        <button type="button" class="admin-iconbtn admin-iconbtn--inline" data-toggle-password="{{ pw_name }}" aria-label="Show password" aria-pressed="false">{{ icon("eye") }}</button>
+      </div>
+      {{ f.hint_and_error(pw_name, ("Leave empty to keep the current password. Resetting signs the user out everywhere. " if target else "") ~ "At least 12 characters. Share it securely; the user can change it under My account.") }}
+      <button type="button" class="admin-btn admin-btn--sm admin-btn--ghost mt-2" data-generate-password="{{ pw_name }}">{{ icon("key") }} Generate a strong password</button>
+    </div>
+  </section>
+  <div class="admin-actions">
+    <button class="admin-btn admin-btn--primary" type="submit">{{ icon("check-circle") }} {{ "Save changes" if target else "Add user" }}</button>
+    <a class="admin-btn admin-btn--ghost" href="/admin/users">Cancel</a>
+  </div>
+</form>
+{% endblock %}

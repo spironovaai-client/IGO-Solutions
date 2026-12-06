@@ -1,0 +1,154 @@
+[
+  {
+    "slug": "rajan-rengarajan",
+    "order": 1,
+    "team": "founders",
+    "name": "Rajan Rengarajan",
+    "role": "Founder",
+    "summary": "Rajan ensures that IGO's medium- and long-term strategy is implemented as efficiently as possible and manages key projects that deliver innovation to IGO's customers. Previously Chief Information Officer at P&O Ports India for South Asia and the Middle East.",
+    "bio": [
+      "Rajan's key role at IGO Solutions is to ensure that the company's medium- and long-term strategy is implemented in the most efficient way. Rajan also manages key projects within IGO that deliver innovation and value to customers at the heart of their operations.",
+      "Rajan has played a key role in automating numerous terminals, including Euromax Rotterdam, Abu Dhabi Terminal, Jebel Ali Terminals 3 and 4, Victoria International Container Terminal and Adani Vizhinjam Port, and in creating IGO's key products, which are now used by many of IGO's clients.",
+      "Before IGO Solutions, Rajan was Chief Information Officer at P&O Ports India for South Asia and the Middle East, and served on the board of P&O Ports South Asia and Middle East.",
+      "Rajan holds degrees in Statistics from PSG College, Coimbatore, Tamil Nadu, and a Master of Computer Applications (MCA) from St Joseph's College, Trichy, Tamil Nadu. Rajan also holds a Post Graduate Diploma in Management from IIM Ahmedabad, one of India's leading management schools."
+    ],
+    "focus_areas": ["Company strategy", "Key innovation projects", "Terminal automation", "Product creation"],
+    "projects": ["Euromax Rotterdam", "Abu Dhabi Terminal", "Jebel Ali Terminal 3", "Jebel Ali Terminal 4", "Victoria International Container Terminal", "Adani Vizhinjam Port"],
+    "previous_roles": ["Chief Information Officer, P&O Ports India (South Asia and Middle East)", "Board member, P&O Ports South Asia and Middle East"],
+    "education": ["Degrees in Statistics, PSG College, Coimbatore", "Master of Computer Applications (MCA), St Joseph's College, Trichy", "Post Graduate Diploma in Management, IIM Ahmedabad"],
+    "recognition": [],
+    "photo": "images/leadership/rajan-rengarajan",
+    "photo_alt": "Portrait of Rajan Rengarajan",
+    "photo_x": 50, "photo_y": 33, "photo_zoom": 100
+  },
+  {
+    "slug": "jay-pandya",
+    "order": 2,
+    "team": "founders",
+    "name": "Jay Pandya",
+    "role": "Founder",
+    "summary": "Jay ensures that IGO's medium- and long-term strategy is implemented as efficiently as possible and manages key projects that deliver innovation to IGO's customers. Previously held senior management positions at P&O Ferries and P&O Ports.",
+    "bio": [
+      "Jay's key role at IGO Solutions is to ensure that the company's medium- and long-term strategy is implemented in the most efficient way. Jay also manages key projects within IGO that deliver innovation and value to customers at the heart of their operations.",
+      "Jay has played a key role in automating terminals including Euromax Rotterdam, Abu Dhabi Terminal, London Gateway, Victoria International Container Terminal and Ports of Auckland, and in creating IGO's key products, which are now used by many of IGO's clients.",
+      "Before IGO Solutions, Jay worked as a process improvement and innovation consultant at Nedlloyd Lines and later at P&O Nedlloyd. Jay has also held senior management positions at P&O Ferries and P&O Ports.",
+      "Jay holds degrees in Computing from the University of Wales and a Master of Business Administration (MBA) from Macquarie University, New South Wales, Australia."
+    ],
+    "focus_areas": ["Company strategy", "Key innovation projects", "Terminal automation", "Product creation"],
+    "projects": ["Euromax Rotterdam", "Abu Dhabi Terminal", "London Gateway", "Victoria International Container Terminal", "Ports of Auckland"],
+    "previous_roles": ["Process improvement and innovation consultant, Nedlloyd Lines and P&O Nedlloyd", "Senior management positions, P&O Ferries and P&O Ports"],
+    "education": ["Degrees in Computing, University of Wales", "Master of Business Administration (MBA), Macquarie University, NSW, Australia"],
+    "recognition": [],
+    "photo": "images/leadership/jay-pandya",
+    "photo_alt": "Portrait of Jay Pandya",
+    "photo_x": 50, "photo_y": 37, "photo_zoom": 100
+  },
+  {
+    "slug": "suresh-kumar",
+    "order": 10,
+    "team": "leadership",
+    "name": "Suresh Kumar",
+    "role": "Vice President",
+    "summary": "Suresh manages project deliverables and keeps IGO's offshore operations running smoothly. He has been with IGO since the company was founded in 2007.",
+    "bio": [
+      "Suresh's key role is managing project deliverables and ensuring the smooth running of IGO's offshore operations. He has been with IGO since the company was founded in 2007 and is actively involved in all business streams across the organization, managing the core teams.",
+      "Suresh has played an essential role in many container terminal projects around the globe, covering manual, semi-automated and automated operations.",
+      "Before IGO Solutions, Suresh worked for Quinnox Consultancy Services, Pune, and was deputed to client locations at HSBC in Pune and Barclays in Mumbai.",
+      "Suresh holds an engineering degree from the University of Madras, Tamil Nadu."
+    ],
+    "focus_areas": ["Project delivery", "Offshore operations", "Core team management"],
+    "projects": [],
+    "previous_roles": ["Quinnox Consultancy Services, Pune (deputed to HSBC, Pune, and Barclays, Mumbai)"],
+    "education": ["Engineering degree, University of Madras"],
+    "recognition": [],
+    "photo": "images/leadership/suresh-kumar",
+    "photo_alt": "Portrait of Suresh Kumar",
+    "photo_x": 50, "photo_y": 44, "photo_zoom": 100
+  },
+  {
+    "slug": "venkadesh-subbiah",
+    "order": 20,
+    "team": "leadership",
+    "name": "Venkadesh Subbiah",
+    "role": "Vice President",
+    "summary": "Venkadesh takes automation solutions for greenfield and brownfield projects from requirements gathering to implementation, and specializes in integrating terminal systems.",
+    "bio": [
+      "Venkadesh's main role at IGO Solutions covers automation solutions for greenfield and brownfield projects, from requirements gathering through to implementation. Venkadesh is also a specialist in integrating terminal systems and in defining TOS, ECS and allied system requirements for automated port solutions.",
+      "Venkadesh has worked as tester, test manager, business process expert and system integrator on numerous terminal automation projects, including Euromax Rotterdam, Abu Dhabi Terminal, London Gateway, Victoria International Container Terminal, Masdar, Ports of Auckland and Adani Vizhinjam Port, and has helped create IGO's key products, which are now used by many of IGO's clients.",
+      "Before IGO Solutions, Venkadesh worked as a Senior Quality Assurance Engineer at Zensar Technologies, Pune, and PeopleSoft India, and as a developer at SRM Systems and Software, handling ERP and service-oriented projects.",
+      "Venkadesh holds a degree in Mechanical Engineering from PSNA College, Dindigul, Tamil Nadu."
+    ],
+    "focus_areas": ["Requirements to implementation", "Terminal systems integration", "TOS and ECS requirements", "Testing and test management"],
+    "projects": ["Euromax Rotterdam", "Abu Dhabi Terminal", "London Gateway", "Victoria International Container Terminal", "Masdar", "Ports of Auckland", "Adani Vizhinjam Port"],
+    "previous_roles": ["Senior Quality Assurance Engineer, Zensar Technologies (Pune) and PeopleSoft India", "Developer, SRM Systems and Software"],
+    "education": ["Mechanical Engineering, PSNA College, Dindigul"],
+    "recognition": [],
+    "photo": "images/leadership/venkadesh-subbiah",
+    "photo_alt": "Portrait of Venkadesh Subbiah",
+    "photo_x": 48, "photo_y": 41, "photo_zoom": 100
+  },
+  {
+    "slug": "sugith",
+    "order": 30,
+    "team": "leadership",
+    "name": "Sugith",
+    "role": "Associate Vice President",
+    "summary": "With more than 15 years in technology and the container terminal industry, Sugith leads IGO's testing practice, quality assurance and validation services.",
+    "bio": [
+      "With more than 15 years of expertise in the technology and container terminal industry, Sugith manages testing practices at IGO Solutions, leading quality assurance (QA) and validation services.",
+      "In this role, Sugith ensures that software integrates seamlessly with terminal operations, driving innovative solutions that enhance efficiency, reliability and performance in complex operational environments.",
+      "Sugith has played a key role in automated testing and has led QA activities at terminals including Euromax Rotterdam, Abu Dhabi Terminal, London Gateway, Jebel Ali Terminal 3, Victoria International Container Terminal, Ports of Auckland, APM Terminals and Adani Tanzania International Container Terminal.",
+      "Sugith holds a Bachelor of Engineering degree from SRM College, Chennai, Tamil Nadu."
+    ],
+    "focus_areas": ["Quality assurance", "Testing practice", "Validation services", "Automated testing"],
+    "projects": ["Euromax Rotterdam", "Abu Dhabi Terminal", "London Gateway", "Jebel Ali Terminal 3", "Victoria International Container Terminal", "Ports of Auckland", "APM Terminals", "Adani Tanzania International Container Terminal"],
+    "previous_roles": [],
+    "education": ["Bachelor of Engineering, SRM College, Chennai"],
+    "recognition": [],
+    "photo": "images/leadership/sugith",
+    "photo_alt": "Portrait of Sugith",
+    "photo_x": 50, "photo_y": 45, "photo_zoom": 100
+  },
+  {
+    "slug": "viswanathan-gopalan",
+    "order": 40,
+    "team": "leadership",
+    "name": "Viswanathan Gopalan",
+    "role": "Chief Information Security Officer",
+    "summary": "Viswanathan ensures that IGO's processes and compliance requirements are applied as effectively as possible, and is in charge of information security, PMO duties and general administration.",
+    "bio": [
+      "Viswanathan's key role at IGO Solutions is to ensure that the company's processes and compliance requirements are applied as effectively as possible. Viswanathan is also in charge of general administration, PMO duties and information security regulations.",
+      "Before joining IGO Solutions, Viswanathan worked for Expertus Infotech, Chennai, handling project management and testing-related work.",
+      "Viswanathan holds a degree in Mechanical Engineering from Mookambigai College of Engineering, Trichy, Tamil Nadu, and a Master of Business Administration (MBA) from Madurai Kamaraj University, Madurai, Tamil Nadu."
+    ],
+    "focus_areas": ["Information security", "Processes and compliance", "PMO", "General administration"],
+    "projects": [],
+    "previous_roles": ["Project management and testing, Expertus Infotech, Chennai"],
+    "education": ["Mechanical Engineering, Mookambigai College of Engineering, Trichy", "Master of Business Administration (MBA), Madurai Kamaraj University"],
+    "recognition": [],
+    "photo": "images/leadership/viswanathan-gopalan",
+    "photo_alt": "Portrait of Viswanathan Gopalan",
+    "photo_x": 50, "photo_y": 46, "photo_zoom": 100
+  },
+  {
+    "slug": "vinitha-mohanakrishnan",
+    "order": 50,
+    "team": "leadership",
+    "name": "Vinitha Mohanakrishnan",
+    "role": "HR & Admin Manager",
+    "summary": "Vinitha heads HR and administration at IGO Solutions, with more than eight years of experience as a Human Resources Manager.",
+    "bio": [
+      "Vinitha Mohanakrishnan heads the HR and administrative functions at IGO Solutions. With more than eight years of experience as a Human Resources Manager, she specializes in HR strategy, workforce planning, compensation and benefits, training, employee engagement and grievance management.",
+      "Passionate about creating inclusive and supportive work environments, Vinitha has consistently served as a trusted business partner, driving organizational growth through innovative HR practices.",
+      "Vinitha has won the CII Southern Region Young HR Manager Award. She holds a Master of Business Administration in Human Resources and Operations and is currently pursuing a PhD in Management, which complements her extensive professional background."
+    ],
+    "focus_areas": ["HR strategy", "Workforce planning", "Compensation and benefits", "Training", "Employee engagement", "Grievance management"],
+    "projects": [],
+    "previous_roles": [],
+    "education": ["Master of Business Administration (Human Resources and Operations)", "PhD in Management (in progress)"],
+    "recognition": ["CII Southern Region Young HR Manager Award"],
+    "photo": "images/leadership/vinitha-mohanakrishnan",
+    "photo_alt": "Portrait of Vinitha Mohanakrishnan",
+    "photo_x": 50, "photo_y": 39, "photo_zoom": 100
+  }
+]

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% import "macros.html" as ui with context %}
+{% block content %}
+{% set hero = {"eyebrow": "Certifications", "title": cert.name ~ " certification", "lead": cert.holder ~ " is certified for its " ~ cert.standard|lower ~ "."} %}
+{{ ui.page_hero(hero, icon_name="shield-check") }}
+
+{% set days_left = (cert.valid_until - today).days %}
+{% if show_placeholders and days_left < 120 %}
+<aside class="review-panel" aria-label="Certificate review">
+  <div class="container py-3 d-flex gap-2 align-items-start">{{ icon("exclamation-triangle") }}
+    <p class="m-0"><strong>Review:</strong> the displayed validity ends {{ cert.valid_until|format_date }} ({{ days_left }} days from today). Confirm recertification and supply the current certificate PDF.</p>
+  </div>
+</aside>
+{% endif %}
+
+<section class="section" aria-labelledby="cert-title">
+  <div class="container">
+    <div class="row g-4 g-lg-5">
+      <div class="col-lg-7">
+        {{ ui.section_head("Information security", "Certificate details", id="cert-title") }}
+        <div class="aside-card aside-card--static" data-reveal>
+          <dl class="def-list mb-0">
+            <div><dt>Standard</dt><dd>{{ cert.name }}: {{ cert.standard }}</dd></div>
+            <div><dt>Certificate holder</dt><dd>{{ cert.holder }}</dd></div>
+            <div><dt>Registration number</dt><dd>{{ cert.registration_number }}</dd></div>
+            <div><dt>Initial certification</dt><dd><time datetime="{{ cert.initial_certification.isoformat() }}">{{ cert.initial_certification|format_date }}</time></dd></div>
+            <div><dt>Displayed validity</dt><dd>Until <time datetime="{{ cert.valid_until.isoformat() }}">{{ cert.valid_until|format_date }}</time></dd></div>
+          </dl>
+        </div>
+        <p class="text-muted-igo mt-3">{{ cert.note }}</p>
+      </div>
+      <div class="col-lg-5">
+        <div class="aside-card aside-card--dark" data-reveal>
+          <span class="icon-badge icon-badge--glow mb-3">{{ icon("award") }}</span>
+          <h2>What ISO/IEC 27001 covers</h2>
+          <p>ISO/IEC 27001 is the international standard for information security management systems. It covers how an organization manages risks to the confidentiality, integrity and availability of information.</p>
+          {% if cert.file %}
+            {{ ui.btn(static_url(cert.file), "Download certificate", "primary", "download", extra="w-100") }}
+          {% else %}
+            {{ ui.placeholder("Certificate PDF", "The approved current certificate PDF, to be supplied by IGO.") }}
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

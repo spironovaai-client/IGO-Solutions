@@ -1,0 +1,52 @@
+{% extends "admin/base.html" %}
+{% import "admin/_macros.html" as f with context %}
+{% block content %}
+<div class="admin-pagehead">
+  <div>
+    <h1>News</h1>
+    <p class="admin-muted">Articles appear on the News page, the homepage and in search results once published.</p>
+  </div>
+  <div class="admin-pagehead__actions">
+    <a class="admin-btn admin-btn--primary" href="/admin/news/new">{{ icon("plus-lg") }} New article</a>
+  </div>
+</div>
+
+<div class="admin-toolbar">
+  {{ f.tabs("/admin/news", tabs, tab, counts, q) }}
+  {{ f.search("/admin/news", tab, q, "Search articles") }}
+</div>
+
+{% if tab == "trash" and items %}
+<p class="admin-hint">Articles in the trash are hidden from the website. Restore them, or delete them forever.</p>
+{% endif %}
+
+{% if items %}
+<div class="admin-card admin-card--flush">
+  <table class="admin-table">
+    <thead><tr><th scope="col">Title</th><th scope="col">Status</th><th scope="col">Category</th><th scope="col">Article date</th><th scope="col">Last updated</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
+    <tbody>
+      {% for rec in items %}
+      <tr>
+        <td data-label="Title">
+          {% if rec.deleted_at %}<strong>{{ rec.title }}</strong>{% else %}<a class="admin-table__title" href="/admin/news/{{ rec.id }}">{{ rec.title }}</a>{% endif %}
+          <small class="admin-table__sub">/news/{{ rec.slug }}</small>
+        </td>
+        <td data-label="Status">{{ f.state_pill(rec) }}</td>
+        <td data-label="Category">{{ rec.category }}</td>
+        <td data-label="Article date">{{ rec.article_date|format_date(rec.date_precision) if rec.article_date else "Not set" }}</td>
+        <td data-label="Last updated">{{ f.when(rec.updated_at) }}</td>
+        <td>{{ f.row_actions("news", rec, "/news") }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="admin-empty">
+  {{ icon("newspaper") }}
+  {% if q %}<p>No articles match “{{ q }}”.</p><a href="/admin/news?tab={{ tab }}">Clear search</a>
+  {% elif tab == "trash" %}<p>The trash is empty.</p>
+  {% else %}<p>No articles here yet.</p><a class="admin-btn admin-btn--primary" href="/admin/news/new">{{ icon("plus-lg") }} Write an article</a>{% endif %}
+</div>
+{% endif %}
+{% endblock %}

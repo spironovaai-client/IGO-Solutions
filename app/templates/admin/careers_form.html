@@ -1,0 +1,123 @@
+{% extends "admin/base.html" %}
+{% import "admin/_macros.html" as f with context %}
+{% block content %}
+{% set action_url = "/admin/careers/" ~ (rec.id if rec else "new") %}
+<div class="admin-pagehead">
+  <div>
+    <a class="admin-back" href="/admin/careers">{{ icon("arrow-left") }} All vacancies</a>
+    <h1>{{ rec.title if rec else "New vacancy" }}</h1>
+    {% if rec %}<p class="admin-muted">{{ f.vacancy_pill(rec.vacancy_status) }} {{ f.state_pill(rec) }} Last updated {{ f.when(rec.updated_at) }}</p>{% endif %}
+  </div>
+</div>
+
+{{ f.error_summary() }}
+{% if rec and rec.deleted_at %}
+<div class="admin-alert admin-alert--warning" role="status">{{ icon("trash3") }}<p>This vacancy is in the trash and hidden from the website. Restore it to make changes visible again.</p></div>
+{% endif %}
+
+<form method="post" action="{{ action_url }}" novalidate data-dirty-guard>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <div class="admin-form-grid">
+    <div class="admin-form-main">
+      <section class="admin-card" aria-labelledby="sec-role">
+        <h2 id="sec-role">Role</h2>
+        {{ f.input("title", "Job title", required=true, attrs='maxlength="160" data-slug-source') }}
+        {{ f.textarea("summary", "Summary", rows=3, required=true, hint="One or two sentences about the role, shown in the list of openings (20–600 characters).", attrs='maxlength="600" data-counter="600"') }}
+        <div class="row g-3">
+          <div class="col-sm-6">{{ f.input("location", "Location", optional=true, hint="e.g. Chennai, India", attrs='maxlength="120"') }}</div>
+          <div class="col-sm-6">
+            <div class="admin-field">
+              {{ f.label("employment_type", "Employment type", optional=true) }}
+              <select class="form-select" id="employment_type" name="employment_type"{% if errors.employment_type %} aria-invalid="true" aria-describedby="employment_type-error"{% endif %}>
+                <option value="">Not specified</option>
+                {% for t in employment_types %}<option value="{{ t }}"{% if values.employment_type == t %} selected{% endif %}>{{ t }}</option>{% endfor %}
+              </select>
+              {{ f.hint_and_error("employment_type") }}
+            </div>
+          </div>
+          <div class="col-sm-6">{{ f.input("experience", "Experience", optional=true, hint="e.g. 3–8 years", attrs='maxlength="60"') }}</div>
+        </div>
+      </section>
+
+      <section class="admin-card" aria-labelledby="sec-status">
+        <h2 id="sec-status">Vacancy status</h2>
+        <fieldset class="admin-field">
+          <legend class="visually-hidden">Vacancy status</legend>
+          <div class="admin-radios">
+            {% for key, text in vacancy_statuses.items() %}
+            <label class="admin-radio admin-radio--{{ key }}">
+              <input type="radio" name="vacancy_status" value="{{ key }}"{% if (values.vacancy_status or "unverified") == key %} checked{% endif %}>
+              <span>{{ text }}</span>
+            </label>
+            {% endfor %}
+          </div>
+          {{ f.hint_and_error("vacancy_status", "Open roles show an “Open” badge and are listed for Google job search. Closed roles stay visible with a “Closed” notice until you unpublish them.") }}
+        </fieldset>
+        <div class="row g-3">
+          <div class="col-sm-6">{{ f.input("closing_date", "Closing date", type="date", optional=true, hint="Leave empty for “Open until filled”.") }}</div>
+        </div>
+      </section>
+
+      <section class="admin-card" aria-labelledby="sec-details">
+        <h2 id="sec-details">Details</h2>
+        {{ f.textarea("responsibilities", "Responsibilities", rows=5, optional=true, hint="One per line, e.g. “Build REST APIs with Spring Boot”.") }}
+        {{ f.textarea("skills", "Skills", rows=4, optional=true, hint="One per line, e.g. Java 8. Shown as tags.") }}
+        {{ f.textarea("skills_note", "Note about skills", rows=2, optional=true, hint="e.g. “Experience with CI/CD and cloud is a plus.”", attrs='maxlength="600"') }}
+      </section>
+
+      <details class="admin-card admin-advanced"{% if errors.slug or errors.seo_title or errors.seo_description or errors.legacy_urls or errors.sort_order %} open{% endif %}>
+        <summary>{{ icon("sliders") }} Advanced: web address, search engines, notes</summary>
+        {{ f.input("slug", "Web address", hint="The end of the page address: igosolutions.eu/careers/… Filled in from the job title automatically. Changing it later keeps the old address working.", attrs='data-slug-target maxlength="120" pattern="[a-z0-9]+(-[a-z0-9]+)*"') }}
+        {{ f.input("seo_title", "Search engine title", optional=true, hint="Leave empty to use the job title.", attrs='maxlength="120" data-counter="60"') }}
+        {{ f.textarea("seo_description", "Search engine description", rows=2, optional=true, hint="Leave empty to generate one from the summary. 50–160 characters.", attrs='maxlength="160" data-counter="160"') }}
+        {{ f.textarea("legacy_urls", "Old addresses that should redirect here", rows=2, optional=true, hint="One per line, starting with “/”, e.g. /JAVA.html") }}
+        {{ f.textarea("pending", "Content still needed", rows=3, optional=true, hint="Internal checklist, one item per line. Never shown in production.") }}
+        {{ f.textarea("sources", "Sources", rows=2, optional=true, hint="One per line: Label | https://link. For internal reference.") }}
+        {{ f.input("sort_order", "Sort order", type="number", optional=true, hint="Lower numbers are listed first on the Careers page.", attrs='min="0" max="999"') }}
+      </details>
+    </div>
+
+    <aside class="admin-form-side">
+      <div class="admin-card admin-publish">
+        <h2>Publishing</h2>
+        {% if rec %}<p>{{ f.state_pill(rec) }}</p>{% else %}<p class="admin-muted">New vacancies start as drafts until you publish them.</p>{% endif %}
+        <div class="admin-publish__buttons">
+          {% if rec and rec.status == "published" %}
+            <button class="admin-btn admin-btn--primary" type="submit" name="action" value="save">{{ icon("check-circle") }} Update vacancy</button>
+            <button class="admin-btn admin-btn--ghost" type="submit" name="action" value="unpublish">Unpublish</button>
+          {% else %}
+            <button class="admin-btn admin-btn--ghost" type="submit" name="action" value="save">{{ icon("pencil-square") }} Save draft</button>
+            <button class="admin-btn admin-btn--primary" type="submit" name="action" value="publish">{{ icon("send") }} Publish</button>
+          {% endif %}
+        </div>
+        {% if rec %}
+        <a class="admin-btn admin-btn--link" href="/admin/careers/{{ rec.id }}/preview" target="_blank" rel="noopener">{{ icon("eye") }} Preview saved version</a>
+        {% if rec.is_published %}<a class="admin-btn admin-btn--link" href="/careers/{{ rec.slug }}" target="_blank" rel="noopener">{{ icon("box-arrow-up-right") }} View live page</a>{% endif %}
+        <dl class="admin-meta">
+          <div><dt>First published</dt><dd>{{ f.when(rec.published_at) }}</dd></div>
+          <div><dt>Created</dt><dd>{{ f.when(rec.created_at) }}</dd></div>
+        </dl>
+        {% endif %}
+      </div>
+      {% if rec and not rec.deleted_at %}
+      <div class="admin-card admin-danger">
+        <h2>Remove</h2>
+        <p class="admin-muted">Moves the vacancy to the trash and removes it from the website. You can restore it later.</p>
+        <button class="admin-btn admin-btn--danger-ghost" type="submit" form="trash-form">{{ icon("trash3") }} Move to trash</button>
+      </div>
+      {% endif %}
+    </aside>
+  </div>
+</form>
+{% if rec and not rec.deleted_at %}
+<form id="trash-form" method="post" action="/admin/careers/{{ rec.id }}/trash" data-confirm="Move “{{ rec.title }}” to the trash? It will be removed from the website.">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+</form>
+{% endif %}
+{% if rec and rec.deleted_at %}
+<form method="post" action="/admin/careers/{{ rec.id }}/restore" class="mt-3">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <button class="admin-btn admin-btn--primary" type="submit">{{ icon("arrow-counterclockwise") }} Restore vacancy</button>
+</form>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,147 @@
+[
+  {
+    "slug": "business-consulting",
+    "order": 1,
+    "title": "Business Consulting",
+    "icon": "briefcase",
+    "summary": "Technology strategy and business improvement advice that pairs operational understanding with practical IT planning.",
+    "intro": "IGO advises customers on technology strategy and business improvements, combining operational understanding with practical IT planning — with support that can extend from terminal tendering through to go-live.",
+    "capabilities": [
+      {"title": "IT strategy and infrastructure planning", "icon": "hdd-network"},
+      {"title": "Process rationalization", "icon": "diagram-3"},
+      {"title": "Technology and product assessment", "icon": "search"},
+      {"title": "Security and privacy considerations", "icon": "shield-check"},
+      {"title": "Support from terminal tendering through go-live", "icon": "signpost-split"}
+    ],
+    "approach": "A delivery approach combining domain understanding, technical implementation and attention to reliability and maintainability.",
+    "related_products": ["aicon", "i-bpm", "i-know"],
+    "related_services": ["bpm-and-sop", "business-intelligence"],
+    "legacy_urls": ["/Business Consulting.html"],
+    "sources": [{"label": "Current website: Business Consulting", "url": "https://igosolutions.eu/Business%20Consulting.html"}],
+    "pending": [
+      {"item": "Service-specific business benefits", "detail": "The source page only provides a generic delivery statement; outcomes or client results are needed."},
+      {"item": "Engagement methodology", "detail": "Phases between terminal tendering and go-live."},
+      {"item": "Approved imagery"}
+    ],
+    "seo": {
+      "title": "Business Consulting for Ports and Terminals",
+      "description": "Technology strategy, IT and infrastructure planning, process rationalization and product assessment for terminals, from tendering through go-live."
+    }
+  },
+  {
+    "slug": "bpm-and-sop",
+    "order": 2,
+    "title": "BPM and SOP",
+    "icon": "diagram-3",
+    "summary": "Mapping and improving terminal business processes, then translating them into practical operating procedures.",
+    "intro": "IGO maps and improves terminal business processes and translates them into practical standard operating procedures, using process libraries built for manual, semi-automated and automated terminals.",
+    "capabilities": [
+      {"title": "Identify redundant activities", "icon": "search"},
+      {"title": "Standardize workflows", "icon": "diagram-2"},
+      {"title": "Incorporate compliance requirements", "icon": "journal-check"},
+      {"title": "Build SOPs and role definitions", "icon": "person-badge"},
+      {"title": "Process libraries for manual, semi-automated and automated terminals", "icon": "layers"}
+    ],
+    "approach": "A delivery approach combining domain understanding, technical implementation and attention to reliability and maintainability.",
+    "related_products": ["i-bpm", "i-smile"],
+    "related_services": ["business-consulting", "testing"],
+    "legacy_urls": ["/BPM and SOP.html"],
+    "sources": [{"label": "Current website: BPM and SOP", "url": "https://igosolutions.eu/BPM%20and%20SOP.html"}],
+    "pending": [
+      {"item": "Service-specific business benefits"},
+      {"item": "Engagement methodology"},
+      {"item": "Approved imagery"}
+    ],
+    "seo": {
+      "title": "Business Process Management and SOPs for Terminals",
+      "description": "Terminal process mapping, workflow standardization, compliance and SOP development using libraries for manual, semi-automated and automated terminals."
+    }
+  },
+  {
+    "slug": "testing",
+    "order": 3,
+    "title": "Testing",
+    "icon": "clipboard-check",
+    "summary": "Quality assurance and testing for terminal operating systems and the applications connected to them.",
+    "intro": "IGO delivers quality assurance and testing services for terminal operating systems (TOS) and their connected applications — from functional and integration testing to automation and performance testing.",
+    "capabilities": [
+      {"title": "Functional and integration testing", "icon": "ui-checks"},
+      {"title": "End-to-end operational scenarios", "icon": "diagram-3"},
+      {"title": "Test assets for TOS, gate and equipment control systems", "icon": "layers"},
+      {"title": "Test automation with tools including Selenium and UFT", "icon": "cpu"},
+      {"title": "Performance testing", "icon": "speedometer2"}
+    ],
+    "approach": "A delivery approach combining domain understanding, technical implementation and attention to reliability and maintainability.",
+    "related_products": ["i-cats", "i-perform", "i-endurance"],
+    "related_services": ["software-development", "bpm-and-sop"],
+    "legacy_urls": ["/Testing.html"],
+    "sources": [{"label": "Current website: Testing", "url": "https://igosolutions.eu/Testing.html"}],
+    "pending": [
+      {"item": "Service-specific business benefits"},
+      {"item": "Testing methodology"},
+      {"item": "Approved imagery"}
+    ],
+    "seo": {
+      "title": "Software Testing for Terminal Operating Systems",
+      "description": "Functional, integration, end-to-end, automated and performance testing for terminal operating systems, gate and equipment control systems."
+    }
+  },
+  {
+    "slug": "business-intelligence",
+    "order": 4,
+    "title": "Business Intelligence",
+    "icon": "bar-chart-line",
+    "summary": "Analytics and BI solutions that make operational information more accessible to terminal teams.",
+    "intro": "IGO develops analytics and business intelligence solutions that make operational information more accessible to terminal teams, bringing operations, finance, engineering and gate data together.",
+    "capabilities": [
+      {"title": "Enterprise data warehouses", "icon": "database"},
+      {"title": "Data integration and ETL", "icon": "hdd-network"},
+      {"title": "Dashboards and web portals", "icon": "graph-up"},
+      {"title": "Near-real-time operational visibility", "icon": "lightning-charge"},
+      {"title": "Integration of operations, finance, engineering and gate data", "icon": "layers"}
+    ],
+    "approach": "A delivery approach combining domain understanding, technical implementation and attention to reliability and maintainability.",
+    "related_products": ["i-know", "aicon"],
+    "related_services": ["software-development", "business-consulting"],
+    "legacy_urls": ["/Business Intelligence.html"],
+    "sources": [{"label": "Current website: Business Intelligence", "url": "https://igosolutions.eu/Business%20Intelligence.html"}],
+    "pending": [
+      {"item": "Service-specific business benefits"},
+      {"item": "Delivery methodology"},
+      {"item": "Approved imagery"}
+    ],
+    "seo": {
+      "title": "Business Intelligence and Analytics for Terminals",
+      "description": "Data warehouses, ETL, dashboards and near-real-time visibility that bring terminal operations, finance, engineering and gate data together."
+    }
+  },
+  {
+    "slug": "software-development",
+    "order": 5,
+    "title": "Software Development",
+    "icon": "code-slash",
+    "summary": "Software solutions designed and delivered around customers' operational and technology needs.",
+    "intro": "IGO designs and delivers software solutions aligned with customers' operational and technology needs, with quality assurance built in throughout development.",
+    "capabilities": [
+      {"title": "Web application development", "icon": "code-slash"},
+      {"title": "Mobile application strategy and delivery", "icon": "send"},
+      {"title": "Systems implementation", "icon": "tools"},
+      {"title": "Software architecture", "icon": "layers"},
+      {"title": "Quality assurance throughout development", "icon": "check2"}
+    ],
+    "approach": "A delivery approach combining domain understanding, technical implementation and attention to reliability and maintainability.",
+    "related_products": ["i-cats", "i-know"],
+    "related_services": ["testing", "business-intelligence"],
+    "legacy_urls": ["/Software Development.html"],
+    "sources": [{"label": "Current website: Software Development", "url": "https://igosolutions.eu/Software%20Development.html"}],
+    "pending": [
+      {"item": "Service-specific business benefits"},
+      {"item": "Technology stack and delivery methodology"},
+      {"item": "Approved imagery"}
+    ],
+    "seo": {
+      "title": "Software Development for Ports and Logistics",
+      "description": "Web and mobile application development, systems implementation and software architecture for port, shipping and logistics organizations."
+    }
+  }
+]

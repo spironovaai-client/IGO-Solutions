@@ -1,0 +1,36 @@
+{% extends "admin/base.html" %}
+{% import "admin/_macros.html" as f with context %}
+{% block content %}
+<div class="admin-pagehead"><div><h1>Activity log</h1><p class="admin-muted">Every sign-in and every change to news, careers and users. {{ total }} entr{{ "y" if total == 1 else "ies" }}.</p></div></div>
+{% if entries %}
+<div class="admin-card admin-card--flush">
+  <table class="admin-table">
+    <thead><tr><th scope="col">When</th><th scope="col">Who</th><th scope="col">What happened</th><th scope="col">IP address</th></tr></thead>
+    <tbody>
+      {% for e in entries %}
+      <tr>
+        <td data-label="When">{{ f.when(e.created_at) }}</td>
+        <td data-label="Who">{{ e.user_email or "—" }}</td>
+        <td data-label="What happened">
+          {% if e.entity_type == "news" and e.entity_id and e.action != "deleted" %}<a href="/admin/news/{{ e.entity_id }}">{{ e.summary }}</a>
+          {% elif e.entity_type == "job" and e.entity_id and e.action != "deleted" %}<a href="/admin/careers/{{ e.entity_id }}">{{ e.summary }}</a>
+          {% else %}{{ e.summary }}{% endif %}
+          {% if e.action == "login_failed" %} <span class="pill pill--warning">Failed</span>{% endif %}
+        </td>
+        <td data-label="IP address"><code>{{ e.ip }}</code></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% if pages > 1 %}
+<nav class="admin-pager" aria-label="Pages">
+  {% if page > 1 %}<a class="admin-btn admin-btn--ghost admin-btn--sm" href="?page={{ page - 1 }}">{{ icon("arrow-left") }} Newer</a>{% endif %}
+  <span>Page {{ page }} of {{ pages }}</span>
+  {% if page < pages %}<a class="admin-btn admin-btn--ghost admin-btn--sm" href="?page={{ page + 1 }}">Older {{ icon("arrow-right") }}</a>{% endif %}
+</nav>
+{% endif %}
+{% else %}
+<div class="admin-empty">{{ icon("clock-history") }}<p>No activity recorded yet.</p></div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "admin/base.html" %}
+{% import "admin/_macros.html" as f with context %}
+{% block content %}
+{% set values = {} %}
+<div class="admin-pagehead"><div><h1>My account</h1><p class="admin-muted">{{ user.full_name }} · {{ user.email }} · {{ user.role_label }}</p></div></div>
+{{ f.error_summary() }}
+<form method="post" action="/admin/account/password" novalidate class="admin-narrow">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <section class="admin-card">
+    <h2>Change password</h2>
+    {% for name, text, ac in [("current_password", "Current password", "current-password"), ("new_password", "New password", "new-password"), ("confirm_password", "Repeat new password", "new-password")] %}
+    <div class="admin-field">
+      {{ f.label(name, text, required=true) }}
+      <div class="admin-password">
+        <input class="form-control" type="password" id="{{ name }}" name="{{ name }}" autocomplete="{{ ac }}" required
+               {% if errors.get(name) %}aria-invalid="true" aria-describedby="{{ name }}-error"{% endif %}>
+        <button type="button" class="admin-iconbtn admin-iconbtn--inline" data-toggle-password="{{ name }}" aria-label="Show password" aria-pressed="false">{{ icon("eye") }}</button>
+      </div>
+      {{ f.hint_and_error(name, "At least 12 characters. A short sentence you'll remember works well." if name == "new_password" else None) }}
+    </div>
+    {% endfor %}
+    <button class="admin-btn admin-btn--primary" type="submit">{{ icon("lock-fill") }} Change password</button>
+    <p class="admin-hint mt-3 mb-0">Changing your password signs you out on all other devices.</p>
+  </section>
+</form>
+{% endblock %}

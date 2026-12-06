@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% import "macros.html" as ui with context %}
+{% block content %}
+{% set hero = {"eyebrow": "Contact", "title": "Thank you for your message", "lead": "Your enquiry has been sent. Our team will review it and respond as soon as possible."} %}
+{% call ui.page_hero(hero, icon_name="check-circle-fill") %}
+  {% if dev_email %}<p class="page-hero__lead mt-3"><small>Development mode: the message was saved to var/outbox/ and not emailed.</small></p>{% endif %}
+  <div class="btn-row">
+    {{ ui.btn("/", "Back to the homepage", "primary") }}
+    {{ ui.btn("/products", "Explore products", "outline-light") }}
+  </div>
+{% endcall %}
+{% endblock %}

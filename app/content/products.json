@@ -1,0 +1,406 @@
+[
+  {
+    "slug": "i-smile",
+    "order": 1,
+    "name": "i-SMILE",
+    "category": "Process & training",
+    "icon": "mortarboard",
+    "tagline": "Transforming terminal training",
+    "summary": "A process-connected learning and training management platform for terminal employees.",
+    "intro": "i-SMILE links business processes, SOPs, documents, training and assessment in one learning management system designed for modern terminal business needs.",
+    "capabilities": [
+      "Links business processes, SOPs, documents, training and assessment",
+      "Centralized learning content",
+      "Training approval and scheduling",
+      "Alerts, progress monitoring and reporting"
+    ],
+    "highlights": [
+      {"title": "Process driven", "text": "SOP compliance management, requirement management and test scripts, training and document handling.", "icon": "diagram-3"},
+      {"title": "Long-sighted", "text": "Gives the operations team an integrated view of the terminal and takes learning to people instead of relying on traditional learning tools.", "icon": "compass"},
+      {"title": "Resourcing", "text": "Ramp up new hires faster with easily accessible, meaningfully interlinked training material.", "icon": "people"},
+      {"title": "Up-skilling", "text": "Consistent training of existing staff to validate and improve their knowledge through digital, interactive training and assessments.", "icon": "graph-up-arrow"}
+    ],
+    "at_a_glance": [
+      {"title": "Planning", "icon": "calendar-event"},
+      {"title": "System", "icon": "cpu"},
+      {"title": "Management", "icon": "sliders"},
+      {"title": "Content delivery", "icon": "play-circle"},
+      {"title": "Assignments", "icon": "clipboard-check"},
+      {"title": "Practices and exams", "icon": "patch-check"}
+    ],
+    "why": [
+      {"title": "Effortless content creation", "icon": "file-earmark-text"},
+      {"title": "Comprehensive learning", "icon": "mortarboard"},
+      {"title": "Onboarding simplified", "icon": "person-badge"},
+      {"title": "Streamlined assessments", "icon": "check2"}
+    ],
+    "value": [
+      {"title": "End-to-end traceability of system compliance", "icon": "link-45deg"},
+      {"title": "Visibility of process change management", "icon": "layers"},
+      {"title": "Reduced trainer cost, with no test environment required", "icon": "cash-coin"},
+      {"title": "Faster ramp-up for new hires", "icon": "rocket-takeoff"}
+    ],
+    "related_products": ["i-bpm", "i-cats"],
+    "related_services": ["bpm-and-sop"],
+    "legacy_urls": ["/ismile.html"],
+    "sources": [
+      {"label": "Current website: i-SMILE", "url": "https://igosolutions.eu/ismile.html"},
+      {"label": "IGO Corporate Brochure, pages 5–6"}
+    ],
+    "pending": [
+      {"item": "Product screenshots and demo video"},
+      {"item": "Target users and use cases", "detail": "The source draft uses a generic statement shared by all products."}
+    ],
+    "seo": {
+      "title": "i-SMILE – Terminal Training and Learning Management",
+      "description": "i-SMILE links terminal processes, SOPs, documents, training and assessment in a learning management system built for terminal teams."
+    }
+  },
+  {
+    "slug": "i-cats",
+    "order": 2,
+    "name": "i-CATS",
+    "category": "Testing & automation",
+    "icon": "ui-checks",
+    "tagline": "Automated functional testing for integrated terminal systems",
+    "summary": "An automated functional testing suite for integrated terminal software environments.",
+    "intro": "i-CATS automates functional testing across integrated terminal software environments, with reusable scripts and cross-application, end-to-end business scenarios that keep regression coverage consistent release after release.",
+    "capabilities": [
+      "Reusable automated test scripts",
+      "Cross-application end-to-end business scenarios",
+      "Consistent regression coverage",
+      "Simplified maintenance and release validation"
+    ],
+    "metrics": [
+      {"value": 80, "display": "75–80%", "label": "faster test execution turnaround (at least)", "source": "IGO Corporate Brochure, i-CATS ROI"},
+      {"value": 60, "display": "50–60%", "label": "lower test cost (at least)", "source": "IGO Corporate Brochure, i-CATS ROI"},
+      {"value": 80, "display": "70–80%", "label": "more test coverage (at least)", "source": "IGO Corporate Brochure, i-CATS ROI"},
+      {"value": 1000, "suffix": "+", "label": "functional test artefacts that run without manual intervention", "source": "IGO Corporate Brochure, Why i-CATS"}
+    ],
+    "challenges": [
+      "Complex system landscape",
+      "Delays in implementing new functionality",
+      "Minimal testing timelines",
+      "Frequent software releases"
+    ],
+    "highlights": [
+      {"title": "Improved ROI", "icon": "graph-up-arrow"},
+      {"title": "Quick release turnaround", "icon": "rocket-takeoff"},
+      {"title": "Improved efficiency", "icon": "lightning-charge"},
+      {"title": "Better asset management", "icon": "layers"}
+    ],
+    "why": [
+      {"title": "Single-click automated execution", "icon": "play-circle"},
+      {"title": "Reduced time to report issues to vendors", "icon": "send"},
+      {"title": "All under one roof", "text": "Dataset preparation and prerequisite validation in one place.", "icon": "boxes"},
+      {"title": "Evidence captured automatically", "text": "Video of every test execution run, plus application logs collected on failure.", "icon": "file-earmark-text"},
+      {"title": "Wider test coverage", "text": "Fully automated, predefined sanity and regression test suites.", "icon": "check2"},
+      {"title": "Minimal resources required", "text": "Over 1,000 functional test artefacts that can run without manual intervention.", "icon": "people"}
+    ],
+    "related_products": ["i-perform", "i-endurance"],
+    "related_services": ["testing"],
+    "legacy_urls": ["/icats.html"],
+    "sources": [
+      {"label": "Current website: i-CATS", "url": "https://igosolutions.eu/icats.html"},
+      {"label": "IGO Corporate Brochure, pages 7–8"}
+    ],
+    "pending": [
+      {"item": "Product screenshots and demo video"},
+      {"item": "Basis for ROI figures", "detail": "Confirm the brochure ROI ranges can be published on the website and how they were measured."}
+    ],
+    "seo": {
+      "title": "i-CATS – Automated Functional Testing for Terminals",
+      "description": "i-CATS automates functional and regression testing across integrated terminal software, with reusable scripts and end-to-end scenarios."
+    }
+  },
+  {
+    "slug": "i-bpm",
+    "order": 3,
+    "name": "i-BPM",
+    "category": "Process & training",
+    "icon": "bezier2",
+    "tagline": "End-to-end business process mapping",
+    "summary": "A process management solution supporting operational consistency, visibility and improvement.",
+    "intro": "i-BPM is a process management solution that supports operational consistency, visibility and continuous improvement — mapping processes end to end while keeping requirements, compliance and roles aligned.",
+    "capabilities": [
+      "Process mapping and optimization",
+      "Reduction of duplicate work",
+      "Compliance integration",
+      "Employee and role alignment",
+      "Uses TIBCO Nimbus technology"
+    ],
+    "highlights": [
+      {"title": "Dual map comparison", "text": "Explore the difference between process versions visually.", "icon": "layout-split"},
+      {"title": "Seamless in-app communication", "icon": "chat-dots"},
+      {"title": "Efficient version management", "text": "Keep track of every update.", "icon": "clock-history"},
+      {"title": "Instant language switching", "icon": "translate"}
+    ],
+    "value": [
+      {"title": "Clear visibility for faster implementation of change", "icon": "lightning-charge"},
+      {"title": "Better alignment of process and requirements", "icon": "link-45deg"},
+      {"title": "Agile improvement supported by real-time insight", "icon": "graph-up-arrow"},
+      {"title": "Improved compliance audit readiness", "icon": "shield-check"}
+    ],
+    "why": [
+      {"title": "End-to-end business mapping solution", "icon": "bezier2"},
+      {"title": "Enhanced process visibility with improved compliance control", "icon": "journal-check"},
+      {"title": "Comprehensive process oversight with requirement tracking", "icon": "search"},
+      {"title": "Dynamic collaboration with role-based access", "icon": "people"}
+    ],
+    "related_products": ["i-smile", "i-know"],
+    "related_services": ["bpm-and-sop", "business-consulting"],
+    "legacy_urls": ["/ibpm.html"],
+    "sources": [
+      {"label": "Current website: i-BPM", "url": "https://igosolutions.eu/ibpm.html"},
+      {"label": "IGO Corporate Brochure, pages 3–4"}
+    ],
+    "pending": [
+      {"item": "Product screenshots and demo video"},
+      {"item": "TIBCO Nimbus wording", "detail": "Confirm how the TIBCO Nimbus relationship should be described and whether trademark notices are required."}
+    ],
+    "seo": {
+      "title": "i-BPM – Business Process Management for Terminals",
+      "description": "i-BPM maps terminal processes end to end, reduces duplicate work and aligns compliance, requirements and roles for continuous improvement."
+    }
+  },
+  {
+    "slug": "i-know",
+    "order": 4,
+    "name": "i-KNOW",
+    "category": "Analytics & AI",
+    "icon": "graph-up-arrow",
+    "tagline": "Business intelligence for terminal operations",
+    "summary": "A business intelligence product that gives terminal teams actionable operational information.",
+    "intro": "i-KNOW combines packaged and customizable analytics with near-real-time monitoring of waterside, yard and gate operations — integrated with terminal operating systems and other sources such as finance, engineering and gate systems.",
+    "capabilities": [
+      "Packaged and customizable analytics",
+      "Dashboards",
+      "Near-real-time waterside, yard and gate monitoring",
+      "Finance and billing visibility",
+      "Integration with terminal operating systems"
+    ],
+    "metrics": [
+      {"value": 100, "suffix": "+", "label": "out-of-the-box dashboards with detailed KPIs", "source": "IGO Corporate Brochure, i-KNOW value proposition"}
+    ],
+    "value": [
+      {"title": "Integrates with multiple systems, not just the TOS", "icon": "hdd-network"},
+      {"title": "Vessel performance dashboard", "text": "KPIs including GMPH, NMPH, BMPH, LMPH, delays, lift types and cargo types.", "icon": "graph-up"},
+      {"title": "100+ out-of-the-box dashboards", "text": "Detailed KPIs with insight into (near) real-time operational performance.", "icon": "bar-chart-line"},
+      {"title": "Live data meets BI", "text": "Live operational data integrated with business intelligence for real-time decision-making.", "icon": "lightning-charge"}
+    ],
+    "highlights": [
+      {"title": "Waterside dashboard", "text": "Quay crane performance including start and finish times, gang hours and delays.", "icon": "water"},
+      {"title": "Live view without impact", "text": "A live view of terminal performance without impacting the operational system.", "icon": "speedometer2"},
+      {"title": "In-memory processing", "text": "Highly efficient in-memory processing for real-time business.", "icon": "cpu"},
+      {"title": "Fewer enquiries", "text": "Fewer customer phone calls and enquiries, with shorter waits — freeing staff for more complex tasks.", "icon": "telephone"},
+      {"title": "One version of the truth", "text": "An integrated view that makes (master) data issues more apparent.", "icon": "patch-check"},
+      {"title": "Landside reporting", "text": "Truck visit details, truck turnaround time (TTT) and time spent in each stage.", "icon": "truck"}
+    ],
+    "at_a_glance": [
+      {"title": "Plug-and-play business cubes", "text": "Out-of-the-box cubes, fully integrated to work with the TOS."},
+      {"title": "Packaged operational reports", "text": "Key real-time reports that extend TOS functionality."},
+      {"title": "Transparent BI cubes", "text": "Terminals can build their own dedicated dashboards."},
+      {"title": "Simplified integration", "text": "Operations data plus sources such as finance, engineering and gate systems."}
+    ],
+    "report_groups": [
+      {"title": "Vessel reports", "reports": ["Vessel performance", "Crane log"]},
+      {"title": "Live reports", "reports": ["Shift productivity", "Truck visit"]},
+      {"title": "Yard reports", "reports": ["Equipment stoppage", "Yard handling distribution"]},
+      {"title": "Commercial reports", "reports": ["Revenue analysis", "Shipping line yield per TEU"]}
+    ],
+    "related_products": ["aicon", "rtls"],
+    "related_services": ["business-intelligence"],
+    "legacy_urls": ["/iknow.html"],
+    "sources": [
+      {"label": "Current website: i-KNOW", "url": "https://igosolutions.eu/iknow.html"},
+      {"label": "IGO Corporate Brochure, pages 11–12"}
+    ],
+    "pending": [
+      {"item": "Approved dashboard screenshots", "detail": "The brochure shows dashboards; confirm which screenshots can be published."}
+    ],
+    "seo": {
+      "title": "i-KNOW – Business Intelligence for Container Terminals",
+      "description": "i-KNOW delivers 100+ out-of-the-box terminal dashboards and near-real-time waterside, yard, gate, finance and billing visibility."
+    }
+  },
+  {
+    "slug": "i-endurance",
+    "order": 5,
+    "name": "i-ENDURANCE",
+    "category": "Testing & automation",
+    "icon": "gear-wide-connected",
+    "tagline": "Test CHE durability and stability",
+    "summary": "A testing and commissioning platform for automated terminal equipment.",
+    "intro": "i-ENDURANCE tests and commissions automated terminal equipment. It is designed for testing equipment control system (ECS) releases — an integral and critical component of any automated terminal — in TOS-integrated or ECS-only configurations.",
+    "capabilities": [
+      "Testing of automated stacking cranes and horizontal transport",
+      "TOS-integrated and ECS-only configurations",
+      "Automated job creation",
+      "Equipment durability and software release validation"
+    ],
+    "at_a_glance": [
+      {"title": "Built for ECS release testing", "text": "Equipment control systems are an integral and critical component of any automated terminal.", "icon": "cpu"},
+      {"title": "Automated load simulation", "icon": "speedometer2"},
+      {"title": "Find issues under continuous operation", "text": "Identify software and hardware issues during continuous operation of container handling equipment (CHE).", "icon": "search"},
+      {"title": "Continuous-operation verification", "text": "Verify continuous operation of ASC, ACC and AHT equipment.", "icon": "check2"}
+    ],
+    "highlights": [
+      {"title": "Equipment testing", "icon": "gear-wide-connected"},
+      {"title": "Commissioning speed", "icon": "rocket-takeoff"},
+      {"title": "ECS software validation", "icon": "patch-check"},
+      {"title": "Monitoring and feedback", "icon": "graph-up"}
+    ],
+    "related_products": ["i-perform", "i-cats"],
+    "related_services": ["testing"],
+    "legacy_urls": ["/iendurance.html"],
+    "sources": [
+      {"label": "Current website: i-ENDURANCE", "url": "https://igosolutions.eu/iendurance.html"},
+      {"label": "IGO Corporate Brochure, pages 13–14"}
+    ],
+    "pending": [
+      {"item": "Product screenshots and demo video"},
+      {"item": "Equipment abbreviations", "detail": "Confirm the expansions of ASC, ACC and AHT used in IGO's material."}
+    ],
+    "seo": {
+      "title": "i-ENDURANCE – Automated Terminal Equipment Testing",
+      "description": "i-ENDURANCE tests and commissions automated terminal equipment, validating ECS releases and CHE durability under continuous operation."
+    }
+  },
+  {
+    "slug": "i-perform",
+    "order": 6,
+    "name": "i-PERFORM",
+    "category": "Testing & automation",
+    "icon": "speedometer2",
+    "tagline": "Non-functional automated testing for container terminals",
+    "summary": "A performance testing solution for high-volume and concurrent terminal operations.",
+    "intro": "i-PERFORM is an integrated, automated solution for non-functional testing using Micro Focus LoadRunner or JMeter. It measures application performance, scalability and stability under high-volume, concurrent terminal operations.",
+    "capabilities": [
+      "Configurable workload models",
+      "Stress and load simulation",
+      "Multi-vessel operational scenarios",
+      "Scheduler and dispatcher performance analysis",
+      "Test reports and reusable script libraries"
+    ],
+    "testing_types": ["Volumetric testing", "Load and performance testing", "Endurance testing and failure simulation"],
+    "highlights": [
+      {"title": "No coding required", "text": "Run performance tests without scripting knowledge.", "icon": "code-slash"},
+      {"title": "Effortless test management", "text": "Organize regression and progression test suites easily.", "icon": "layers"},
+      {"title": "Smart test data handling", "text": "Test data is created automatically for each scenario.", "icon": "database"},
+      {"title": "Instant reports and alerts", "text": "Auto-generated reports delivered with email notifications.", "icon": "envelope"}
+    ],
+    "value": [
+      {"title": "Faster execution cycles", "icon": "rocket-takeoff"},
+      {"title": "Improved application performance", "icon": "speedometer2"},
+      {"title": "Real-time equipment simulation", "icon": "gear-wide-connected"},
+      {"title": "Transparent test results", "icon": "graph-up"}
+    ],
+    "why": [
+      {"title": "Customized workload model", "text": "Business users can design and execute test runs according to their requirements.", "icon": "sliders"},
+      {"title": "Minimal SME support", "text": "Enhance test scripts quickly and reuse them in different environments when required.", "icon": "people"},
+      {"title": "Easy dataset setup and quick reporting", "text": "Automatic test data preparation for the required volumes, monitoring, and automatically generated execution reports.", "icon": "file-earmark-text"}
+    ],
+    "related_products": ["i-cats", "i-endurance"],
+    "related_services": ["testing"],
+    "legacy_urls": ["/iperform.html"],
+    "sources": [
+      {"label": "Current website: i-PERFORM", "url": "https://igosolutions.eu/iperform.html"},
+      {"label": "IGO Corporate Brochure, pages 9–10"}
+    ],
+    "pending": [
+      {"item": "Product screenshots and demo video"},
+      {"item": "Tool naming", "detail": "The brochure names Micro Focus LoadRunner; confirm the current product name (now OpenText) and trademark usage."}
+    ],
+    "seo": {
+      "title": "i-PERFORM – Performance Testing for Container Terminals",
+      "description": "i-PERFORM automates load, volumetric and endurance testing of terminal systems with configurable workloads and multi-vessel scenarios."
+    }
+  },
+  {
+    "slug": "aicon",
+    "order": 7,
+    "name": "AICON",
+    "category": "Analytics & AI",
+    "icon": "stars",
+    "tagline": "AI-assisted decision support for container terminals",
+    "summary": "An AI-assisted decision support suite for planning and utilizing container terminal resources.",
+    "intro": "AICON is an AI-assisted decision support suite intended to improve the planning and utilization of container terminal resources. Its models combine historical and real-time system data with relevant external information to forecast, recommend and optimize operations.",
+    "capabilities": [
+      "Decision support for waterside, yard, landside and equipment",
+      "Models combining historical and real-time system data with relevant external information",
+      "Forecasting, recommendations and operational optimization"
+    ],
+    "modules": ["VesselSight", "BerthSight", "YardSight", "PortSight", "EquipmentSight", "AlertSight"],
+    "related_products": ["i-know", "rtls"],
+    "related_services": ["business-intelligence", "business-consulting"],
+    "legacy_urls": ["/AICON.html"],
+    "sources": [
+      {"label": "Current website: AICON", "url": "https://igosolutions.eu/AICON.html"},
+      {"label": "WorldCargo News feature (module names)", "url": "https://igosolutions.eu/cargonews.html"}
+    ],
+    "pending": [
+      {"item": "Module descriptions", "detail": "Module names come from the WorldCargo News feature; a one-line description of each is needed."},
+      {"item": "Product screenshots, diagrams and demo video"}
+    ],
+    "seo": {
+      "title": "AICON – AI Decision Support for Container Terminals",
+      "description": "AICON applies AI to forecasting, recommendations and optimization across waterside, yard, landside and equipment operations."
+    }
+  },
+  {
+    "slug": "rtls",
+    "order": 8,
+    "name": "AI-RTLS",
+    "category": "Analytics & AI",
+    "icon": "broadcast-pin",
+    "tagline": "Smarter yards. Greener ports. Real-time precision.",
+    "summary": "An AI-first real-time location system that goes beyond tracking to diagnostics, emissions and optimization.",
+    "intro": "IGO's AI-RTLS framework goes beyond tracking equipment. It integrates engine diagnostics, edge-enabled RFID computing, direct emissions measurement and an AI and analytics engine on a scalable, microservices-based architecture.",
+    "capabilities": [
+      "Engine diagnostics with real-time monitoring and predictive maintenance",
+      "Edge-enabled RFID computing: smarter readers for intelligent, latency-free operation monitoring and control",
+      "Portable Emissions Measurement System (PEMS) for direct emissions tracking",
+      "AI and analytics engine for data-driven optimization",
+      "Microservices-based architecture that is scalable and future-proof"
+    ],
+    "challenges": [
+      "Inaccurate fleet visibility",
+      "Congested yard operations",
+      "Lack of centralized decision-making information",
+      "Environmental regulations and compliance pressure",
+      "Inefficient data sharing between stakeholders"
+    ],
+    "highlights": [
+      {"title": "Context-aware and predictive", "icon": "compass"},
+      {"title": "AI-optimized autonomous movement", "icon": "signpost-split"},
+      {"title": "Predictive and prescriptive alerts", "icon": "exclamation-triangle"},
+      {"title": "Self-improving decision algorithms", "icon": "graph-up-arrow"},
+      {"title": "Federated data and AI-driven orchestration", "icon": "hdd-network"}
+    ],
+    "comparison": [
+      {"feature": "Equipment uptime", "before": "Frequent breakdowns", "after": "Maximized availability"},
+      {"feature": "Container movements", "before": "Inefficient routing", "after": "Optimized logistics"},
+      {"feature": "Fuel efficiency", "before": "Excessive consumption", "after": "Resource optimization"},
+      {"feature": "Environmental reporting", "before": "Estimation-based", "after": "Data-driven precision"},
+      {"feature": "Maintenance approach", "before": "Calendar-based", "after": "Predictive intelligence"}
+    ],
+    "gains": [
+      {"title": "Direct cost reduction", "items": ["Lower maintenance costs", "Fuel savings", "Improved labour efficiency"]},
+      {"title": "Capacity enhancement", "items": ["Higher equipment utilization", "More container moves per hour", "Better space utilization"]},
+      {"title": "Competitive advantage", "items": ["Better service levels and sustainability compliance", "Cost leadership through operational efficiency", "AI-driven strategic planning"]}
+    ],
+    "related_products": ["aicon", "i-know"],
+    "related_services": ["business-intelligence", "software-development"],
+    "legacy_urls": [],
+    "sources": [{"label": "IGO Corporate Brochure, pages 1–2"}],
+    "pending": [
+      {"item": "Publication approval", "detail": "AI-RTLS appears in the corporate brochure but not on the current website. Confirm it should be listed and confirm the product name."},
+      {"item": "Product screenshots and demo video"}
+    ],
+    "review_notes": ["Set \"published\": false to hide this product until approved."],
+    "seo": {
+      "title": "AI-RTLS – Real-Time Location System for Ports",
+      "description": "IGO's AI-RTLS combines equipment tracking with engine diagnostics, edge RFID, emissions measurement and AI analytics for smarter, greener yards."
+    }
+  }
+]

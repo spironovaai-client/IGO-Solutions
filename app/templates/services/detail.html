@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% import "macros.html" as ui with context %}
+{% block content %}
+{% set hero = {"eyebrow": "Service", "title": service.title, "lead": service.summary} %}
+{% call ui.page_hero(hero, icon_name=service.icon) %}
+  <div class="btn-row">
+    {{ ui.btn("/contact?subject=services&interest=service:" ~ service.slug, "Discuss this service", "primary") }}
+    {{ ui.btn("#capabilities", "Core capabilities", "outline-light", "arrow-down") }}
+  </div>
+{% endcall %}
+
+{{ ui.review_panel(service.pending, service.review_notes) }}
+
+<section class="section" aria-labelledby="overview-title">
+  <div class="container">
+    <div class="row g-4 g-lg-5">
+      <div class="col-lg-7">
+        {{ ui.section_head("Overview", "What we do", id="overview-title") }}
+        <div class="prose max-w-prose" data-reveal>
+          <p>{{ service.intro }}</p>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <aside class="aside-card aside-card--dark" data-reveal aria-labelledby="glance-title">
+          <h2 id="glance-title">At a glance</h2>
+          <dl class="def-list">
+            <div><dt>Core capabilities</dt><dd>{{ service.capabilities|length }}</dd></div>
+            {% if related_products %}<div><dt>Related products</dt><dd>{{ related_products|map(attribute="name")|join(", ") }}</dd></div>{% endif %}
+            <div><dt>Industries</dt><dd>Ports, terminals, shipping and logistics</dd></div>
+          </dl>
+          {{ ui.btn("/contact?subject=services&interest=service:" ~ service.slug, "Talk to a specialist", "primary", extra="w-100") }}
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--light" id="capabilities" aria-labelledby="cap-title">
+  <div class="container">
+    {{ ui.section_head("Core capabilities", "How IGO helps", id="cap-title") }}
+    <div class="row g-4" data-reveal-stagger>
+      {% for c in service.capabilities %}
+      <div class="col-md-6 col-lg-4">{{ ui.feature_card(c) }}</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="approach-title">
+  <div class="container">
+    <div class="row g-4 g-lg-5 align-items-center">
+      <div class="col-lg-5">{{ ui.section_head("How we deliver", "Domain understanding meets engineering", id="approach-title") }}</div>
+      <div class="col-lg-7" data-reveal>
+        {% if service.approach %}<blockquote class="approach-quote">{{ service.approach }}</blockquote>{% endif %}
+      </div>
+    </div>
+    {% if show_placeholders %}
+    <div class="row g-4 mt-2">
+      <div class="col-md-6">{{ ui.placeholder("Business benefits", "Service-specific outcomes and results, to be supplied by IGO.") }}</div>
+      <div class="col-md-6">{{ ui.placeholder("Process and methodology", "Engagement phases and deliverables, to be supplied by IGO.") }}</div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{{ ui.related_products_section(related_products, "Products that support this service") }}
+
+{% if related_services %}
+<section class="section section--tight" aria-labelledby="related-services">
+  <div class="container">
+    <h2 class="subsection-title" id="related-services">Related services</h2>
+    <ul class="link-list link-list--narrow">
+      {% for s in related_services %}<li><a href="/services/{{ s.slug }}"><span>{{ icon(s.icon, "me-2") }}{{ s.title }}</span>{{ icon("arrow-right") }}</a></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+
+{{ ui.cta_band(service.cta, "Talk to IGO about " ~ service.title|lower ~ " for your terminal.", "Next step", "/contact?subject=services&interest=service:" ~ service.slug, "Contact us", "/services", "All services") }}
+{% endblock %}

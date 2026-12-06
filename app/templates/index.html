@@ -1,0 +1,291 @@
+{% extends "base.html" %}
+{% import "macros.html" as ui with context %}
+{% from "components/product_visual.html" import product_visual with context %}
+{% block body_class %} has-dark-hero{% endblock %}
+
+{% block content %}
+{% set hero = page.hero %}
+{% set title_parts = hero.title.split(" for ", 1) %}
+
+{# =========================================================== 2. Cinematic hero #}
+<section class="hero" aria-labelledby="hero-title" data-hero-section>
+  <div class="hero__bg" aria-hidden="true">
+    <div class="hero__grid"></div>
+    <div class="hero__aurora"></div>
+  </div>
+  <div class="hero__scene" aria-hidden="true" data-hero-scene>
+    {% include "components/hero_scene.html" %}
+  </div>
+  <div class="container hero__container">
+    <div class="hero__content" data-hero-content>
+      <p class="eyebrow eyebrow--dark hero__eyebrow" data-hero="eyebrow">{{ hero.eyebrow }}</p>
+      <h1 class="hero__title" id="hero-title" aria-label="{{ hero.title }}">
+        {%- for word in title_parts[0].split() %}<span class="w" aria-hidden="true"><span class="w__i">{{ word }}</span></span> {% endfor -%}
+        {%- if title_parts|length > 1 %}<span class="w" aria-hidden="true"><span class="w__i">for</span></span> <span class="hero__highlight">
+          {%- for word in title_parts[1].split() %}<span class="w" aria-hidden="true"><span class="w__i">{{ word }}</span></span>{% if not loop.last %} {% endif %}{% endfor -%}
+        </span>{% endif -%}
+      </h1>
+      <span class="hero__accent" aria-hidden="true" data-hero="accent"></span>
+      <p class="hero__lead" data-hero="lead">{{ hero.lead }}</p>
+      <div class="btn-row" data-hero="ctas">
+        {{ ui.btn("#services", "Explore solutions", "primary", "arrow-down") }}
+        {{ ui.btn("/contact", "Contact us", "outline-light") }}
+      </div>
+      <ul class="hero__proof" data-hero="proof">
+        <li>{{ icon("shield-check") }} ISO/IEC 27001:2022 certified</li>
+        <li>{{ icon("globe2") }} Projects in {{ page.stats[2].value|int }} countries</li>
+      </ul>
+    </div>
+  </div>
+  <a class="hero__scroll" href="#about-preview" data-hero="scroll">
+    <span class="hero__scroll-line" aria-hidden="true"></span><span>Scroll to explore</span>
+  </a>
+</section>
+
+{# =========================================================== 3. About preview #}
+<section class="section" id="about-preview" aria-labelledby="about-title">
+  <div class="container">
+    <div class="row align-items-center g-4 g-lg-5">
+      <div class="col-lg-6 order-lg-2">
+        {{ ui.section_head(page.about.eyebrow, page.about.title, page.about.lead, id="about-title") }}
+        <ul class="pill-list" data-reveal-stagger>
+          {% for item in page.about.items %}
+          <li data-reveal-item><span class="pill-list__icon">{{ icon(item.icon) }}</span>{{ item.title }}</li>
+          {% endfor %}
+        </ul>
+        <div class="btn-row mt-4" data-reveal>
+          {{ ui.btn("/about", "Learn more about IGO", "secondary") }}
+        </div>
+      </div>
+      <div class="col-lg-6 order-lg-1">
+        <div class="about-visual" data-reveal>
+          <div class="about-visual__grid" aria-hidden="true"></div>
+          <div class="about-visual__ring" aria-hidden="true"></div>
+          <div class="about-visual__emblem">
+            <picture>
+              <source type="image/webp" srcset="{{ static_url('images/branding/igo-emblem-256.webp') }} 1x, {{ static_url('images/branding/igo-emblem-512.webp') }} 2x">
+              <img src="{{ static_url('images/branding/igo-emblem-512.png') }}" width="240" height="240" alt="IGO Solutions emblem" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <div class="float-badge float-badge--a" data-parallax="-30"><strong>{{ page.stats[0].value|int }}{{ page.stats[0].suffix }}</strong><span>person-years of specialist experience</span></div>
+          <div class="float-badge float-badge--b" data-parallax="25"><strong>{{ page.stats[1].value|int }}{{ page.stats[1].suffix }}</strong><span>technical and domain professionals</span></div>
+          <div class="float-badge float-badge--c" data-parallax="-15">{{ icon("shield-check") }}<span>ISO/IEC 27001:2022</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# =========================================================== 4. Company highlights #}
+<section class="stats-band" aria-labelledby="stats-title">
+  <div class="stats-band__bg" aria-hidden="true"></div>
+  <div class="container position-relative">
+    <h2 class="visually-hidden" id="stats-title">IGO Solutions at a glance</h2>
+    <div class="row g-4 g-lg-5" data-reveal-stagger>
+      {% for m in page.stats %}<div class="col-6 col-lg-3">{{ ui.stat(m) }}</div>{% endfor %}
+      <div class="col-6 col-lg-3">{{ ui.stat({"value": products|length, "label": "proprietary software products", "display": None, "prefix": "", "suffix": "", "decimals": 0}) }}</div>
+    </div>
+    {% if page.stat_note %}<p class="stats-band__note">{{ page.stat_note }}</p>{% endif %}
+  </div>
+</section>
+
+{# =========================================================== 5. Services #}
+<section class="section section--light" id="services" aria-labelledby="services-title">
+  <div class="container">
+    <div class="section-head-row">
+      {{ ui.section_head("Services", "End-to-end expertise for terminal operators", "Five service lines combining terminal domain understanding with technical delivery.", id="services-title") }}
+      <div data-reveal>{{ ui.btn("/services", "All services", "ghost") }}</div>
+    </div>
+    <div class="services-grid" data-reveal-stagger>
+      {% for s in services %}{{ ui.service_card(s, loop.index) }}{% endfor %}
+    </div>
+  </div>
+</section>
+
+{# =========================================================== 6. Products showcase #}
+<section class="section" id="products" aria-labelledby="products-title">
+  <div class="container">
+    <div class="section-head-row">
+      {{ ui.section_head("Products", "Software built for terminal performance", "A proprietary portfolio for AI decision support, business intelligence, process, training and automated testing.", id="products-title") }}
+      <div data-reveal>{{ ui.btn("/products", "All products", "ghost") }}</div>
+    </div>
+    <div class="showcase" data-showcase data-reveal>
+      <div class="showcase__tabs" role="tablist" aria-label="IGO products" aria-orientation="vertical">
+        {% for p in products %}
+        <button class="showcase__tab" role="tab" type="button" id="tab-{{ p.slug }}" aria-controls="panel-{{ p.slug }}"
+                aria-selected="{{ 'true' if loop.first else 'false' }}" tabindex="{{ 0 if loop.first else -1 }}">
+          <span class="showcase__tab-icon">{{ icon(p.icon) }}</span>
+          <span><span class="showcase__tab-name">{{ p.name }}</span><span class="showcase__tab-cat">{{ p.category }}</span></span>
+        </button>
+        {% endfor %}
+      </div>
+      <div class="showcase__panels">
+        {% for p in products %}
+        <div class="showcase__panel" role="tabpanel" id="panel-{{ p.slug }}" aria-labelledby="tab-{{ p.slug }}" tabindex="0"{% if not loop.first %} data-hidden{% endif %}>
+          <div class="showcase__visual">{{ product_visual(p, caption=false) }}</div>
+          <div class="showcase__body">
+            <span class="chip">{{ p.category }}</span>
+            <h3 class="showcase__name">{{ p.name }}</h3>
+            <p class="showcase__tagline">{{ p.tagline }}</p>
+            <p>{{ p.summary }}</p>
+            {{ ui.check_list(p.capabilities[:3]) }}
+            {% if p.metrics %}
+            <div class="showcase__metric">
+              <strong>{{ p.metrics[0].display or (p.metrics[0].value|int|string + p.metrics[0].suffix) }}</strong>
+              <span>{{ p.metrics[0].label }}</span>
+            </div>
+            {% endif %}
+            <div class="btn-row">
+              {{ ui.btn("/products/" ~ p.slug, "Learn more", "secondary") }}
+              {{ ui.btn("/contact?subject=demo&interest=product:" ~ p.slug, "Request demo", "ghost", "play-circle") }}
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{# =========================================================== 7. Industry expertise #}
+<section class="section section--sky" aria-labelledby="domains-title">
+  <div class="container">
+    <div class="row g-4 g-lg-5 align-items-end mb-2">
+      <div class="col-lg-7">{{ ui.section_head(page.domains.eyebrow, page.domains.title, page.domains.lead, id="domains-title") }}</div>
+      <div class="col-lg-5">
+        <ul class="industry-chips" data-reveal aria-label="Industries">
+          {% for ind in site.industries %}<li>{{ icon(ind.icon) }} {{ ind.title }}</li>{% endfor %}
+        </ul>
+      </div>
+    </div>
+    <div class="terminal-flow" aria-hidden="true" data-reveal>
+      <span>Waterside</span><span>Yard</span><span>Landside &amp; gate</span>
+    </div>
+    <div class="row g-4" data-reveal-stagger>
+      {% for d in page.domains.items %}
+      <div class="col-md-6 col-lg-4">{{ ui.feature_card(d, "domain-card") }}</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# =========================================================== 8. Innovation #}
+<section class="section section--dark innovation" aria-labelledby="innovation-title">
+  <div class="innovation__bg" aria-hidden="true"></div>
+  <div class="container position-relative">
+    <div class="row g-4 g-lg-5 align-items-center">
+      <div class="col-lg-6">
+        {{ ui.section_head(page.innovation.eyebrow, page.innovation.title, page.innovation.lead, id="innovation-title", dark=true) }}
+        <ul class="innovation__list" data-reveal-stagger>
+          {% for item in page.innovation.items %}
+          <li data-reveal-item>
+            <span class="icon-badge icon-badge--glow">{{ icon(item.icon) }}</span>
+            <div>
+              <h3>{{ item.title }}</h3>
+              <p>{{ item.text }}</p>
+              {% for slug in item.related %}{% set p = (products|selectattr("slug", "equalto", slug)|first) %}{% if p %}<a class="link-arrow link-arrow--light" href="/products/{{ p.slug }}">{{ p.name }} {{ icon("arrow-right") }}</a>{% endif %}{% endfor %}
+            </div>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="col-lg-6">
+        {% set aicon = (products|selectattr("slug", "equalto", "aicon")|first) %}
+        <div class="orbit" data-orbit aria-hidden="true">
+          <svg viewBox="0 0 520 520" focusable="false">
+            <defs>
+              <radialGradient id="orbit-core" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#18A0F0"/><stop offset="1" stop-color="#053392"/></radialGradient>
+            </defs>
+            <circle cx="260" cy="260" r="236" class="orbit__ring orbit__ring--outer"/>
+            <circle cx="260" cy="260" r="180" class="orbit__ring"/>
+            <circle cx="260" cy="260" r="110" class="orbit__ring orbit__ring--inner"/>
+            {% set pos = [(260,80),(416,170),(416,350),(260,440),(104,350),(104,170)] %}
+            {% for x, y in pos %}
+              <path class="orbit__link" d="M260 260 L{{ x }} {{ y }}"/>
+              <path class="orbit__pulse" d="M260 260 L{{ x }} {{ y }}"/>
+            {% endfor %}
+            {% for x, y in pos %}
+            <g class="orbit__node">
+              <rect x="{{ x - 64 }}" y="{{ y - 19 }}" width="128" height="38" rx="19"/>
+              <text x="{{ x }}" y="{{ y + 5 }}" text-anchor="middle">{{ aicon.modules[loop.index0] if aicon and aicon.modules|length > loop.index0 else "" }}</text>
+            </g>
+            {% endfor %}
+            <g class="orbit__core">
+              <circle cx="260" cy="260" r="74" class="orbit__core-halo"/>
+              <circle cx="260" cy="260" r="62" fill="url(#orbit-core)"/>
+              <circle cx="260" cy="260" r="62" fill="none" stroke="#F7820C" stroke-width="2.5" stroke-dasharray="6 7" class="orbit__spin"/>
+              <text x="260" y="262" text-anchor="middle" class="orbit__core-title">AICON</text>
+              <text x="260" y="282" text-anchor="middle" class="orbit__core-sub">AI decision support</text>
+            </g>
+          </svg>
+        </div>
+        {% if aicon %}<p class="orbit__caption">AICON modules named in WorldCargo News coverage.</p>{% endif %}
+      </div>
+    </div>
+    <div class="tools" data-reveal>
+      <p class="tools__label">Technologies referenced across our services, products and vacancies</p>
+      <div class="marquee" data-marquee>
+        <ul class="marquee__track">
+          {% for t in page.tools %}<li>{{ t }}</li>{% endfor %}
+        </ul>
+        <ul class="marquee__track" aria-hidden="true">
+          {% for t in page.tools %}<li>{{ t }}</li>{% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# =========================================================== 9. Customers & partners #}
+<section class="section" aria-labelledby="collab-title">
+  <div class="container">
+    <div class="row g-4 g-lg-5 align-items-center">
+      <div class="col-lg-5">
+        {{ ui.section_head(page.collaboration.eyebrow, page.collaboration.title, page.collaboration.lead, id="collab-title") }}
+        <div class="btn-row" data-reveal>
+          {{ ui.btn("/customers", "Our customers", "secondary") }}
+          {{ ui.btn("/partners", "Our partners", "ghost") }}
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <a class="collab-card" href="/news/ictsi-ai-yard-management" data-reveal>
+          <div class="collab-card__parties">
+            <span>ICTSI</span><span class="collab-card__x" aria-hidden="true">×</span>
+            <span class="collab-card__igo">IGO</span><span class="collab-card__x" aria-hidden="true">×</span>
+            <span>Avlino</span>
+          </div>
+          <p class="collab-card__title">AI-supported yard planning at Manila International Container Terminal</p>
+          <div class="collab-card__meta">
+            <span>{{ icon("calendar-event") }} March 2021</span>
+            <span>{{ icon("geo-alt") }} Manila, Philippines</span>
+            <span>{{ icon("stars") }} Artificial intelligence</span>
+          </div>
+          <span class="link-arrow">Read the announcement {{ icon("arrow-right") }}</span>
+        </a>
+        {% if show_placeholders %}
+        <div class="logo-wall" aria-label="Customer logos (pending approval)" data-reveal-stagger>
+          {% for i in range(6) %}<div class="logo-wall__tile" data-reveal-item>{{ icon("building") }}<span>Client logo<br>pending approval</span></div>{% endfor %}
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{# =========================================================== 10. News #}
+<section class="section section--light" aria-labelledby="news-title">
+  <div class="container">
+    <div class="section-head-row">
+      {{ ui.section_head("News", "Latest news and announcements", id="news-title") }}
+      <div data-reveal>{{ ui.btn("/news", "All news", "ghost") }}</div>
+    </div>
+    <div class="row g-4" data-reveal-stagger>
+      {% for a in news %}<div class="col-md-6 col-lg-4">{{ ui.news_card(a) }}</div>{% endfor %}
+      {% for t in tenders[:1] %}<div class="col-md-6 col-lg-4">{{ ui.tender_card(t) }}</div>{% endfor %}
+    </div>
+  </div>
+</section>
+
+{# =========================================================== 11. Contact CTA #}
+{{ ui.cta_band(page.cta.title, page.cta.lead, page.cta.eyebrow, "/contact", "Contact us", "/products", "Discover products") }}
+{% endblock %}

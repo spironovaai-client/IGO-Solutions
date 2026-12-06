@@ -1,0 +1,51 @@
+{% extends "admin/base.html" %}
+{% import "admin/_macros.html" as f with context %}
+{% block content %}
+<div class="admin-pagehead">
+  <div>
+    <h1>Careers</h1>
+    <p class="admin-muted">Published vacancies appear on the Careers page. Use the vacancy status to show whether a role is open.</p>
+  </div>
+  <div class="admin-pagehead__actions">
+    <a class="admin-btn admin-btn--primary" href="/admin/careers/new">{{ icon("plus-lg") }} New vacancy</a>
+  </div>
+</div>
+
+<div class="admin-toolbar">
+  {{ f.tabs("/admin/careers", tabs, tab, counts, q) }}
+  {{ f.search("/admin/careers", tab, q, "Search vacancies") }}
+</div>
+
+{% if items %}
+<div class="admin-card admin-card--flush">
+  <table class="admin-table">
+    <thead><tr><th scope="col">Role</th><th scope="col">Vacancy</th><th scope="col">On website</th><th scope="col">Location</th><th scope="col">Closing date</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
+    <tbody>
+      {% for rec in items %}
+      <tr>
+        <td data-label="Role">
+          {% if rec.deleted_at %}<strong>{{ rec.title }}</strong>{% else %}<a class="admin-table__title" href="/admin/careers/{{ rec.id }}">{{ rec.title }}</a>{% endif %}
+          <small class="admin-table__sub">{{ rec.experience or "Experience not set" }}{% if rec.employment_type %} · {{ rec.employment_type }}{% endif %}</small>
+        </td>
+        <td data-label="Vacancy">{{ f.vacancy_pill(rec.vacancy_status) }}</td>
+        <td data-label="On website">{{ f.state_pill(rec) }}</td>
+        <td data-label="Location">{{ rec.location or "—" }}</td>
+        <td data-label="Closing date">
+          {% if rec.closing_date %}{{ rec.closing_date|format_date }}{% if rec.vacancy_status == "open" and rec.closing_date < today %} <span class="pill pill--warning">Passed</span>{% endif %}
+          {% else %}<span class="admin-muted">—</span>{% endif %}
+        </td>
+        <td>{{ f.row_actions("careers", rec, "/careers") }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="admin-empty">
+  {{ icon("briefcase") }}
+  {% if q %}<p>No vacancies match “{{ q }}”.</p><a href="/admin/careers?tab={{ tab }}">Clear search</a>
+  {% elif tab == "trash" %}<p>The trash is empty.</p>
+  {% else %}<p>No vacancies here yet.</p><a class="admin-btn admin-btn--primary" href="/admin/careers/new">{{ icon("plus-lg") }} Add a vacancy</a>{% endif %}
+</div>
+{% endif %}
+{% endblock %}

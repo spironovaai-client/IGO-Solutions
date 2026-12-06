@@ -1,0 +1,164 @@
+{# Original illustrative port scene (inline SVG, brand colours). Animated by gsap-animations.js.
+   Composition keeps the left ~40% calm (open water) so hero text stays readable over it. #}
+{% set palette = ["#1E5AA8","#0277C4","#2E6FBF","#5AA9E6","#173F8A","#F7820C","#1E5AA8","#0B4F9C","#FDA50F","#8FA3BC","#0277C4","#2A4F8F"] %}
+{% set tiers = [3,4,5,5,4,5,4,3] %}
+<svg class="hero-scene" viewBox="0 0 1600 700" preserveAspectRatio="xMaxYMax slice" role="presentation" focusable="false">
+  <defs>
+    <linearGradient id="hs-water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0D2C5A" stop-opacity=".94"/>
+      <stop offset="1" stop-color="#061430"/>
+    </linearGradient>
+    <linearGradient id="hs-hull" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#17407E"/>
+      <stop offset="1" stop-color="#0A2149"/>
+    </linearGradient>
+    <radialGradient id="hs-glow" cx="1240" cy="330" r="560" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0277C4" stop-opacity=".42"/>
+      <stop offset=".55" stop-color="#053392" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#053392" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="hs-cable-clip"><rect x="-60" y="390" width="120" height="320"/></clipPath>
+  </defs>
+
+  <rect x="0" y="0" width="1600" height="700" fill="url(#hs-glow)"/>
+
+  {# ---- digital network layer ------------------------------------------------ #}
+  {% set nodes = [(560,170),(700,110),(880,150),(1000,96),(1120,178),(1230,90),(1350,140),(1460,70),(1560,160),(1380,250),(1520,300)] %}
+  {% set edges = [(0,1),(1,2),(2,3),(3,4),(4,5),(5,6),(6,7),(7,8),(6,9),(9,10),(8,10),(4,9),(3,5)] %}
+  <g class="hs-network" data-scene="network">
+    <g class="hs-rings">
+      <circle cx="1260" cy="240" r="70" class="hs-ring"/>
+      <circle cx="1260" cy="240" r="70" class="hs-ring"/>
+      <circle cx="1260" cy="240" r="70" class="hs-ring"/>
+    </g>
+    {% for a, b in edges %}
+      {% set p, q = nodes[a], nodes[b] %}
+      <path class="hs-link" d="M{{ p[0] }} {{ p[1] }} L{{ q[0] }} {{ q[1] }}"/>
+    {% endfor %}
+    <path class="hs-link" d="M1350 140 L1260 240"/>
+    <path class="hs-link" d="M1380 250 L1260 240"/>
+    <path class="hs-link hs-link--uplink" d="M1113 392 C 1100 300, 1110 240, 1120 178"/>
+    {% for a, b in [(1,2),(3,4),(5,6),(7,8),(9,10),(3,5)] %}
+      {% set p, q = nodes[a], nodes[b] %}
+      <path class="hs-pulse" d="M{{ p[0] }} {{ p[1] }} L{{ q[0] }} {{ q[1] }}"/>
+    {% endfor %}
+    <path class="hs-pulse" d="M1113 392 C 1100 300, 1110 240, 1120 178"/>
+    {% for x, y in nodes %}
+      <g class="hs-node">
+        <circle cx="{{ x }}" cy="{{ y }}" r="10" class="hs-node__halo"/>
+        <circle cx="{{ x }}" cy="{{ y }}" r="3.4" class="hs-node__dot"/>
+      </g>
+    {% endfor %}
+  </g>
+
+  {# ---- distant skyline ------------------------------------------------------ #}
+  <g class="hs-skyline" data-scene="skyline">
+    {% for i in range(20) %}
+      {% set h = [26, 40, 18, 52, 30, 44, 22, 36][i % 8] %}
+      <rect x="{{ 880 + i * 37 }}" y="{{ 560 - h }}" width="34" height="{{ h }}"/>
+    {% endfor %}
+  </g>
+
+  {# ---- background crane (re-uses the main crane frame) ----------------------- #}
+  <g class="hs-crane hs-crane--back" data-scene="crane-back">
+    <use href="#hs-crane-frame" transform="translate(510 112) scale(.8)"/>
+    <g transform="translate(510 112) scale(.8)">
+      <rect x="1080" y="378" width="40" height="12" rx="2" class="hs-trolley"/>
+      <path d="M1090 390 V 470 M1110 390 V 470" class="hs-cable"/>
+      <rect x="1074" y="470" width="52" height="6" rx="1.5" class="hs-spreader"/>
+    </g>
+  </g>
+
+  {# ---- yard stacks on the quay ------------------------------------------------ #}
+  <g class="hs-yard" data-scene="yard">
+    {% for col in range(5) %}
+      {% for t in range([2,3,2,3,2][col]) %}
+        <rect x="{{ 1392 + col * 42 }}" y="{{ 538 - t * 20 }}" width="40" height="19" rx="1.5"
+              fill="{{ ['#24548F','#1B4A82','#2B5E9C','#3A6FAE'][(col + t) % 4] }}"/>
+      {% endfor %}
+    {% endfor %}
+  </g>
+
+  {# ---- container vessel ------------------------------------------------------ #}
+  <g class="hs-ship" data-scene="ship">
+    <path class="hs-hull" d="M640 500 L1150 500 L1142 590 L700 590 C 672 590 650 552 640 500 Z" fill="url(#hs-hull)"/>
+    <path d="M640 500 L1150 500" stroke="#3B7AC8" stroke-width="2"/>
+    <path d="M658 552 L1145 552" stroke="#F7820C" stroke-width="3" opacity=".85"/>
+    <g class="hs-cargo">
+      {% for i in range(tiers|length) %}
+        {% for t in range(tiers[i]) %}
+          {% set x = 690 + i * 46 %}
+          {% set y = 500 - (t + 1) * 22 %}
+          <g class="hs-box">
+            <rect x="{{ x }}" y="{{ y }}" width="44" height="21" rx="1.5" fill="{{ palette[(i * 7 + t * 3) % palette|length] }}"/>
+            <path d="M{{ x + 11 }} {{ y + 3 }} V{{ y + 18 }} M{{ x + 22 }} {{ y + 3 }} V{{ y + 18 }} M{{ x + 33 }} {{ y + 3 }} V{{ y + 18 }}" class="hs-rib"/>
+          </g>
+        {% endfor %}
+      {% endfor %}
+    </g>
+    <rect x="1086" y="420" width="54" height="80" rx="3" fill="#163E7A"/>
+    <path d="M1091 433 H1135 M1091 449 H1135" stroke="#9FC9E8" stroke-width="5" stroke-dasharray="6 4" opacity=".8"/>
+    <path d="M1113 420 V392" stroke="#9FC9E8" stroke-width="2"/>
+    <circle cx="1113" cy="390" r="3.5" fill="#FDA50F" class="blink blink--slow"/>
+  </g>
+
+  {# ---- main ship-to-shore crane -------------------------------------------- #}
+  <g class="hs-crane hs-crane--front" data-scene="crane">
+    <g id="hs-crane-frame" class="hs-frame" fill="none" stroke="#8EC3EE" stroke-linecap="round" stroke-linejoin="round">
+      <path class="draw" d="M1200 560 V382 M1320 560 V382" stroke-width="7"/>
+      <path class="draw" d="M1192 382 H1328" stroke-width="8"/>
+      <path class="draw" d="M1200 470 H1320 M1200 470 L1320 382 M1320 470 L1200 382" stroke-width="2.5"/>
+      <path class="draw" d="M720 362 H1410 M720 378 H1410 M720 362 V378" stroke-width="3"/>
+      <path class="draw" d="{% for i in range(17) %}M{{ 720 + i * 40 }} 362 L{{ 740 + i * 40 }} 378 L{{ 760 + i * 40 }} 362 {% endfor %}" stroke-width="1.6"/>
+      <path class="draw" d="M1212 380 L1260 240 L1308 380" stroke-width="5"/>
+      <path class="draw" d="M1260 240 L800 362 M1260 240 L1000 362 M1260 240 L1410 362" stroke-width="2"/>
+      <rect x="1330" y="332" width="70" height="30" rx="3" fill="#12336E" stroke="#6FA8DC" stroke-width="1.5"/>
+      <rect x="1184" y="552" width="32" height="10" rx="2" fill="#0A2149" stroke="#3B7AC8" stroke-width="1.5"/>
+      <rect x="1304" y="552" width="32" height="10" rx="2" fill="#0A2149" stroke="#3B7AC8" stroke-width="1.5"/>
+    </g>
+    <circle cx="1260" cy="238" r="5" fill="#F7820C" class="blink"/>
+    <circle cx="723" cy="370" r="3.5" fill="#FDA50F" class="blink blink--delay"/>
+
+    <g id="hs-trolley" transform="translate(880 0)">
+      <rect x="-20" y="378" width="40" height="12" rx="2" class="hs-trolley"/>
+      <g clip-path="url(#hs-cable-clip)">
+        <g id="hs-hoist">
+          <path d="M-12 -200 V490 M12 -200 V490" class="hs-cable"/>
+          <rect x="-26" y="490" width="52" height="6" rx="1.5" class="hs-spreader"/>
+          <g id="hs-hoist-box">
+            <rect x="-22" y="496" width="44" height="21" rx="1.5" fill="#F7820C"/>
+            <path d="M-11 499 V514 M0 499 V514 M11 499 V514" class="hs-rib"/>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+
+  {# ---- automated guided vehicle on the quay ---------------------------------- #}
+  <g id="hs-agv" class="hs-agv">
+    <g id="hs-agv-box" opacity="0">
+      <rect x="1238" y="525" width="44" height="21" rx="1.5" fill="#F7820C"/>
+      <path d="M1249 528 V543 M1260 528 V543 M1271 528 V543" class="hs-rib"/>
+    </g>
+    <rect x="1230" y="546" width="60" height="9" rx="3" fill="#2E6FBF"/>
+    <circle cx="1242" cy="557" r="3" fill="#0A2149"/><circle cx="1278" cy="557" r="3" fill="#0A2149"/>
+  </g>
+
+  {# ---- quay and water -------------------------------------------------------- #}
+  <g class="hs-quay">
+    <rect x="1158" y="560" width="442" height="140" fill="#0A2149"/>
+    <path d="M1158 560 H1600" stroke="#3B7AC8" stroke-width="2"/>
+    {% for i in range(4) %}<rect x="1155" y="{{ 572 + i * 30 }}" width="8" height="16" rx="2" fill="#163E7A"/>{% endfor %}
+  </g>
+  <g class="hs-water">
+    <rect x="0" y="560" width="1158" height="140" fill="url(#hs-water)"/>
+    <path d="M0 560 H1158" stroke="#3B7AC8" stroke-width="1" opacity=".35"/>
+    {% set wave = " t 80 0" * 26 %}
+    <path class="hs-wave" d="M-160 590 q 40 -7 80 0{{ wave }}"/>
+    <path class="hs-wave hs-wave--2" d="M-160 622 q 40 -6 80 0{{ wave }}"/>
+    <path class="hs-wave hs-wave--3" d="M-160 658 q 40 -5 80 0{{ wave }}"/>
+    <path class="hs-route" d="M-20 668 C 200 655, 430 612, 640 584"/>
+    <path class="hs-pulse hs-pulse--route" d="M-20 668 C 200 655, 430 612, 640 584"/>
+    <path d="M1080 604 h40 M1062 632 h60 M1090 660 h24" stroke="#F7820C" stroke-width="2" opacity=".2"/>
+  </g>
+</svg>

@@ -1,0 +1,58 @@
+/* ==========================================================================
+   Motion. Principles:
+   * Only transform and opacity are animated.
+   * Content is hidden for an entrance animation ONLY when JS is running and the
+     visitor accepts motion; .anim-fallback (set after 2.5 s if GSAP never
+     initialised) reveals everything.
+   * prefers-reduced-motion disables all non-essential motion.
+   ========================================================================== */
+
+@keyframes dropdown-in { from { opacity: 0; transform: translateY(8px) scale(0.985); } to { opacity: 1; transform: none; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes scroll-line { 0% { top: -40%; } 100% { top: 100%; } }
+@keyframes marquee { to { transform: translateX(calc(-100% - 1rem)); } }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+@keyframes wave { to { transform: translateX(-80px); } }
+@keyframes ping { 0% { transform: scale(0.6); opacity: 0.5; } 100% { transform: scale(1.8); opacity: 0; } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes fade-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+.blink { animation: blink 1.6s ease-in-out infinite; }
+.blink--slow { animation-duration: 2.6s; }
+.blink--delay { animation-delay: 0.8s; }
+.hs-wave { animation: wave 6s linear infinite; }
+.hs-wave--2 { animation-duration: 9s; }
+.hs-wave--3 { animation-duration: 12s; }
+.pv-ping { transform-box: fill-box; transform-origin: center; animation: ping 2.4s ease-out infinite; }
+
+/* ---- entrance states (pre-animation) ------------------------------------ */
+.js:not(.reduced-motion):not(.anim-fallback) [data-reveal]:not(.is-revealed),
+.js:not(.reduced-motion):not(.anim-fallback) [data-reveal-item]:not(.is-revealed) {
+  opacity: 0;
+  transform: translateY(28px);
+}
+.js:not(.reduced-motion):not(.anim-fallback) [data-hero],
+.js:not(.reduced-motion):not(.anim-fallback) [data-hero-reveal] > * { opacity: 0; }
+.js:not(.reduced-motion):not(.anim-fallback) .hero__title .w__i { transform: translateY(110%); }
+.js:not(.reduced-motion):not(.anim-fallback) .hero__accent { transform: scaleX(0); }
+.js:not(.reduced-motion):not(.anim-fallback) .hero__scene { opacity: 0; }
+
+/* Fallback: if GSAP failed, play a short CSS entrance instead of staying hidden. */
+.anim-fallback [data-hero], .anim-fallback [data-hero-reveal] > *, .anim-fallback .hero__scene { animation: fade-up 0.6s var(--ease-out) both; }
+
+/* ---- dropdown animation (Bootstrap toggles display) -------------------- */
+.dropdown-menu.show { animation: dropdown-in var(--dur) var(--ease-out); }
+
+/* ---- reduced motion ------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .marquee { flex-wrap: wrap; justify-content: center; mask-image: none; -webkit-mask-image: none; }
+  .marquee__track { flex-wrap: wrap; justify-content: center; }
+  .marquee__track[aria-hidden="true"] { display: none; }
+  .hs-pulse, .orbit__pulse { display: none; }
+}

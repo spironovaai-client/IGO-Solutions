@@ -1,0 +1,85 @@
+{% import "macros.html" as ui with context %}
+{% set nk = meta.nav_key %}
+<header class="site-header" data-header>
+  <nav class="navbar navbar-expand-xl" aria-label="Main navigation">
+    <div class="container">
+      <a class="brand" href="/" aria-label="IGO Solutions — home">
+        {{ ui.emblem(44, "brand__emblem", eager=true) }}
+        <span class="brand__text" aria-hidden="true"><span class="brand__name">IGO</span><span class="brand__sub">Solutions</span></span>
+      </a>
+
+      <button class="nav-toggle" type="button" data-bs-toggle="offcanvas" data-bs-target="#site-menu"
+              aria-controls="site-menu" aria-label="Open menu">
+        <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+
+      <div class="offcanvas offcanvas-end site-menu" tabindex="-1" id="site-menu" aria-labelledby="site-menu-title">
+        <div class="offcanvas-header">
+          <span class="brand brand--menu" id="site-menu-title">
+            {{ ui.emblem(36, "brand__emblem") }}
+            <span class="brand__text"><span class="brand__name">IGO</span><span class="brand__sub">Solutions</span></span>
+          </span>
+          <button type="button" class="menu-close" data-bs-dismiss="offcanvas" aria-label="Close menu">{{ icon("x-lg") }}</button>
+        </div>
+        <div class="offcanvas-body" data-lenis-prevent>
+          <ul class="navbar-nav">
+            <li class="nav-item"><a class="nav-link{% if nk == 'home' %} active{% endif %}" href="/"{% if nk == 'home' %} aria-current="page"{% endif %}>Home</a></li>
+            <li class="nav-item"><a class="nav-link{% if nk == 'about' %} active{% endif %}" href="/about"{% if nk == 'about' %} aria-current="page"{% endif %}>About</a></li>
+
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle{% if nk == 'services' %} active{% endif %}" href="/services" role="button"
+                 data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">Services {{ icon("chevron-down", "nav-caret") }}</a>
+              <div class="dropdown-menu mega mega--services">
+                <div class="mega__intro">
+                  <p class="mega__eyebrow">Services</p>
+                  <p class="mega__text">Consulting, process, testing, BI and software delivery for terminals.</p>
+                  <a class="link-arrow" href="/services">All services {{ icon("arrow-right") }}</a>
+                </div>
+                <ul class="mega__list">
+                  {% for s in nav_services %}
+                  <li><a class="mega__item" href="/services/{{ s.slug }}">
+                    <span class="mega__icon">{{ icon(s.icon) }}</span>
+                    <span><span class="mega__title">{{ s.title }}</span><span class="mega__desc">{{ s.summary|truncate(72) }}</span></span>
+                  </a></li>
+                  {% endfor %}
+                </ul>
+              </div>
+            </li>
+
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle{% if nk == 'products' %} active{% endif %}" href="/products" role="button"
+                 data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">Products {{ icon("chevron-down", "nav-caret") }}</a>
+              <div class="dropdown-menu mega mega--products">
+                <div class="mega__intro">
+                  <p class="mega__eyebrow">Products</p>
+                  <p class="mega__text">Proprietary software for terminal performance, process excellence and automation.</p>
+                  <a class="link-arrow" href="/products">All products {{ icon("arrow-right") }}</a>
+                </div>
+                <ul class="mega__list mega__list--grid">
+                  {% for p in nav_products %}
+                  <li><a class="mega__item" href="/products/{{ p.slug }}">
+                    <span class="mega__icon">{{ icon(p.icon) }}</span>
+                    <span><span class="mega__title">{{ p.name }}</span><span class="mega__desc">{{ p.tagline|truncate(60) }}</span></span>
+                  </a></li>
+                  {% endfor %}
+                </ul>
+              </div>
+            </li>
+
+            <li class="nav-item"><a class="nav-link{% if nk == 'customers' %} active{% endif %}" href="/customers"{% if nk == 'customers' %} aria-current="page"{% endif %}>Customers</a></li>
+            <li class="nav-item"><a class="nav-link{% if nk == 'partners' %} active{% endif %}" href="/partners"{% if nk == 'partners' %} aria-current="page"{% endif %}>Partners</a></li>
+            <li class="nav-item"><a class="nav-link{% if nk == 'careers' %} active{% endif %}" href="/careers"{% if nk == 'careers' %} aria-current="page"{% endif %}>Careers</a></li>
+            <li class="nav-item"><a class="nav-link{% if nk == 'news' %} active{% endif %}" href="/news"{% if nk == 'news' %} aria-current="page"{% endif %}>News</a></li>
+          </ul>
+          <a class="btn-igo btn-igo--primary btn-igo--sm nav-cta" href="/contact"{% if nk == 'contact' %} aria-current="page"{% endif %}>
+            <span>Contact us</span>{{ icon("arrow-right", "btn-igo__icon") }}
+          </a>
+          <div class="site-menu__footer">
+            <a href="mailto:{{ site.email }}">{{ icon("envelope") }} {{ site.email }}</a>
+            <a href="tel:{{ site.phone_href }}">{{ icon("telephone") }} {{ site.phone }}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>

@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% import "macros.html" as ui with context %}
+{% block content %}
+{% set orbit_count = [leaders|length, 8]|min %}
+{% set orbit %}
+{% if leaders %}
+<div class="leader-orbit" aria-hidden="true">
+  <span class="leader-orbit__ring"></span>
+  <span class="leader-orbit__ring leader-orbit__ring--inner"></span>
+  <div class="leader-orbit__center">{{ ui.emblem(76, eager=true) }}</div>
+  <div class="leader-orbit__track">
+    {% for p in leaders[:8] %}
+    <span class="leader-orbit__item{% if p.team == 'founders' %} leader-orbit__item--founder{% endif %}" style="--i:{{ loop.index0 }};--n:{{ orbit_count }}">{{ ui.portrait(p, sizes="110px", decorative=true) }}</span>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+{% endset %}
+{% call ui.page_hero(page.hero, aside=orbit if leaders else None) %}
+  {% if leaders %}
+  <ul class="hero-facts">
+    {% if founders %}<li><strong>{{ founders|length }}</strong><span>founder{{ "s" if founders|length != 1 }}</span></li>{% endif %}
+    {% if team %}<li><strong>{{ team|length }}</strong><span>member{{ "s" if team|length != 1 }} of the leadership team</span></li>{% endif %}
+    {% if programmes %}<li><strong>{{ programmes|length }}</strong><span>terminal and automation programmes named in their profiles</span></li>{% endif %}
+  </ul>
+  {% endif %}
+{% endcall %}
+{{ ui.review_panel(page.pending) }}
+
+{% if not leaders %}
+<section class="section">
+  <div class="container">
+    <p class="section-lead">Leadership profiles will appear here shortly. In the meantime, <a href="/about">read about IGO Solutions</a>.</p>
+  </div>
+</section>
+{% endif %}
+
+{% if founders %}
+<section class="section leaders-founders" aria-labelledby="founders-title">
+  <div class="container">
+    {{ ui.section_head("Founders", "Setting IGO's direction", "IGO's founders make sure the company's medium- and long-term strategy is put into practice, and stay close to the key projects that bring innovation to customers.", id="founders-title") }}
+    <div class="founders">
+      {% for p in founders %}
+      <article class="founder{% if loop.index is even %} founder--reverse{% endif %}" id="{{ p.slug }}" aria-labelledby="founder-{{ p.slug }}">
+        <div class="founder__media" data-reveal>
+          <div class="founder__frame">{{ ui.portrait(p, sizes="(min-width: 992px) 440px, 90vw") }}</div>
+          <span class="founder__tag">{{ icon("stars") }} {{ p.role }}</span>
+        </div>
+        <div class="founder__body" data-reveal>
+          <p class="founder__index" aria-hidden="true">{{ "%02d"|format(loop.index) }}</p>
+          <h3 class="founder__name" id="founder-{{ p.slug }}">{{ p.name }}</h3>
+          <p class="founder__summary">{{ p.summary }}</p>
+          {% if p.projects %}
+          <h4 class="founder__label">{{ icon("boxes") }} Terminal automation experience</h4>
+          <ul class="tag-cloud tag-cloud--sm">{% for t in p.projects %}<li>{{ t }}</li>{% endfor %}</ul>
+          {% endif %}
+          {% if p.previous_roles or p.education %}
+          <dl class="founder__facts">
+            {% if p.previous_roles %}<div><dt>{{ icon("briefcase") }} Previously</dt><dd><ul>{% for r in p.previous_roles %}<li>{{ r }}</li>{% endfor %}</ul></dd></div>{% endif %}
+            {% if p.education %}<div><dt>{{ icon("mortarboard") }} Education</dt><dd><ul>{% for e in p.education %}<li>{{ e }}</li>{% endfor %}</ul></dd></div>{% endif %}
+          </dl>
+          {% endif %}
+          <a class="btn-igo btn-igo--secondary" href="/leadership/{{ p.slug }}"><span>Read the full profile<span class="visually-hidden"> of {{ p.name }}</span></span>{{ icon("arrow-right", "btn-igo__icon") }}</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if programmes %}
+<section class="section section--dark" aria-labelledby="programmes-title">
+  <div class="innovation__bg" aria-hidden="true"></div>
+  <div class="container position-relative">
+    <div class="row g-4 g-lg-5">
+      <div class="col-lg-4">
+        {{ ui.section_head("Experience", "Where our leaders have worked", "Terminal and automation programmes named in our leaders' profiles, and who worked on each.", id="programmes-title", dark=true) }}
+      </div>
+      <div class="col-lg-8">
+        <ul class="programmes" data-reveal-stagger>
+          {% for name, people in programmes %}
+          <li class="programme" data-reveal-item>
+            <span class="programme__head"><span class="programme__icon">{{ icon("boxes") }}</span><span class="programme__name">{{ name }}</span></span>
+            <span class="programme__people">
+              <span class="face-stack" aria-hidden="true">{% for person in people[:5] %}{{ ui.portrait(person, sizes="40px", decorative=true) }}{% endfor %}</span>
+              <span class="programme__names">{{ people|map(attribute="first_name")|join(", ") }}</span>
+            </span>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if team %}
+<section class="section section--light" aria-labelledby="team-title">
+  <div class="container">
+    {{ ui.section_head("Leadership team", "The leaders behind IGO's delivery", "Meet the leaders who run IGO's projects and teams day to day.", id="team-title") }}
+    <div class="row g-4 justify-content-center" data-reveal-stagger>
+      {% for p in team %}<div class="col-sm-6 col-lg-4">{{ ui.leader_card(p) }}</div>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{{ ui.cta_band("Grow your career with IGO", "Explore our current vacancies, or contact the HR team about opportunities at IGO Solutions.", "Careers", "/careers", "View vacancies", "/about", "About IGO") }}
+{% endblock %}

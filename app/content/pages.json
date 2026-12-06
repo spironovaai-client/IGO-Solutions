@@ -1,0 +1,383 @@
+{
+  "site": {
+    "name": "IGO Solutions",
+    "legal_name": "IGO Solutions Private Limited",
+    "description": "IGO Solutions provides technology-led consulting, software and operational solutions for ports, shipping and logistics businesses.",
+    "email": "info@igosolutions.eu",
+    "careers_email": "hr@igosolutions.eu",
+    "phone": "+91 44 6654 1111",
+    "phone_href": "+914466541111",
+    "legacy_site": "https://igosolutions.eu/",
+    "offices": [
+      {
+        "key": "india", "region": "India", "label": "Chennai", "country": "IN", "primary": true,
+        "lat": 12.94, "lon": 80.23,
+        "lines": ["Office 2, 2nd Floor, Purva Primus IT Park", "Rajiv Gandhi Salai (OMR), Okkiyam Thoraipakkam", "Chennai 600097, India"]
+      },
+      {
+        "key": "uae", "region": "United Arab Emirates", "label": "Dubai", "country": "AE",
+        "lat": 25.07, "lon": 55.14,
+        "lines": ["JLT4434 Unit No. 3O-01-510, Floor No. 1", "Building No. 3, Plot No. 550-554 J&G", "DMCC, Dubai, United Arab Emirates"],
+        "note": "Address formatting to be confirmed (\"3O\" may be \"30\")."
+      },
+      {
+        "key": "isle-of-man", "region": "Isle of Man", "label": "Douglas", "country": "IM",
+        "lat": 54.15, "lon": -4.48,
+        "lines": ["PO Box 145, Level 6, 10A Prospect Hill", "Douglas, Isle of Man, IM99 1FY"],
+        "note": "Listed as \"United Kingdom\" on the current website. Confirm the preferred label and formatting."
+      },
+      {
+        "key": "australia", "region": "Australia", "label": "Camberwell, Victoria", "country": "AU",
+        "lat": -37.83, "lon": 145.06,
+        "lines": ["Level 3, 689 Burke Road", "Camberwell VIC 3124, Australia"]
+      },
+      {
+        "key": "new-zealand", "region": "New Zealand", "label": "Auckland", "country": "NZ",
+        "lat": -36.85, "lon": 174.77,
+        "lines": ["Level 4, 52 Symonds Street", "Auckland 1010, New Zealand", "PO Box 6077, Victoria Street West, Auckland 1142"],
+        "note": "Not listed among office countries on the current homepage. Confirm it is a current office."
+      }
+    ],
+    "delivery_countries": [
+      {"name": "Netherlands", "lat": 52.1, "lon": 5.3},
+      {"name": "Kuwait", "lat": 29.3, "lon": 47.9},
+      {"name": "Turkey", "lat": 39.0, "lon": 35.2},
+      {"name": "Namibia", "lat": -22.6, "lon": 17.1},
+      {"name": "Philippines", "lat": 14.6, "lon": 121.0},
+      {"name": "United Arab Emirates", "lat": 24.4, "lon": 54.4},
+      {"name": "Australia", "lat": -37.8, "lon": 145.0},
+      {"name": "New Zealand", "lat": -36.9, "lon": 174.8},
+      {"name": "India", "lat": 13.1, "lon": 80.3}
+    ],
+    "industries": [
+      {"title": "Ports and terminals", "text": "Manual, semi-automated and automated container terminals, at the centre of IGO's portfolio.", "icon": "boxes"},
+      {"title": "Shipping and logistics", "text": "Technology, consulting and software for shipping and logistics businesses.", "icon": "globe2"},
+      {"title": "Healthcare", "text": "Listed among the industries IGO serves.", "icon": "hospital"}
+    ]
+  },
+
+  "home": {
+    "seo": {
+      "title": "IGO Solutions | Port and Terminal Technology, Consulting and Software",
+      "description": "Technology-led consulting, software and operational solutions for ports, shipping and logistics: terminal performance, process excellence and automation."
+    },
+    "hero": {
+      "eyebrow": "Port and terminal technology",
+      "title": "Engineering intelligent solutions for ports, shipping and logistics",
+      "lead": "Technology-led consulting, software and operational solutions that help terminals improve performance, process excellence and automation.",
+      "proposed_copy": true
+    },
+    "about": {
+      "eyebrow": "About IGO",
+      "title": "Specialists in container terminal technology",
+      "lead": "IGO Solutions works with ports, shipping and logistics organizations on business transformation, terminal automation and software initiatives, serving customers internationally.",
+      "items": [
+        {"title": "Specialized container terminal experience", "icon": "boxes"},
+        {"title": "Technology integration", "icon": "hdd-network"},
+        {"title": "Operational process expertise", "icon": "diagram-3"},
+        {"title": "Testing capabilities", "icon": "clipboard-check"},
+        {"title": "A proprietary product portfolio", "icon": "layers"}
+      ]
+    },
+    "stats": [
+      {"value": 900, "suffix": "+", "label": "person-years of specialist experience", "source": "Company profile, igosolutions.eu/about.html"},
+      {"value": 70, "suffix": "+", "label": "technical and domain professionals", "source": "Company profile, igosolutions.eu/about.html"},
+      {"value": 9, "label": "countries with project delivery experience", "source": "Global delivery list, igosolutions.eu/about.html"}
+    ],
+    "stat_note": "Figures from IGO's published company profile.",
+    "domains": {
+      "eyebrow": "Operational domains",
+      "title": "From the quay to the gate",
+      "lead": "IGO's products and services cover each part of the terminal, along with the processes and people behind it.",
+      "items": [
+        {"title": "Waterside", "text": "Vessel and quay crane performance, including GMPH, NMPH, gang hours and delays.", "icon": "water", "related": ["i-know", "aicon"]},
+        {"title": "Yard", "text": "AI-supported yard planning, resource allocation and equipment visibility.", "icon": "boxes", "related": ["aicon", "rtls"]},
+        {"title": "Landside and gate", "text": "Truck visits, truck turnaround time and gate monitoring.", "icon": "truck", "related": ["i-know"]},
+        {"title": "Equipment and automation", "text": "Automated stacking cranes, horizontal transport and ECS release validation.", "icon": "gear-wide-connected", "related": ["i-endurance", "i-perform"]},
+        {"title": "Finance and billing", "text": "Revenue analysis, billing visibility and shipping-line yield per TEU.", "icon": "cash-coin", "related": ["i-know"]},
+        {"title": "Process and people", "text": "Process mapping, SOPs, compliance and process-connected training.", "icon": "journal-check", "related": ["i-bpm", "i-smile"]}
+      ]
+    },
+    "innovation": {
+      "eyebrow": "AI and innovation",
+      "title": "Applying AI to real terminal decisions",
+      "lead": "AICON combines historical and real-time system data with relevant external information to forecast, recommend and optimize. IGO's AI work includes yard planning at Manila International Container Terminal with ICTSI and Avlino.",
+      "items": [
+        {"title": "Forecasting and recommendations", "text": "Decision support across waterside, yard, landside and equipment.", "icon": "stars", "related": ["aicon"]},
+        {"title": "Location intelligence", "text": "AI-RTLS integrates engine diagnostics, edge RFID, emissions measurement and analytics.", "icon": "broadcast-pin", "related": ["rtls"]},
+        {"title": "Live operational BI", "text": "100+ out-of-the-box i-KNOW dashboards for (near) real-time performance.", "icon": "graph-up-arrow", "related": ["i-know"]}
+      ]
+    },
+    "tools": ["TIBCO Nimbus", "Selenium", "UFT", "LoadRunner", "JMeter", "Java & Spring Boot", ".NET", "React", "Node.js", "MongoDB"],
+    "collaboration": {
+      "eyebrow": "Customers and partners",
+      "title": "Proven in live terminal operations",
+      "lead": "IGO's work includes AI-supported yard management at Manila International Container Terminal, carried out with ICTSI and Avlino and announced in March 2021."
+    },
+    "cta": {
+      "eyebrow": "Let's talk",
+      "title": "Discuss your terminal technology requirements",
+      "lead": "Explore our services, discover our products, or contact IGO to talk through consulting, product and implementation needs."
+    }
+  },
+
+  "about": {
+    "seo": {
+      "title": "About IGO Solutions",
+      "description": "IGO Solutions: nearly two decades in ports, shipping and logistics technology, 900+ person-years of experience and 70+ professionals."
+    },
+    "hero": {
+      "eyebrow": "About IGO",
+      "title": "Business transformation, terminal automation and software for ports",
+      "lead": "IGO Solutions works with ports, shipping and logistics organizations on business transformation, terminal automation and software initiatives."
+    },
+    "intro": [
+      "With nearly two decades in the sector, IGO brings more than 900 person-years of specialist experience and a team of over 70 technical and domain professionals.",
+      "The company combines specialized container terminal experience with technology integration, operational process expertise, testing capabilities and a proprietary product portfolio, and has delivered projects across Europe, the Middle East, Africa, Asia and Oceania."
+    ],
+    "stats": [
+      {"value": 900, "suffix": "+", "label": "person-years of specialist experience", "source": "Company profile"},
+      {"value": 70, "suffix": "+", "label": "technical and domain professionals", "source": "Company profile"},
+      {"value": 9, "label": "countries with project delivery experience", "source": "Company profile"}
+    ],
+    "values": [
+      {"title": "Compassion and passion", "icon": "heart"},
+      {"title": "Responsibility and collaboration", "icon": "people"},
+      {"title": "Excellence and forward thinking", "icon": "rocket-takeoff"},
+      {"title": "Integrity, respect and trust", "icon": "patch-check"},
+      {"title": "Equal opportunity, diversity and inclusion", "icon": "people-fill"}
+    ],
+    "differentiators": [
+      {"title": "Specialized container terminal experience", "icon": "boxes"},
+      {"title": "Technology integration", "icon": "hdd-network"},
+      {"title": "Operational process expertise", "icon": "diagram-3"},
+      {"title": "Testing capabilities", "icon": "clipboard-check"},
+      {"title": "Proprietary product portfolio", "icon": "layers"}
+    ],
+    "milestones": [
+      {"date_label": "Founding", "title": "IGO Solutions founded", "text": "Founding year and story to be confirmed. The company profile describes nearly two decades in the sector.", "placeholder": true},
+      {"date_label": "March 2021", "title": "AI-driven yard management with ICTSI", "text": "ICTSI announces work with IGO and Avlino on AI-supported yard planning at Manila International Container Terminal.", "link": "/news/ictsi-ai-yard-management"},
+      {"date_label": "January 2024", "title": "ISO/IEC 27001 certification", "text": "Initial certification of IGO Solutions Private Limited's information security management system to ISO/IEC 27001:2022.", "link": "/resources/certifications"},
+      {"date_label": "December 2025", "title": "Green office tender", "text": "Tender published for a proposed green-certified corporate IT office building in Tiruchirappalli.", "link": "/tenders"}
+    ]
+  },
+
+  "leadership": {
+    "seo": {
+      "title": "Leadership team",
+      "description": "Meet the founders and leadership team of IGO Solutions, with experience across terminal automation, project delivery, quality assurance and HR."
+    },
+    "hero": {
+      "eyebrow": "Our leadership team",
+      "title": "The people leading IGO",
+      "lead": "Founders and leaders with hands-on experience of terminal automation programmes, project delivery, quality assurance and the teams behind them."
+    },
+    "pending": [
+      {"item": "Leadership approval", "detail": "Biographies were copy-edited from the profiles supplied on 16 November 2026. Each person should confirm their wording, title and photo before launch."}
+    ]
+  },
+
+  "customers": {
+    "seo": {
+      "title": "Customers",
+      "description": "IGO Solutions serves ports and container terminals, with project experience across Europe, the Middle East, Africa, Asia and Oceania."
+    },
+    "hero": {
+      "eyebrow": "Customers",
+      "title": "Working with ports and terminals worldwide",
+      "lead": "Ports and terminals are central to IGO's portfolio, with project experience across Europe, the Middle East, Africa, Asia and Oceania."
+    },
+    "sections": [
+      {"eyebrow": "Industry coverage", "title": "Industries we serve"},
+      {"eyebrow": "Featured collaboration", "title": "AI-supported yard management at MICT"},
+      {"eyebrow": "Customer logos", "title": "Organizations we work with"}
+    ],
+    "pending": [
+      {"item": "Customer names and logo permissions", "detail": "The current page is an image-only logo gallery; names and permission to display logos must be confirmed."},
+      {"item": "Case studies", "detail": "Add only after publication rights and project details are confirmed."}
+    ]
+  },
+
+  "partners": {
+    "seo": {
+      "title": "Partners",
+      "description": "IGO Solutions works with sister companies, business partners and technology partners that complement its terminal technology offerings."
+    },
+    "hero": {
+      "eyebrow": "Partners",
+      "title": "An ecosystem that strengthens delivery",
+      "lead": "IGO groups its external relationships into sister companies, business partners and technology partners, each complementing what IGO offers its customers."
+    },
+    "sections": [
+      {"eyebrow": "Sister companies", "title": "Sister companies", "lead": "Companies whose capabilities complement IGO's offerings."},
+      {"eyebrow": "Business partners", "title": "Business partners", "lead": "Collaborations that support customer delivery and industry solutions.",
+       "items": [{"title": "Avlino", "text": "Collaborated with IGO on applying AI to container terminal operations, including at Manila International Container Terminal.", "icon": "lightbulb"}]},
+      {"eyebrow": "Technology partners", "title": "Technology partners", "lead": "Technology vendors and platform relationships.",
+       "items": [{"title": "TIBCO Nimbus", "text": "Process management technology used in IGO's i-BPM product.", "icon": "bezier2", "related": ["i-bpm"]}]}
+    ],
+    "pending": [
+      {"item": "Sister company names and profiles"},
+      {"item": "Confirmed partner list and logos", "detail": "The current page relies on images; partner names are not inferred from it. Confirm Avlino and TIBCO Nimbus should be listed."}
+    ]
+  },
+
+  "contact": {
+    "seo": {
+      "title": "Contact Us",
+      "description": "Contact IGO Solutions about consulting, products, implementation support or careers. Offices in India, the UAE, the Isle of Man, Australia and New Zealand."
+    },
+    "hero": {
+      "eyebrow": "Contact",
+      "title": "Talk to IGO Solutions",
+      "lead": "Get in touch about consulting, products, implementation support or careers. We'll route your enquiry to the right team."
+    },
+    "pending": [
+      {"item": "Verified office addresses and map links", "detail": "All addresses require client verification before map links are added."}
+    ]
+  },
+
+  "careers": {
+    "seo": {
+      "title": "Careers",
+      "description": "Careers at IGO Solutions: software engineering roles in .NET, Java, React and full-stack development for port and terminal technology."
+    },
+    "hero": {
+      "eyebrow": "Careers",
+      "title": "Build the technology behind modern terminals",
+      "lead": "IGO recruits technical specialists for software engineering and related technology work."
+    },
+    "sections": [
+      {"eyebrow": "Working at IGO", "title": "What we offer", "lead": "Benefits highlighted on IGO's vacancies.",
+       "items": [
+         {"title": "Professional growth opportunities", "icon": "graph-up-arrow"},
+         {"title": "Salary based on skills", "icon": "cash-coin"},
+         {"title": "Weekday working schedule", "icon": "calendar-event"},
+         {"title": "Supportive teams", "icon": "people"},
+         {"title": "Health benefits", "icon": "heart"}
+       ]},
+      {"eyebrow": "How to apply", "title": "Apply by email", "lead": "Send your CV and the role you are interested in to our HR team. Include your current location, notice period and the experience most relevant to the role."}
+    ],
+    "pending": [
+      {"item": "Confirmation of open positions", "detail": "All four roles are shown with status to be confirmed until IGO confirms which remain open."},
+      {"item": "Current benefits policy"}
+    ]
+  },
+
+  "news": {
+    "seo": {
+      "title": "News",
+      "description": "News, announcements and industry coverage from IGO Solutions on terminal technology, AI solutions and company updates."
+    },
+    "hero": {
+      "eyebrow": "News",
+      "title": "News and announcements",
+      "lead": "Announcements and industry coverage related to terminal technology and AI solutions."
+    },
+    "pending": [
+      {"item": "Recent news", "detail": "The most recent article is from March 2021. Add newer announcements, with images and full approved copy."}
+    ]
+  },
+
+  "services": {
+    "seo": {
+      "title": "Services",
+      "description": "IGO Solutions services: business consulting, BPM and SOPs, testing, business intelligence and software development for ports and terminals."
+    },
+    "hero": {
+      "eyebrow": "Services",
+      "title": "Five services, one terminal-focused team",
+      "lead": "Consulting, process management, quality assurance, business intelligence and software development, combining terminal domain understanding with technical delivery."
+    },
+    "sections": [
+      {"eyebrow": "How we deliver", "title": "Domain understanding meets engineering", "lead": "A delivery approach combining domain understanding, technical implementation and attention to reliability and maintainability."}
+    ]
+  },
+
+  "products": {
+    "seo": {
+      "title": "Products",
+      "description": "IGO Solutions products for terminal performance, process excellence and automation: AI decision support, BI, process, training and testing."
+    },
+    "hero": {
+      "eyebrow": "Products",
+      "title": "Products for terminal performance and automation",
+      "lead": "A proprietary portfolio spanning AI decision support, business intelligence, process management, training and automated testing."
+    }
+  },
+
+  "tenders": {
+    "seo": {
+      "title": "Tenders",
+      "description": "Tender announcements from IGO Solutions, including the proposed green-certified corporate IT office building in Tiruchirappalli."
+    },
+    "hero": {
+      "eyebrow": "Tenders",
+      "title": "Tender announcements",
+      "lead": "IGO publishes tender announcements and provides access to tender documents here."
+    }
+  },
+
+  "resources": {
+    "seo": {
+      "title": "Resources",
+      "description": "Download the IGO Solutions corporate brochure and review the company's ISO/IEC 27001:2022 information security certification."
+    },
+    "hero": {
+      "eyebrow": "Resources",
+      "title": "Brochure, certifications and documents",
+      "lead": "Download IGO's corporate brochure and review its information security certification."
+    },
+    "brochure_seo": {
+      "title": "Corporate Brochure",
+      "description": "Download the IGO Solutions corporate brochure: product overviews of AI-RTLS, i-BPM, i-SMILE, i-CATS, i-PERFORM, i-KNOW and i-ENDURANCE."
+    },
+    "certifications_seo": {
+      "title": "ISO/IEC 27001:2022 Certification",
+      "description": "IGO Solutions Private Limited holds ISO/IEC 27001:2022 certification for its information security management system."
+    },
+    "brochure_contents": [
+      {"title": "AI-RTLS", "text": "Pages 1–2", "related": ["rtls"]},
+      {"title": "i-BPM", "text": "Pages 3–4", "related": ["i-bpm"]},
+      {"title": "i-SMILE", "text": "Pages 5–6", "related": ["i-smile"]},
+      {"title": "i-CATS", "text": "Pages 7–8", "related": ["i-cats"]},
+      {"title": "i-PERFORM", "text": "Pages 9–10", "related": ["i-perform"]},
+      {"title": "i-KNOW", "text": "Pages 11–12", "related": ["i-know"]},
+      {"title": "i-ENDURANCE", "text": "Pages 13–14", "related": ["i-endurance"]}
+    ],
+    "certificate": {
+      "name": "ISO/IEC 27001:2022",
+      "standard": "Information security management system",
+      "holder": "IGO Solutions Private Limited",
+      "registration_number": "99 310 00452",
+      "initial_certification": "2024-01-15",
+      "valid_until": "2027-01-14",
+      "legacy_url": "https://igosolutions.eu/pdf/IGO%20Solutions%20Private%20Limited.pdf",
+      "file": null,
+      "note": "Certification remains subject to ongoing surveillance audits. Current status can be verified with the certification body."
+    },
+    "documents": [
+      {"slug": "corporate-brochure", "title": "IGO Corporate Brochure", "description": "Two-page overviews of seven IGO products, with benefits, value propositions and ROI highlights.", "file": "documents/igo-corporate-brochure.pdf", "pages": 14, "size_label": "PDF, 12.6 MB", "legacy_url": "https://igosolutions.eu/img/IGO%20Corporate%20Brochure.pdf"},
+      {"slug": "iso-27001-certificate", "title": "ISO/IEC 27001:2022 certificate", "description": "Certificate for IGO Solutions Private Limited's information security management system.", "file": null, "pending": true, "legacy_url": "https://igosolutions.eu/pdf/IGO%20Solutions%20Private%20Limited.pdf"}
+    ]
+  },
+
+  "privacy": {
+    "seo": {
+      "title": "Privacy Policy",
+      "description": "How IGO Solutions handles personal information submitted through its website, including the contact form and strictly necessary cookies."
+    },
+    "hero": {
+      "eyebrow": "Legal",
+      "title": "Privacy Policy",
+      "lead": "How IGO Solutions handles personal information submitted through this website."
+    },
+    "sections": [
+      {"title": "Information submitted through the contact form", "lead": "When you submit the contact form, the website receives your name, email address, optional phone number, company name, subject, product or service of interest and message. These details are emailed to IGO's enquiries inbox so the team can respond. The website does not store submissions in a database."},
+      {"title": "Cookies", "lead": "This website sets one strictly necessary cookie (igo_csrf) on the contact page. It protects the form against cross-site request forgery, contains no personal information and expires after two hours. No analytics or advertising cookies are used."},
+      {"title": "Contact", "lead": "For questions about this policy, contact info@igosolutions.eu."}
+    ],
+    "pending": [
+      {"item": "Approved privacy policy", "detail": "Legal text covering the data controller, legal basis, retention periods, data subject rights and international transfers must be supplied and approved by IGO."}
+    ]
+  }
+}

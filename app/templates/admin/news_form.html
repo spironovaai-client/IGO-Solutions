@@ -1,0 +1,136 @@
+{% extends "admin/base.html" %}
+{% import "admin/_macros.html" as f with context %}
+{% block content %}
+{% set action_url = "/admin/news/" ~ (rec.id if rec else "new") %}
+<div class="admin-pagehead">
+  <div>
+    <a class="admin-back" href="/admin/news">{{ icon("arrow-left") }} All news</a>
+    <h1>{{ rec.title if rec else "New article" }}</h1>
+    {% if rec %}<p class="admin-muted">{{ f.state_pill(rec) }} Last updated {{ f.when(rec.updated_at) }}</p>{% endif %}
+  </div>
+</div>
+
+{{ f.error_summary() }}
+{% if rec and rec.deleted_at %}
+<div class="admin-alert admin-alert--warning" role="status">{{ icon("trash3") }}<p>This article is in the trash and hidden from the website. Restore it to make changes visible again.</p></div>
+{% endif %}
+
+<form method="post" action="{{ action_url }}" enctype="multipart/form-data" novalidate data-dirty-guard>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <div class="admin-form-grid">
+    <div class="admin-form-main">
+      <section class="admin-card" aria-labelledby="sec-article">
+        <h2 id="sec-article">Article</h2>
+        {{ f.input("title", "Title", required=true, attrs='maxlength="200" data-slug-source data-counter="70" data-counter-label="Ideal length for search results"') }}
+        {{ f.textarea("summary", "Summary", rows=3, required=true, hint="One or two sentences shown on news cards and at the top of the article (40–400 characters).", attrs='maxlength="400" data-counter="400"') }}
+        {{ f.textarea("body", "Article text", rows=12, required=true, hint="Leave an empty line between paragraphs. Plain text: formatting and HTML are not used.") }}
+        <div class="row g-3">
+          <div class="col-sm-6">
+            <div class="admin-field">
+              {{ f.label("category", "Category", required=true) }}
+              <select class="form-select" id="category" name="category" required{% if errors.category %} aria-invalid="true" aria-describedby="category-error"{% endif %}>
+                {% for c in categories %}<option value="{{ c }}"{% if values.category == c %} selected{% endif %}>{{ c }}</option>{% endfor %}
+              </select>
+              {{ f.hint_and_error("category") }}
+            </div>
+          </div>
+          <div class="col-sm-6">{{ f.input("article_date", "Publication date", type="date", optional=true) }}</div>
+          <div class="col-sm-6">{{ f.select("date_precision", "Show the date as", precisions.items(), hint="Use “Month and year only” when the exact day isn't known.") }}</div>
+        </div>
+      </section>
+
+      <section class="admin-card" aria-labelledby="sec-image">
+        <h2 id="sec-image">Cover image <span class="opt">(optional)</span></h2>
+        {% if rec and rec.cover_image %}
+        <div class="admin-cover">
+          <img src="{{ rec.cover_image.public_small_url }}" width="{{ rec.cover_image.width }}" height="{{ rec.cover_image.height }}" alt="Current cover image">
+          <label class="admin-check"><input type="checkbox" name="remove_cover" value="1"> Remove this image</label>
+        </div>
+        {% endif %}
+        <div class="admin-field">
+          {{ f.label("cover_image", "Upload a new image" if rec and rec.cover_image else "Upload an image") }}
+          <input class="form-control" type="file" id="cover_image" name="cover_image" accept="image/jpeg,image/png,image/webp"
+                 data-image-preview="cover-preview" aria-describedby="cover_image-hint{% if errors.cover_image %} cover_image-error{% endif %}"{% if errors.cover_image %} aria-invalid="true"{% endif %}>
+          {{ f.hint_and_error("cover_image", "JPG, PNG or WebP, at least 600 pixels wide, up to " ~ upload_limit_mb ~ " MB. Landscape images (16:9) work best. Images are resized and optimised automatically." ~ (" If the form shows errors, select the image again." if errors else "")) }}
+          <img class="admin-cover-preview" id="cover-preview" alt="" hidden>
+        </div>
+        {{ f.input("cover_alt", "Image description", hint="Describe what the image shows for people who use screen readers, e.g. “Quay cranes loading a container ship at night”. Required when there is an image.", attrs='maxlength="200"') }}
+      </section>
+
+      <section class="admin-card" aria-labelledby="sec-extra">
+        <h2 id="sec-extra">Related content <span class="opt">(optional)</span></h2>
+        <fieldset class="admin-field">
+          <legend class="admin-label">Related products</legend>
+          <div class="admin-checks">
+            {% for p in products %}<label class="admin-check"><input type="checkbox" name="related_products" value="{{ p.slug }}"{% if p.slug in (values.related_products or []) %} checked{% endif %}> {{ p.name }}</label>{% endfor %}
+          </div>
+        </fieldset>
+        {% if other_news %}
+        <fieldset class="admin-field">
+          <legend class="admin-label">Related articles</legend>
+          <div class="admin-checks admin-checks--column">
+            {% for n in other_news %}<label class="admin-check"><input type="checkbox" name="related_news" value="{{ n.slug }}"{% if n.slug in (values.related_news or []) %} checked{% endif %}> {{ n.title }}</label>{% endfor %}
+          </div>
+        </fieldset>
+        {% endif %}
+        {{ f.textarea("topics", "Topics", rows=3, optional=true, hint="One per line. Shown as a list at the end of the article.") }}
+        {{ f.textarea("modules", "AICON modules mentioned", rows=2, optional=true, hint="One per line, e.g. YardSight.") }}
+        {{ f.textarea("rights_note", "Rights note", rows=2, optional=true, hint="Use when summarising a third-party publication, e.g. “The original article is not republished here.”") }}
+      </section>
+
+      <details class="admin-card admin-advanced"{% if errors.slug or errors.seo_title or errors.seo_description or errors.legacy_urls or errors.sort_order %} open{% endif %}>
+        <summary>{{ icon("sliders") }} Advanced: web address, search engines, notes</summary>
+        {{ f.input("slug", "Web address", hint="The end of the page address: igosolutions.eu/news/… Filled in from the title automatically. Changing it later keeps the old address working.", attrs='data-slug-target maxlength="120" pattern="[a-z0-9]+(-[a-z0-9]+)*"') }}
+        {{ f.input("seo_title", "Search engine title", optional=true, hint="Leave empty to use the article title. About 50–60 characters is ideal.", attrs='maxlength="120" data-counter="60"') }}
+        {{ f.textarea("seo_description", "Search engine description", rows=2, optional=true, hint="Leave empty to use the summary. 50–160 characters.", attrs='maxlength="160" data-counter="160"') }}
+        {{ f.textarea("legacy_urls", "Old addresses that should redirect here", rows=2, optional=true, hint="One per line, starting with “/”, e.g. /cargonews.html") }}
+        {{ f.textarea("sources", "Sources", rows=2, optional=true, hint="One per line: Label | https://link (the link is optional). For internal reference.") }}
+        {{ f.textarea("pending", "Content still needed", rows=3, optional=true, hint="Internal checklist, one item per line, e.g. “Article image: approved photo of MICT”. Never shown in production.") }}
+        {{ f.input("sort_order", "Sort order", type="number", optional=true, hint="Lower numbers appear first when articles share the same date.", attrs='min="0" max="999"') }}
+      </details>
+    </div>
+
+    <aside class="admin-form-side">
+      <div class="admin-card admin-publish">
+        <h2>Publishing</h2>
+        {% if rec %}<p>{{ f.state_pill(rec) }}</p>{% else %}<p class="admin-muted">New articles start as drafts until you publish them.</p>{% endif %}
+        <div class="admin-publish__buttons">
+          {% if rec and rec.status == "published" %}
+            <button class="admin-btn admin-btn--primary" type="submit" name="action" value="save">{{ icon("check-circle") }} Update article</button>
+            <button class="admin-btn admin-btn--ghost" type="submit" name="action" value="unpublish">Unpublish</button>
+          {% else %}
+            <button class="admin-btn admin-btn--ghost" type="submit" name="action" value="save">{{ icon("pencil-square") }} Save draft</button>
+            <button class="admin-btn admin-btn--primary" type="submit" name="action" value="publish">{{ icon("send") }} Publish</button>
+          {% endif %}
+        </div>
+        {% if rec %}
+        <a class="admin-btn admin-btn--link" href="/admin/news/{{ rec.id }}/preview" target="_blank" rel="noopener">{{ icon("eye") }} Preview saved version</a>
+        {% if rec.is_published %}<a class="admin-btn admin-btn--link" href="/news/{{ rec.slug }}" target="_blank" rel="noopener">{{ icon("box-arrow-up-right") }} View live page</a>{% endif %}
+        <dl class="admin-meta">
+          <div><dt>First published</dt><dd>{{ f.when(rec.published_at) }}</dd></div>
+          <div><dt>Created</dt><dd>{{ f.when(rec.created_at) }}</dd></div>
+        </dl>
+        {% endif %}
+      </div>
+      {% if rec and not rec.deleted_at %}
+      <div class="admin-card admin-danger">
+        <h2>Remove</h2>
+        <p class="admin-muted">Moves the article to the trash and removes it from the website. You can restore it later.</p>
+        <button class="admin-btn admin-btn--danger-ghost" type="submit" form="trash-form">{{ icon("trash3") }} Move to trash</button>
+      </div>
+      {% endif %}
+    </aside>
+  </div>
+</form>
+{% if rec and not rec.deleted_at %}
+<form id="trash-form" method="post" action="/admin/news/{{ rec.id }}/trash" data-confirm="Move “{{ rec.title }}” to the trash? It will be removed from the website.">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+</form>
+{% endif %}
+{% if rec and rec.deleted_at %}
+<form method="post" action="/admin/news/{{ rec.id }}/restore" class="mt-3">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <button class="admin-btn admin-btn--primary" type="submit">{{ icon("arrow-counterclockwise") }} Restore article</button>
+</form>
+{% endif %}
+{% endblock %}

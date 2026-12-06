@@ -1,0 +1,13 @@
+<div class="row g-4" data-reveal-stagger>
+  {% for o in site.offices %}
+  <div class="col-md-6 col-lg-4">
+    <article class="office-card" data-reveal-item aria-labelledby="office-{{ o.key }}">
+      <p class="office-card__region">{{ o.region }}</p>
+      <h3 class="office-card__label" id="office-{{ o.key }}">{{ o.label }}</h3>
+      <address>{% for line in o.lines %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}</address>
+      {% if o.map_url %}<a class="link-arrow" href="{{ o.map_url }}" rel="noopener" target="_blank">View on map {{ icon("box-arrow-up-right") }}</a>{% endif %}
+      {% if o.note and show_placeholders %}<p class="office-card__note">{{ icon("info-circle") }} {{ o.note }}</p>{% endif %}
+    </article>
+  </div>
+  {% endfor %}
+</div>

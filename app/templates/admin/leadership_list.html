@@ -1,0 +1,55 @@
+{% extends "admin/base.html" %}
+{% import "admin/_macros.html" as f with context %}
+{% block content %}
+<div class="admin-pagehead">
+  <div>
+    <h1>Leadership</h1>
+    <p class="admin-muted">Published profiles appear on the Leadership page and the About page. Founders are shown first, then the leadership team in order of position.</p>
+  </div>
+  <div class="admin-pagehead__actions">
+    <a class="admin-btn admin-btn--primary" href="/admin/leadership/new">{{ icon("plus-lg") }} New profile</a>
+  </div>
+</div>
+
+<div class="admin-toolbar">
+  {{ f.tabs("/admin/leadership", tabs, tab, counts, q) }}
+  {{ f.search("/admin/leadership", tab, q, "Search profiles") }}
+</div>
+
+{% if items %}
+<div class="admin-card admin-card--flush">
+  <table class="admin-table">
+    <thead><tr><th scope="col">Person</th><th scope="col">Section</th><th scope="col">On website</th><th scope="col">Position</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
+    <tbody>
+      {% for rec in items %}
+      {% set photo = photos[rec.id] %}
+      <tr>
+        <td data-label="Person">
+          <div class="admin-person">
+            <span class="admin-person__photo portrait portrait--round" style="--fx:{{ rec.photo_x }}%;--fy:{{ rec.photo_y }}%;--zoom:{{ '%.2f'|format(rec.photo_zoom / 100) }}">
+              {% if photo.photo %}<img src="{{ photo.photo_small }}" alt="" width="48" height="48" loading="lazy">{% else %}<span class="portrait__initials" aria-hidden="true">{{ rec.name|initials }}</span>{% endif %}
+            </span>
+            <span>
+              {% if rec.deleted_at %}<strong>{{ rec.name }}</strong>{% else %}<a class="admin-table__title" href="/admin/leadership/{{ rec.id }}">{{ rec.name }}</a>{% endif %}
+              <small class="admin-table__sub">{{ rec.role }}</small>
+            </span>
+          </div>
+        </td>
+        <td data-label="Section">{{ rec.team_label }}</td>
+        <td data-label="On website">{{ f.state_pill(rec) }}</td>
+        <td data-label="Position">{{ rec.sort_order }}</td>
+        <td>{{ f.row_actions("leadership", rec, "/leadership") }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="admin-empty">
+  {{ icon("people") }}
+  {% if q %}<p>No profiles match “{{ q }}”.</p><a href="/admin/leadership?tab={{ tab }}">Clear search</a>
+  {% elif tab == "trash" %}<p>The trash is empty.</p>
+  {% else %}<p>No profiles here yet.</p><a class="admin-btn admin-btn--primary" href="/admin/leadership/new">{{ icon("plus-lg") }} Add a profile</a>{% endif %}
+</div>
+{% endif %}
+{% endblock %}

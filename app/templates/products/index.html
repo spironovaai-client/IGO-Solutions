@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% import "macros.html" as ui with context %}
+{% from "components/product_visual.html" import product_visual with context %}
+{% block content %}
+{% call ui.page_hero(page.hero) %}
+  <div class="btn-row">
+    {{ ui.btn("/contact?subject=demo", "Request a demonstration", "primary", "play-circle") }}
+    {{ ui.btn("/resources/corporate-brochure", "Download brochure", "outline-light", "download") }}
+  </div>
+{% endcall %}
+
+{% for category, items in categories.items() %}
+<section class="section{% if loop.index is even %} section--light{% endif %}" aria-labelledby="cat-{{ loop.index }}">
+  <div class="container">
+    {{ ui.section_head("Product family", category, id="cat-" ~ loop.index) }}
+    <div class="stack-lg">
+      {% for p in items %}
+      {% set flip = loop.index is even %}
+      <article class="row g-4 g-lg-5 align-items-center" aria-labelledby="p-{{ p.slug }}">
+        <div class="col-lg-6{% if flip %} order-lg-2{% endif %}" data-reveal>{{ product_visual(p) }}</div>
+        <div class="col-lg-6" data-reveal>
+          <span class="icon-badge mb-3">{{ icon(p.icon) }}</span>
+          <h3 class="showcase__name mt-2" id="p-{{ p.slug }}">{{ p.name }}</h3>
+          <p class="showcase__tagline">{{ p.tagline }}</p>
+          <p class="text-muted-igo">{{ p.summary }}</p>
+          {{ ui.check_list(p.capabilities[:4]) }}
+          <div class="btn-row">
+            {{ ui.btn("/products/" ~ p.slug, "Explore " ~ p.name, "secondary") }}
+            {{ ui.btn("/contact?subject=demo&interest=product:" ~ p.slug, "Request demo", "ghost", "play-circle") }}
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endfor %}
+
+{{ ui.cta_band("See IGO's products in action", "Request a demonstration or discuss integration and deployment requirements with our team.", "Request a demo", "/contact?subject=demo", "Request a demo", "/resources/corporate-brochure", "Corporate brochure") }}
+{% endblock %}

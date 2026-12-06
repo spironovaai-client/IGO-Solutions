@@ -1,0 +1,24 @@
+# Never upload secrets or local data to Vercel (environment variables are set in the
+# Vercel dashboard instead).
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+.wrangler/
+node_modules/
+cloudflare/
+wrangler.jsonc
+package.json
+package-lock.json
+var/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+test-results/
+playwright-report/
+deployment/certs/
+.DS_Store

@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+{% import "macros.html" as ui with context %}
+{% from "components/product_visual.html" import product_visual with context %}
+{% block content %}
+{% set demo = "/contact?subject=demo&interest=product:" ~ product.slug %}
+{% set hero = {"eyebrow": product.category, "title": product.name, "lead": product.tagline} %}
+{% set aside %}<div data-reveal>{{ product_visual(product) }}</div>{% endset %}
+{% call ui.page_hero(hero, aside=aside) %}
+  <p class="page-hero__lead mt-3">{{ product.summary }}</p>
+  <div class="btn-row">
+    {{ ui.btn(demo, "Request a demo", "primary", "play-circle") }}
+    {{ ui.btn("#features", "Explore features", "outline-light", "arrow-down") }}
+  </div>
+{% endcall %}
+
+{{ ui.review_panel(product.pending, product.review_notes) }}
+
+{# ---------- overview ---------- #}
+<section class="section" id="features" aria-labelledby="overview-title">
+  <div class="container">
+    <div class="row g-4 g-lg-5">
+      <div class="col-lg-6">
+        {{ ui.section_head("Overview", "What " ~ product.name ~ " does", id="overview-title") }}
+        <div class="prose" data-reveal><p>{{ product.intro }}</p></div>
+        <div class="d-lg-none mt-4" data-reveal>{{ product_visual(product, uid="-m") }}</div>
+      </div>
+      <div class="col-lg-6" data-reveal>
+        <h3 class="subsection-title">Core features</h3>
+        {{ ui.check_list(product.capabilities, "check-list--lg") }}
+      </div>
+    </div>
+  </div>
+</section>
+
+{# ---------- metrics ---------- #}
+{% if product.metrics %}
+<section class="section section--dark section--tight" aria-labelledby="metrics-title">
+  <div class="innovation__bg" aria-hidden="true"></div>
+  <div class="container position-relative">
+    {{ ui.section_head("Return on investment", "Results highlighted in IGO's brochure", id="metrics-title", dark=true) }}
+    <div class="metric-grid" data-reveal-stagger>
+      {% for m in product.metrics %}
+      <div class="metric-card" data-reveal-item>
+        {{ ui.stat(m) }}
+        <p class="metric-card__source">Source: {{ m.source }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{# ---------- challenges ---------- #}
+{% if product.challenges %}
+<section class="section section--light" aria-labelledby="challenges-title">
+  <div class="container">
+    {{ ui.section_head("The challenge", "Problems " ~ product.name ~ " addresses", id="challenges-title") }}
+    <ol class="numbered-list" data-reveal-stagger>
+      {% for c in product.challenges %}<li data-reveal-item>{{ c }}</li>{% endfor %}
+    </ol>
+  </div>
+</section>
+{% endif %}
+
+{# ---------- benefits at a glance ---------- #}
+{% if product.highlights %}
+<section class="section" aria-labelledby="benefits-title">
+  <div class="container">
+    {{ ui.section_head("Benefits", "Benefits at a glance", id="benefits-title") }}
+    <div class="row g-4" data-reveal-stagger>
+      {% for f in product.highlights %}<div class="col-md-6 col-lg-{{ 4 if product.highlights|length % 3 == 0 or product.highlights|length > 4 else 3 }}">{{ ui.feature_card(f) }}</div>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{# ---------- at a glance ---------- #}
+{% if product.at_a_glance %}
+<section class="section section--sky" aria-labelledby="glance-title">
+  <div class="container">
+    {{ ui.section_head("At a glance", product.name ~ " at a glance", id="glance-title") }}
+    <div class="row g-4" data-reveal-stagger>
+      {% for f in product.at_a_glance %}<div class="col-md-6 col-lg-{{ 4 if product.at_a_glance|length % 3 == 0 else 3 }}">{{ ui.feature_card(f, "feature-card--compact" if not f.text else "") }}</div>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{# ---------- testing types / modules ---------- #}
+{% if product.testing_types or product.modules %}
+<section class="section section--tight" aria-labelledby="types-title">
+  <div class="container">
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-4">
+        <h2 class="subsection-title mb-0" id="types-title">{{ "Modules" if product.modules else "Types of testing performed" }}</h2>
+        {% if product.modules %}<p class="text-muted-igo mt-2 mb-0">Named in WorldCargo News coverage of IGO's AI work.</p>{% endif %}
+      </div>
+      <div class="col-lg-8" data-reveal>
+        <ul class="tag-cloud">{% for t in (product.modules or product.testing_types) %}<li>{{ t }}</li>{% endfor %}</ul>
+      </div>
+    </div>
+    {% if product.modules %}<div class="mt-4">{{ ui.placeholder("Module descriptions", "A one-line description of each AICON module, to be supplied by IGO.") }}</div>{% endif %}
+  </div>
+</section>
+{% endif %}
+
+{# ---------- value ---------- #}
+{% if product.value %}
+<section class="section section--light" aria-labelledby="value-title">
+  <div class="container">
+    {{ ui.section_head("Value", "Value to your business", id="value-title") }}
+    <div class="row g-4" data-reveal-stagger>
+      {% for f in product.value %}<div class="col-md-6 col-lg-3">{{ ui.feature_card(f) }}</div>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{# ---------- why ---------- #}
+{% if product.why %}
+<section class="section" aria-labelledby="why-title">
+  <div class="container">
+    {{ ui.section_head("Why " ~ product.name, "Why choose " ~ product.name ~ "?", id="why-title") }}
+    <div class="row g-4" data-reveal-stagger>
+      {% for f in product.why %}<div class="col-md-6 col-lg-{{ 4 if product.why|length != 4 else 3 }}">{{ ui.feature_card(f) }}</div>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{# ---------- reports ---------- #}
+{% if product.report_groups %}
+<section class="section section--light" aria-labelledby="reports-title">
+  <div class="container">
+    {{ ui.section_head("Key reports", "Reports included", id="reports-title") }}
+    <div class="row g-4" data-reveal-stagger>
+      {% for g in product.report_groups %}
+      <div class="col-md-6 col-lg-3"><div class="report-group" data-reveal-item><h3>{{ icon("file-earmark-text") }} {{ g.title }}</h3><ul>{% for r in g.reports %}<li>{{ r }}</li>{% endfor %}</ul></div></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{# ---------- before / after ---------- #}
+{% if product.comparison %}
+<section class="section" aria-labelledby="impact-title">
+  <div class="container">
+    {{ ui.section_head("Impact", "Before and after implementation", id="impact-title") }}
+    <div class="table-responsive" data-reveal>
+      <table class="compare">
+        <caption>Comparison from IGO's corporate brochure.</caption>
+        <thead><tr><th scope="col">Area</th><th scope="col">Before implementation</th><th scope="col">After implementation</th></tr></thead>
+        <tbody>
+          {% for row in product.comparison %}
+          <tr><th scope="row">{{ row.feature }}</th><td>{{ row.before }}</td><td>{{ icon("arrow-up-right") }}{{ row.after }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if product.gains %}
+<section class="section section--light" aria-labelledby="gains-title">
+  <div class="container">
+    {{ ui.section_head("Business gains", "Where the value shows up", id="gains-title") }}
+    <div class="row g-4" data-reveal-stagger>
+      {% for g in product.gains %}
+      <div class="col-md-4"><div class="report-group" data-reveal-item><h3>{{ icon(["cash-coin","graph-up-arrow","trophy"][loop.index0 % 3]) }} {{ g.title }}</h3><ul>{% for i in g.items %}<li>{{ i }}</li>{% endfor %}</ul></div></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if show_placeholders %}
+<section class="section section--tight" aria-label="Pending product assets">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-6">{{ ui.placeholder("Approved product screenshots", "Real interface screenshots to replace the illustration above.") }}</div>
+      <div class="col-md-6">{{ ui.placeholder("Use cases and target users", "Specific roles and scenarios for " ~ product.name ~ ".") }}</div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{{ ui.related_products_section(related_products, "Related products") }}
+
+{% if related_services %}
+<section class="section section--tight" aria-labelledby="related-services">
+  <div class="container">
+    <h2 class="subsection-title" id="related-services">Related services</h2>
+    <ul class="link-list link-list--narrow">
+      {% for s in related_services %}<li><a href="/services/{{ s.slug }}"><span>{{ icon(s.icon, "me-2") }}{{ s.title }}</span>{{ icon("arrow-right") }}</a></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+
+{{ ui.cta_band("See " ~ product.name ~ " in action", "Request a demonstration or discuss integration and deployment requirements with the IGO team.", "Request a demo", demo, "Request a demo", "/products", "All products") }}
+{% endblock %}

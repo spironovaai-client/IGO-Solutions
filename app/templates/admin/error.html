@@ -1,0 +1,18 @@
+{% extends "admin/base.html" %}
+{% block content %}
+<div class="admin-empty admin-empty--error">
+  {{ icon("shield-lock") }}
+  <h1>{{ page_title }}</h1>
+  <p>{{ message }}</p>
+  <a class="admin-btn admin-btn--primary" href="/admin">{{ icon("arrow-left") }} Back to the dashboard</a>
+</div>
+{% endblock %}
+{% block auth %}
+<div class="admin-login">
+  <div class="admin-card admin-login__card">
+    <h1>{{ page_title }}</h1>
+    <p>{{ message }}</p>
+    <a class="admin-btn admin-btn--primary" href="/admin/login">Go to sign in</a>
+  </div>
+</div>
+{% endblock %}

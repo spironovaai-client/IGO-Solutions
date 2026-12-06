@@ -1,0 +1,91 @@
+[
+  {
+    "slug": "dot-net-developer",
+    "order": 1,
+    "title": ".NET Developer",
+    "summary": "A software development role centred on Microsoft .NET technologies.",
+    "location": null,
+    "employment_type": null,
+    "experience": null,
+    "skills": [".NET"],
+    "skills_note": "Experience requirements and framework versions are being confirmed from the live vacancy.",
+    "status": "unverified",
+    "legacy_urls": ["/dot_net_developer.html"],
+    "sources": [{"label": "Current website: .NET Developer", "url": "https://igosolutions.eu/dot_net_developer.html"}],
+    "pending": [
+      {"item": "Vacancy status"},
+      {"item": "Location, employment type and experience"},
+      {"item": "Skills, framework versions and responsibilities"}
+    ],
+    "seo": {
+      "title": ".NET Developer – Careers",
+      "description": "Software development role at IGO Solutions centred on Microsoft .NET technologies. Apply by email to the IGO HR team."
+    }
+  },
+  {
+    "slug": "full-stack-developer",
+    "order": 2,
+    "title": "Full Stack Developer",
+    "summary": "A full-stack engineering role building web applications across front-end and back-end technologies.",
+    "location": "Chennai, India",
+    "employment_type": "Full-time",
+    "experience": "3–8 years",
+    "skills": ["React", "Redux", "Node.js", "Express", "MongoDB"],
+    "skills_note": "The published description also mentions Java, .NET, SQL Server, MVC and front-end skills. Which of these are essential is being confirmed.",
+    "status": "unverified",
+    "legacy_urls": ["/Full stack.html"],
+    "sources": [{"label": "Current website: Full Stack Developer", "url": "https://igosolutions.eu/Full%20stack.html"}],
+    "pending": [
+      {"item": "Vacancy status"},
+      {"item": "Essential versus desirable skills"},
+      {"item": "Responsibilities"}
+    ],
+    "seo": {
+      "title": "Full Stack Developer (Chennai) – Careers",
+      "description": "Full-time full-stack developer role in Chennai working with React, Redux, Node.js, Express and MongoDB. 3–8 years of experience."
+    }
+  },
+  {
+    "slug": "java-developer",
+    "order": 3,
+    "title": "Java Developer",
+    "summary": "A software engineering role focused on Java back-end technologies.",
+    "location": "Chennai, India",
+    "employment_type": "Full-time",
+    "experience": "3–8 years",
+    "skills": ["Java 8", "Spring MVC", "Spring Boot", "Red Hat Fuse", "Groovy"],
+    "skills_note": "J2EE, CI/CD, cloud and DevOps familiarity are also relevant.",
+    "status": "unverified",
+    "legacy_urls": ["/JAVA.html"],
+    "sources": [{"label": "Current website: Java Developer", "url": "https://igosolutions.eu/JAVA.html"}],
+    "pending": [
+      {"item": "Vacancy status"},
+      {"item": "Responsibilities"}
+    ],
+    "seo": {
+      "title": "Java Developer (Chennai) – Careers",
+      "description": "Full-time Java back-end developer role in Chennai working with Java 8, Spring MVC, Spring Boot, Red Hat Fuse and Groovy. 3–8 years."
+    }
+  },
+  {
+    "slug": "react-developer",
+    "order": 4,
+    "title": "React.js Developer",
+    "summary": "A front-end development position building user interfaces with React.",
+    "location": "Chennai, India",
+    "employment_type": "Full-time",
+    "experience": "2–5 years",
+    "skills": ["JavaScript", "HTML", "CSS", "Redux", "React principles", "DOM manipulation", "React workflows"],
+    "status": "unverified",
+    "legacy_urls": ["/React js.html"],
+    "sources": [{"label": "Current website: React.js Developer", "url": "https://igosolutions.eu/React%20js.html"}],
+    "pending": [
+      {"item": "Vacancy status"},
+      {"item": "Responsibilities"}
+    ],
+    "seo": {
+      "title": "React.js Developer (Chennai) – Careers",
+      "description": "Full-time front-end React.js developer role in Chennai working with JavaScript, HTML, CSS and Redux. 2–5 years of experience."
+    }
+  }
+]
